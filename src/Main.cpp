@@ -150,6 +150,16 @@ int main(int argc, char* args[]) {
             drawView(&sdlGL);
             input.consumeEvents();
         }
+        else {
+            // Asleep until the next frame step: the loop spun here, a core at 100% for the rest of each 15 ms step
+            // whenever the frame was done sooner (Swappy's swap returns early when the frame pacing runs faster).
+            // (now > UpTime is the step's first millisecond: up to 16 ms ahead, more only if the clock jumped)
+            int wait = UpTime - currentTimeMillis + 1;
+            if (wait > 16) {
+                wait = 16;
+            }
+            SDL_Delay((Uint32)wait);
+        }
     }
 
     printf("APP_QUIT\n");

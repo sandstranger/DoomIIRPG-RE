@@ -2805,7 +2805,10 @@ void Render::render(int viewX, int viewY, int viewZ, int viewAngle, int viewPitc
 	//app->game->scriptStateVars[5] = 1; // IOS
 
 	this->clearColorBuffer = app->upTimeMs;
-	if (app->canvas->state != Canvas::ST_AUTOMAP) {
+	// The GL view gets its sky over the whole of it below (the DrawSkyMap before renderBSP, in every state), whatever
+	// this draws (the clear, the debug magenta, the sky itself): only the software renderer (TinyGL) needs it. The GL
+	// view drew a full-view clear or sky here and then the sky over it, every frame.
+	if (!this->_gles->isInit && app->canvas->state != Canvas::ST_AUTOMAP) {
 		if ((this->renderMode & 0x20) != 0x0) {
 			app->tinyGL->clearColorBuffer(0xFFFF00FF);
 		}
