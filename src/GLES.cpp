@@ -7,6 +7,7 @@
 #include "App.h"
 #include "Canvas.h"
 #include "GLES.h"
+#include "GLAstc.h"
 #include "Render.h"
 #include "TinyGL.h"
 #include "TGLVert.h"
@@ -762,6 +763,126 @@ void gles::SetupTexture(int n, int n2, int renderMode, int flags) {
 
 void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 	//printf("CreateTextureForMediaID %d\n", mediaID);
+	glChain* ct; // r4
+	glChain* next; // r2
+	glChain* prev; // r3
+	int width;
+	int height;
+
+	if (mediaID == this->render->mediaMappings[Enums::TILENUM_FADE] && n == Enums::TILENUM_FADE) {
+		this->CreateFadeTexture(mediaID);
+		return;
+	}
+
+	// [ASTC] the texels first (DecodeMediaTexels), the texture's place in the chains then
+	uint16_t* texData = this->DecodeMediaTexels(n, mediaID, &width, &height, false);
+	if (texData == nullptr) {
+		return;	// (the sky before its map is loaded)
+	}
+	int __len = height * width;
+
+	this->activeTexels = __len + this->activeTexels;
+	while (this->activeTexels > 0x800000) {
+		ct = this->activeChain.prev;
+
+		assert(ct != &activeChain);
+		//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 753,"ct != &activeChain");
+
+		printf ("Freeing media ID %i, %ix%i\n", (int)(ct - this->chains), ct->width, ct->height);
+
+		next = ct->next;
+		next->prev = ct->prev;
+		prev = ct->prev;
+		ct->prev = nullptr;
+		prev->next = next;
+		ct->next = nullptr;
+		glDeleteTextures(1, &ct->texnum);
+		ct->texnum = 0;
+		this->activeTexels -= ct->width * ct->height;
+	}
+
+	ct = this->chains + mediaID;
+	assert(ct->texnum == 0);
+	//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 774,"ct->texnum == 0");
+
+	assert(ct->next == nullptr);
+	//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 775,"ct->next == NULL");
+
+	assert(ct->prev == nullptr);
+	//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 776,"ct->prev == NULL");
+
+	next = this->activeChain.next;
+	ct->next = next;
+	ct->prev = &this->activeChain;
+	next->prev = ct;
+	ct->prev->next = ct;
+	ct->width = width;
+	ct->height = height;
+	printf("Allocating media ID %i, %ix%i, activeTexels = %3.1f meg\n", (int)(ct - this->chains), width, height, BYTES_TO_MEGABYTES(this->activeTexels));
+
+	glGenTextures(1, &ct->texnum);
+	glBindTexture(GL_TEXTURE_2D, ct->texnum);
+
+	//PFNGLCOMPRESSEDTEXIMAGE2DPROC glCompressedTexImage2D = (PFNGLCOMPRESSEDTEXIMAGE2DPROC)SDL_GL_GetProcAddress("glCompressedTexImage2D");
+
+	//glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_PALETTE8_RGB5_A1_OES, width, height, 0, height * width + 512, data);
+
+	// [ASTC] ASTC on the OpenGL ES 3.2 path (GLAstc.h; 4x4 with its alpha checked when it has transparency), else as
+	// before
+	if (!GLAstc::Upload(texData, width, height, width, height, GLAstc::PixelFormat::RGBA5551, GLAstc::Kind::World)) {
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_SHORT_5_5_5_1, texData);
+	}
+	std::free(texData);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, b ? GL_LINEAR : GL_NEAREST);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, b ? GL_LINEAR : GL_NEAREST);
+}
+
+// [ASTC] The textures of the media the level loaded (FinalizeMedia) and its sky, compressed into the ASTC cache while
+// it loads (GLAstc.h): the engine still makes each one at its first sight, which then finds it compressed. Nothing on
+// the OpenGL ES 2.0 path, nor with the cache off.
+void gles::PrecacheAstcTextures() {
+	Render* render = this->render;
+	if (GLAstc::PrecacheOn() && render->mediaMappings != nullptr) {
+		const int sky = render->mediaMappings[Enums::TILENUM_SKY_BOX];
+		// Each media once, decoded as its tile's (n): a tile's frames run from its mapping to the next mapping of a tile
+		// with media (-1: a tile without; several tiles share their first frame)
+		bool done[MAX_MEDIA] = {};
+		for (int n = 0; n < Render::MEDIA_MAX_MAPPINGS; n++) {
+			const int first = render->mediaMappings[n];
+			if (first < 0) {
+				continue;
+			}
+			int end = MAX_MEDIA;
+			for (int k = n + 1; k < Render::MEDIA_MAX_MAPPINGS; k++) {
+				if (render->mediaMappings[k] >= 0) {
+					end = render->mediaMappings[k];
+					break;
+				}
+			}
+			for (int mediaID = first; mediaID < end && mediaID < MAX_MEDIA; mediaID++) {
+				if (done[mediaID]) {
+					continue;
+				}
+				done[mediaID] = true;
+				if (mediaID != sky && ((render->mediaTexelSizes[mediaID] & Render::MEDIA_TEXELS_REGISTERED) == 0 ||
+					(render->mediaPalColors[mediaID] & Render::MEDIA_PALETTE_REGISTERED) == 0)) {
+					continue;	// (not loaded)
+				}
+				int width, height;
+				uint16_t* texData = this->DecodeMediaTexels(n, mediaID, &width, &height, true);
+				if (texData != nullptr) {
+					GLAstc::Precache(texData, width, height, GLAstc::PixelFormat::RGBA5551, GLAstc::Kind::World);
+					std::free(texData);
+				}
+			}
+		}
+	}
+	GLAstc::LevelLoaded();
+}
+
+uint16_t* gles::DecodeMediaTexels(int n, int mediaID, int* texWidth, int* texHeight, bool quiet) {
+	//printf("CreateTextureForMediaID %d\n", mediaID);
 	Applet* app = CAppContainer::getInstance()->app;
 
 	Render* render; // r2
@@ -798,11 +919,7 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 	int v54; // lr
 	uint8_t* v55; // r2
 	int v58; // r1
-	glChain* ct; // r4
-	glChain* next; // r2
-	glChain* prev; // r3
 	char* data; // [sp+18h] [bp-470h]
-	bool v70; // [sp+1Ch] [bp-46Ch]
 	int __len; // [sp+2Ch] [bp-45Ch]
 	uint8_t* __src; // [sp+34h] [bp-454h]
 	int width; // [sp+38h] [bp-450h]
@@ -820,12 +937,10 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 	uint8_t rgba[1024]; // [sp+6Bh] [bp-41Dh] BYREF
 	bool transAlpha = false;
 
-	v70 = b;
 	render = this->render;
 	v5 = render->mediaMappings[Enums::TILENUM_SKY_BOX];
 	if (mediaID == render->mediaMappings[Enums::TILENUM_FADE] && n == Enums::TILENUM_FADE) {
-		this->CreateFadeTexture(mediaID);
-		return;
+		return nullptr;	// (CreateTextureForMediaID makes it: CreateFadeTexture)
 	}
 
 	assert(mediaID >= 0 && mediaID < MAX_MEDIA);
@@ -836,7 +951,7 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 	if (v5 == mediaID)
 	{
 		if (!render->skyMapTexels)
-			return;
+			return nullptr;
 		v7 = 0;
 		__src = render->skyMapTexels;
 		v9 = render->skyMapPalette[0];
@@ -951,6 +1066,10 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 			v27 = v79[Size - 1] << 8;
 		}
 		else {
+			if (quiet) {
+				std::free(data);
+				return nullptr;
+			}
 			app->Error("Error 1"); // IphoneDebugError("Error");
 		}
 
@@ -958,6 +1077,10 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 			v28 = v79[Size - 2];
 		}
 		else {
+			if (quiet) {
+				std::free(data);
+				return nullptr;
+			}
 			app->Error("Error 2"); // IphoneDebugError("Error");
 		}
 
@@ -996,6 +1119,10 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 				}
 			}
 			else {
+				if (quiet) {
+					std::free(data);
+					return nullptr;
+				}
 				app->Error("Error 3"); // IphoneDebugError("Error");
 			}
 
@@ -1005,6 +1132,10 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 					y = v79[v31++];
 				}
 				else {
+					if (quiet) {
+						std::free(data);
+						return nullptr;
+					}
 					app->Error("Error 4"); //IphoneDebugError("Error");
 				}
 
@@ -1012,6 +1143,10 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 					runHeight = v79[v31++];
 				}
 				else {
+					if (quiet) {
+						std::free(data);
+						return nullptr;
+					}
 					app->Error("Error 5"); //IphoneDebugError("Error");
 				}
 
@@ -1063,52 +1198,6 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 		v54 += 2;
 	} while (v54 != 512);
 
-	this->activeTexels = __len + this->activeTexels;
-	while (this->activeTexels > 0x800000) {
-		ct = this->activeChain.prev;
-
-		assert(ct != &activeChain);
-		//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 753,"ct != &activeChain");
-
-		printf ("Freeing media ID %i, %ix%i\n", (int)(ct - this->chains), ct->width, ct->height);
-
-		next = ct->next;
-		next->prev = ct->prev;
-		prev = ct->prev;
-		ct->prev = nullptr;
-		prev->next = next;
-		ct->next = nullptr;
-		glDeleteTextures(1, &ct->texnum);
-		ct->texnum = 0;
-		this->activeTexels -= ct->width * ct->height;
-	}
-
-	ct = this->chains + mediaID;
-	assert(ct->texnum == 0);
-	//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 774,"ct->texnum == 0");
-
-	assert(ct->next == nullptr);
-	//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 775,"ct->next == NULL");
-
-	assert(ct->prev == nullptr);
-	//__assert_rtn("CreateTextureForMediaID","/Users/greghodges/doom2rpg/trunk/Doom2rpg_iphone/xcode/Classes/GLES.cpp", 776,"ct->prev == NULL");
-
-	next = this->activeChain.next;
-	ct->next = next;
-	ct->prev = &this->activeChain;
-	next->prev = ct;
-	ct->prev->next = ct;
-	ct->width = width;
-	ct->height = height;
-	printf("Allocating media ID %i, %ix%i, activeTexels = %3.1f meg\n", (int)(ct - this->chains), width, height, BYTES_TO_MEGABYTES(this->activeTexels));
-
-	glGenTextures(1, &ct->texnum);
-	glBindTexture(GL_TEXTURE_2D, ct->texnum);
-
-	//PFNGLCOMPRESSEDTEXIMAGE2DPROC glCompressedTexImage2D = (PFNGLCOMPRESSEDTEXIMAGE2DPROC)SDL_GL_GetProcAddress("glCompressedTexImage2D");
-
-	//glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_PALETTE8_RGB5_A1_OES, width, height, 0, height * width + 512, data);
-
 	uint16_t* texData = (uint16_t*)std::malloc(width * height * 2);
 	uint16_t* texPal = (uint16_t*)data;
 	uint8_t* texData8 = (uint8_t*)data + 512;
@@ -1118,12 +1207,10 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 		}
 	}
 
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_SHORT_5_5_5_1, texData);
-	std::free(texData);
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, v70 ? GL_LINEAR : GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, v70 ? GL_LINEAR : GL_NEAREST);
 	std::free(data);
+	*texWidth = width;
+	*texHeight = height;
+	return texData;
 }
 
 bool gles::DrawSkyMap() {

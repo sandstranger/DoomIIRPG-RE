@@ -5,6 +5,7 @@
 #include "Canvas.h"
 #include "Image.h"
 #include "SDLGL.h"
+#include "GLAstc.h"
 
 Image::Image() {
 }
@@ -38,8 +39,16 @@ void Image::CreateTexture(uint16_t* data, uint32_t width, uint32_t height) {
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 
+    // [ASTC] ASTC on the OpenGL ES 3.2 path (GLAstc.h; 4x4), else as before. The image's own texels: the rest of the
+    // power of two texture is padding its callers leave uninitialised
+    const int validWidth = this->piDIB != nullptr ? this->piDIB->width : (int)width;
+    const int validHeight = this->piDIB != nullptr ? this->piDIB->height : (int)height;
+
     if (this->isTransparentMask == false) {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, data);
+        if (!GLAstc::Upload(data, (int)width, (int)height, validWidth, validHeight, GLAstc::PixelFormat::RGB565,
+            GLAstc::Kind::Interface)) {
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, data);
+        }
     }
     else {
         uint32_t i = 0;
@@ -55,7 +64,10 @@ void Image::CreateTexture(uint16_t* data, uint32_t width, uint32_t height) {
             *dat++ = pix;
             i++;
         }
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_SHORT_5_5_5_1, data);
+        if (!GLAstc::Upload(data, (int)width, (int)height, validWidth, validHeight, GLAstc::PixelFormat::RGBA5551,
+            GLAstc::Kind::Interface)) {
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_SHORT_5_5_5_1, data);
+        }
     }
 }
 

@@ -84,6 +84,12 @@ public:
 	bool DrawModelVerts(TGLVert* verts, int numVerts);
 	void SetupTexture(int n, int n2, int renderMode, int flags);
 	void CreateTextureForMediaID(int n, int mediaID, bool b);
+	// [ASTC] A media's texels (RGBA 5551, *texWidth x *texHeight, malloc'd): what CreateTextureForMediaID uploads.
+	// nullptr for none (the sky before its map is loaded, the fade's own texture); quiet (the precache): nullptr for
+	// data the engine would stop at with an error, instead of the error.
+	uint16_t* DecodeMediaTexels(int n, int mediaID, int* texWidth, int* texHeight, bool quiet);
+	// [ASTC] The level's textures and its sky compressed into the ASTC cache while it loads (GLAstc.h)
+	void PrecacheAstcTextures();
 	bool DrawSkyMap();
 	void DrawPortalTexture(Image* img, int x, int y, int w, int h, float tx, float ty, float scale, float angle, char mode);
 	void TexCombineShift(int r, int g, int b); // [GEC]

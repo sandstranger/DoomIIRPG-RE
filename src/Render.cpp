@@ -824,6 +824,8 @@ bool Render::beginLoadMap(int mapNameID) {
 		}
 	}
 
+	this->_gles->PrecacheAstcTextures();	// [ASTC] the level's textures into the ASTC cache (GLAstc.h)
+
 	app->canvas->changeMapStarted = false;
 	this->destDizzy = 0;
 	this->baseDizzy = 0;
