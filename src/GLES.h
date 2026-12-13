@@ -17,6 +17,7 @@ typedef struct _glChain
 	GLuint texnum;
 	GLuint width;
 	GLuint height;
+	bool opaque;	// [TBDR] no transparent texel (SetupTexture draws it without blending)
 }glChain;
 
 typedef struct _Vertex
@@ -61,6 +62,7 @@ private:
 	float fogEnd;
 	float fogColor[4];
 	float fogBlack[4];
+	bool viewBlendByTexture;	// [TBDR] between SetGLState and ResetGLState: SetupTexture sets the blending
 public:
 
 	// Constructor

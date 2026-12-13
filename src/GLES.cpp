@@ -17,6 +17,16 @@
 
 gles* _glesObj;
 
+// [TBDR] Whether no texel of an RGBA5551 texture is transparent (its alpha bit clear)
+static bool TexelsOpaque(const uint16_t* texels, int count) {
+	for (int i = 0; i < count; i++) {
+		if ((texels[i] & 1) == 0) {
+			return false;
+		}
+	}
+	return true;
+}
+
 #define BYTES_TO_MEGABYTES(x)	(float)((float)(x) * (1.f / (1024 * 1024)))	// (1.f / (1024 * 1024)) -> 0,00000095367
 #define VERT_COORDS_TO_FLOAT(x)	(float)((float)(x) * (1.f / 16384))	// (1.f / 16384) -> 0.000061035f
 #define TEXT_COORDS_TO_FLOAT(x)	(float)((float)(x) * (1.f / 1024))	// (1.f / 1024)  -> 0.00097656f
@@ -108,6 +118,7 @@ void gles::SetGLState() {
 	glCullFace(GL_BACK);
 	this->renderMode = -1;
 	this->flags = -1;
+	this->viewBlendByTexture = true;
 }
 
 void gles::BeginFrame(int x, int y, int w, int h, int* mtxView, int* mtxProjection) {
@@ -215,6 +226,7 @@ void gles::ResetGLState() {
 	}
 
 	this->renderMode = -1;
+	this->viewBlendByTexture = false;
 	glDisable(GL_FOG);
 	glDisable(GL_BLEND);
 	glViewport(0, 0, width, height);
@@ -253,6 +265,7 @@ void gles::CreateFadeTexture(int mediaID) {
 		ct->next = NULL;
 		glDeleteTextures(1, &ct->texnum);
 		ct->texnum = 0;
+		ct->opaque = false;
 		this->activeTexels -= (ct->width * ct->height);
 	}
 
@@ -272,6 +285,7 @@ void gles::CreateFadeTexture(int mediaID) {
 	ct->prev->next = ct;
 	ct->width = FADE_WIDTH;
 	ct->height = FADE_HEIGHT;
+	ct->opaque = false;	// (an alpha ramp)
 	printf("Allocating media ID %i, %ix%i, activeTexels = %3.1f meg\n", (int)(ct - this->chains), ct->width, ct->height, BYTES_TO_MEGABYTES(this->activeTexels));
 
 	glGenTextures(1, &ct->texnum);
@@ -478,6 +492,7 @@ void gles::UnloadSkyMap() {
 			chain->next = 0;
 			glDeleteTextures(1, &chain->texnum);
 			chain->texnum = 0;
+			chain->opaque = false;
 		}
 	}
 }
@@ -613,7 +628,21 @@ void gles::SetupTexture(int n, int n2, int renderMode, int flags) {
 	}
 
 	glBindTexture(GL_TEXTURE_2D, chain->texnum);
-	
+
+	// [TBDR] In the view (SetGLState .. ResetGLState: all its draws set their texture here), a texture without a
+	// transparent texel drawn as it is (RENDER_NORMAL: alpha 1 in the colour, the texture and the combiners alike) goes
+	// without blending, for the same pixels: only a draw that does not blend lets Mali's forward pixel kill drop the
+	// fragments it hides of earlier draws, and the view is drawn back to front (renderBSP), each wall and floor over
+	// those behind. Everything else blends, as SetGLState set it.
+	if (this->viewBlendByTexture) {
+		if (chain->opaque && renderMode == Render::RENDER_NORMAL && (flags & Render::RENDER_FLAG_PULSATE) == 0) {
+			glDisable(GL_BLEND);
+		}
+		else {
+			glEnable(GL_BLEND);
+		}
+	}
+
 	if (renderMode != this->renderMode || flags != this->flags)
 	{
 		bool isMultiply = (flags & Render::RENDER_FLAG_MULTYPLYSHIFT); // [GEC]
@@ -798,6 +827,7 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 		ct->next = nullptr;
 		glDeleteTextures(1, &ct->texnum);
 		ct->texnum = 0;
+		ct->opaque = false;
 		this->activeTexels -= ct->width * ct->height;
 	}
 
@@ -832,6 +862,7 @@ void gles::CreateTextureForMediaID(int n, int mediaID, bool b) {
 	if (!GLAstc::Upload(texData, width, height, width, height, GLAstc::PixelFormat::RGBA5551, GLAstc::Kind::World)) {
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_SHORT_5_5_5_1, texData);
 	}
+	ct->opaque = TexelsOpaque(texData, width * height);
 	std::free(texData);
 
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, b ? GL_LINEAR : GL_NEAREST);
