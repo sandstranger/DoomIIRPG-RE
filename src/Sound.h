@@ -64,6 +64,10 @@ public:
 	bool soundsLoaded;
 	ALCcontext* alContext;
 	ALCdevice* alDevice;
+	// One OpenAL buffer per sound resource (index resID - 1000), loaded the first time the sound plays and kept until
+	// the sound system closes; the channels' sources take these.
+	static constexpr int MAX_SOUND_RESOURCES = 256;
+	ALuint resourceBuffer[MAX_SOUND_RESOURCES];
 
 	// Constructor
 	Sound();

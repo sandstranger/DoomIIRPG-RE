@@ -84,9 +84,16 @@ void Sound::openAL_Init() {
 }
 
 void Sound::openAL_Close() {
+	// The sources first: OpenAL keeps a buffer a source still holds
 	for (int i = 0; i < 10; i++) {
-		alDeleteBuffers(1, &this->channel[i].bufferId);
 		alDeleteSources(1, &this->channel[i].sourceId);
+		this->channel[i].bufferId = 0;
+	}
+	for (int i = 0; i < MAX_SOUND_RESOURCES; i++) {
+		if (this->resourceBuffer[i] != 0) {
+			alDeleteBuffers(1, &this->resourceBuffer[i]);
+			this->resourceBuffer[i] = 0;
+		}
 	}
 
 	alcMakeContextCurrent(nullptr);
@@ -180,19 +187,39 @@ void Sound::openAL_PlaySound(ALuint source, ALint loop) {
 	OpenAL_ERROR(711);
 }
 
+static_assert(sizeof(Sounds::RESOURCE_FILE_NAMES) / sizeof(Sounds::RESOURCE_FILE_NAMES[0]) <= Sound::MAX_SOUND_RESOURCES,
+	"Sound::resourceBuffer holds a buffer per sound resource");
+
+// Gives the channel the sound's buffer. A sound is read from the package, inflated, parsed and uploaded once: each play
+// in a slot that did not hold it used to do all of that again on the game's thread (the 10 slots cycle through the
+// sounds, and the music is up to 11 MB of PCM), into the slot's own buffer. The buffers stay with OpenAL until
+// openAL_Close.
 void Sound::openAL_LoadSound(int resID, Sound::SoundStream* channel) {
 	ALenum error;
-	printf("openAL_LoadSound... resID: %d buffer: %d\n", resID, channel->bufferId);
 	int index = (uint16_t)(resID - 1000);
-	OpenAL_ERROR(596);
-
-	printf("Loading sound...\nName: %s\nResourceID: %d\nAL buffer: %d\n", Sounds::RESOURCE_FILE_NAMES[index], resID, channel->bufferId);
-	if (this->openAL_LoadWAVFromFile(channel->bufferId, Sounds::RESOURCE_FILE_NAMES[index])) {
-		OpenAL_ERROR(606);
-	}
-	else {
+	if (index >= (int)(sizeof(Sounds::RESOURCE_FILE_NAMES) / sizeof(Sounds::RESOURCE_FILE_NAMES[0]))) {
+		channel->bufferId = 0;
 		this->app->Error("Sound resource not found\n!");
+		return;
 	}
+
+	ALuint buffer = this->resourceBuffer[index];
+	if (buffer == 0) {
+		alGenBuffers(1, &buffer);
+		OpenAL_ERROR(596);
+
+		printf("Loading sound...\nName: %s\nResourceID: %d\nAL buffer: %d\n", Sounds::RESOURCE_FILE_NAMES[index], resID, buffer);
+		if (this->openAL_LoadWAVFromFile(buffer, Sounds::RESOURCE_FILE_NAMES[index])) {
+			OpenAL_ERROR(606);
+			this->resourceBuffer[index] = buffer;
+		}
+		else {
+			alDeleteBuffers(1, &buffer);
+			buffer = 0;
+			this->app->Error("Sound resource not found\n!");
+		}
+	}
+	channel->bufferId = buffer;
 }
 
 bool Sound::openAL_LoadWAVFromFile(ALuint bufferId, const char* fileName) {
@@ -287,7 +314,8 @@ bool Sound::openAL_LoadAllSounds() {
 	ALenum error;
 	if (this->soundsLoaded == false) {
 		for (int i = 0; i < 10; i++) {
-			alGenBuffers(1, &this->channel[i].bufferId);
+			// the buffers are the sounds' own (openAL_LoadSound), not the channels'
+			this->channel[i].bufferId = 0;
 			alGenSources(1, &this->channel[i].sourceId);
 			alSource3i(this->channel[i].sourceId, AL_POSITION, 0, 0, 0);
 			alSourcei(this->channel[i].sourceId, AL_REFERENCE_DISTANCE, 5000000);
