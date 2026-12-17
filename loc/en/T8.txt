@@ -1,0 +1,161 @@
+
+UAC Labs
+It is un-wise to go snoop-ing around this fa-cil-i-ty. The re-search-ers here are very tes-ty about peo-ple walk-ing in on them. I'd be care-ful if I were you.
+You know, I ac-tu-ally be-lieve you. I'm James, one of the lab tech-ni-cians. Stay away from the re-search-ers, they're dan-ger-ous. I don't want to sound like a loon but{85} there are crea-tures around here that you don't want to come across.
+You've seen them?! I thought they were con-tained. Damn, I have to warn the oth-ers!
+Here, you'll need this. Your life may de-pend on it. Per-haps we'll meet again. I have to go. 
+You know about them!
+What oth-ers? What is go-ing on?
+I wasn't snoop-ing{85} I'm just a bit lost. 
+Thanks. Good luck James{85}
+Weird and ug-ly{85}
+Freak.
+Not a very charm-ing fel-low{85}
+Woah!
+Ahh!
+VIOS awaits your au-dience.
+Con-verse with the great one.
+VIOS requests your pres-ence.
+It is wise not to make the great one wait.
+VIOS grows im-pa-tient.
+RE-MIND-ER|Save your game at any time. Press "Menu" to open the menu and se-lect "Save Game".
+I think the free food in the ca-fe-te-ria is crap so most days I use the ven-ding ma-chine.
+I might come up short eve-ry now and then so I hack in-to the ma-chine to low-er the pri-ces.
+Don't talk to me about ethics and none of that. Eve-ry-one does it, and the com-pany makes a kill-ing any-way. It's not like any-one's get-ting hurt.
+Don't tell any-one about hack-ing the ven-ding ma-chines, if some-one in ad-min-is-tra-tion finds out they might have a fit.
+I'm on my break right now, and I don't want to spend it talk-ing to you.
+TEST NOTES 113A|The crea-tures we have man-aged to cap-ture have prov-en to be ex-tre-me-ly re-sil-ient. If they should es-cape, it would cre-ate a major se-cu-ri-ty con-cern.
+TEST NOTES 113B|Af-ter fur-ther ex-am-i-na-tion of the crea-tures, it has been de-ter-mined that their ag-gres-sion is lim-it-less and the spe-ci-mens them-selves are tire-less.
+TEST NOTES 114A|Af-ter our pre-lim-i-nary in-tel-li-gence as-sess-ment of the crea-tures, it has been rec-om-mend-ed that test sub-jects be de-stroyed im-me-di-ate-ly or be moved to a more se-cure fa-cil-i-ty.
+You got a Plas-ma Gun
+SEN-TRY BOT: STOR-AGE AREA BREACHED
+SEN-TRY BOT: AC-TI-VA-TING SE-CU-RI-TY PRO-TO-COL
+Are you kid-ding me?
+I'm one of the good guys!
+NO, NO! Bad robots!
+Find the cra-zy white haired doc-tor, he may be the key to stop-ping the cha-os that has be-fall-en the fa-cil-i-ty.
+Use the switch on the wall to unlock the door down the ladder.
+Hey!
+SCI-EN-TIST: You would be wise to hide{85}
+SCI-EN-TIST: when he is free, cha-os will reign! 
+SCI-EN-TIST: This is the dawn of a new age{85}
+Hey cra-zy freak, come back here!
+To UAC Ad-min
+To UAC R&D
+James
+Sure glad there's pro-tec-tive glass{85}
+May-be I spoke too soon{85}
+Those things don't look friend-ly{85}
+This doesn't look good{85}
+What the hell hap-pened here?
+KILL!!!
+TER-MI-NAL MAL-FUNC-TION-ING
+STOR-AGE AREA LOCK-ED
+I'm alive{85}
+How do I get out of here?
+James?
+JAMES: Quick, get in here!
+The mon-sters are no long-er con-tained, they're eve-ry-where! I wasn't sure if you'd make it. It's good to see you did. 
+That lit-tle wea-pon of yours sure helped!
+Good. Take a min-ute to catch your breath. We're safe as long as I'm able to keep the en-tran-ces sealed.
+James, I can't stay here. Is there any way I can get out?
+If you leave, you're on your own{85} hit the switch on the wall near the door. There's an ac-cess tun-nel. It will take you up to the lab-o-ra-to-ry en-trance.
+You'll al-so need this card to get through{85}
+Thanks James!
+If you're a good hack-er, I sug-gest you try that ter-mi-nal over there. There are sup-plies in that lock-ed room that may be help-ful. I haven't been able to get the thing to crack.
+Good luck.
+Man, I don't care what any-one says about the food here, I think it's awe-some!
+That good, huh?
+Hell yeah it's good! The meat-ball subs are the best. I don't know what they use for meat but it sure is tas-ty.
+The food here is all free, some-thing about hun-gry work-ers not be-ing pro-duct-ive work-ers or some-thing like that.
+Now, if you'll ex-cuse me, I've got to think about what I want to eat next.
+Leave me alone al-ready. All this talk-ing is ru-in-ing my ap-pe-tite.
+Fat-so over there dis-gusts me, I'm not sure how he's still alive.
+All he does is eat, I haven't seen him do a sin-gle bit of work in weeks.
+What do you mean?
+Please ex-cuse me, I'm mas-ti-ca-ting.
+Mas-ti-ca-ting is anoth-er word for chew-ing you sicko, what were you think-ing?
+Leave me alone.
+Great! So I'm an in-tru-der but de-mon spawn isn't? That's just great.
+Damn, the lad-der is bro-ken.
+I think I heard some-thing{85}
+Oh crap, not these guys again.
+No more test notes.
+Co-lor-Ma-gic 2300 XL: Buzz, burp, zap!
+What is up with these print-ers?
+PER-FOR-MANCE READ-ING|Sep-tic proc-es-sor op-er-at-ing at 2 per-cent ef-fi-cien-cy. Con-tact main-te-nance im-me-di-ate-ly.
+PER-FOR-MANCE READ-ING|Sep-tic proc-es-sor mo-tor fail-ure. Con-tact main-te-nance im-me-di-ate-ly.
+Sen-try Bot can-not open doors.
+So, we meet again.
+Woah! What's go-ing on?!
+VIOS: ^1Do you think you stand a chance?
+Prov-ide me with that which I de-sire and I shall re-lease you.
+Ex-cel-lent. Be gone.
+Not a wise choice flesh-ling.
+My time is too pre-cious to be wasted on you. I shall see to it that my min-ions take care of you.
+Need Blue Key-card
+Door Un-locked
+Comm Link: Major! Can you read me? |*hiss*
+Comm Link: Af-fir-mi-tive, go ahead.
+Comm Link: I've con-nec-ted to a com-mu-ni-ca-tions sta-tion on Kep-ler. The si-tu-a-tion is far from con-tained, re-ques-ting a new ral-ly point.
+Comm Link: That might be a lit-tle tough, I'm cur-rent-ly at a UAC fa-cil-i-ty on Earth. 
+Comm Link: What the{85}? How did you get there?
+Comm Link: It has some-thing to do with the com-pany's por-tal tech-nol-ogy. You're on your own for now. Try and find some-place safe to hold out un-til I get more in-tel.
+Comm Link: Copy that, Ci-gar out.
+Comm Link: Doc-tor O'Connor! Ci-gar! Can any-one read me? |*hiss*
+Comm Link: I read you loud and clear Meal-strom.
+Comm Link: What's your sta-tus?
+Comm Link: Well, I'm in good con-di-tion. I'm al-so cur-rent-ly at a UAC fa-cil-i-ty on Earth. 
+Comm Link: It has some-thing to do with the com-pany's por-tal tech-nol-ogy. I think it's re-la-ted to the re-sis-tance we're en-coun-ter-ing. Or-ders?
+Comm Link: Find out what you can and re-port back.
+Comm Link: Doc-tor O'Connor! Are you there? |*hiss*
+Comm Link: Yes, I'm here.
+Comm Link: Are you al-right?
+Comm Link: Yes major, all of my fa-cul-ties are in-tact.
+Comm Link: Great, where are you?
+Comm Link: I be-lieve in am in one of the UAC's re-search build-ings on Earth.
+Comm Link: What!?! How did you get there?
+Comm Link: It has to do with the com-pany's ex-per-i-men-tal por-tal tech-nol-ogy, which may al-so be the root cause of some of the pro-blems.
+Comm Link: I'm go-ing to try and fig-ure out a lit-tle more and get back to you.
+Comm Link: Ok, but stay safe!
+Con-nec-tion to SAL ter-mi-nated
+Leave me be.
+I need your help SAL.
+Doesn't eve-ry-one?
+VIOS's pow-er is grow-ing.
+You think I don't know that? Do you think I just let my pro-cess-es id-le while VIOS is ter-ror-iz-ing the vir-tual in-fra-struc-ture?
+Sor-ry, did-n't rea-lize you were on it.
+If you want to be of help, try to lo-cate VIOS's host. VIOS is vul-ner-able with-out his or-i-gins.
+I'll find out what I can.
+What do you want you stu-pid bot? I'm eat-ing, leave me alone.
+I don't talk to bots. Go away.
+Pock-et To-rah
+Por-ce-lain Tooth
+Freeze--Dried Ice Cream
+Nail Pol-ish Re-mover
+Can of Paint
+Se-cure stor-age ter-mi-nal lock-ed down.
+Do you want to try to hack this com-pu-ter?
+Se-cure stor-age ac-cess grant-ed.
+Se-cure stor-age ac-cess de-nied.
+Se-cure Stor-age al-ready un-locked.
+No Bot Ac-cess
+Sen-try Bot Sta-tus:|Al-ready De-ployed
+UAC Em-ploy-ee
+Um, hel-lo.
+Hey, where are you go-ing?!
+That was odd{85}
+Hey, you! Can I ask you some ques-tions?
+Craw-fish
+Red Stock-ing
+Chain of Pa-per-clips
+Al-umni Mug
+Hand Fle-xor Thing
+SPF 666 Sun-block
+Meat-ball Sub
+Suf-fer!
+Mwahaha!
+Ah damn, anoth-er one of you.
+De-mons!
+Run!
+Just you and me{85}

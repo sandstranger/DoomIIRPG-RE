@@ -1,4 +1,7 @@
 #include <stdexcept>
+#include <cstdio>
+#include <cstdlib>
+#include <string>
 
 #include "SDLGL.h"
 #include "CAppContainer.h"
@@ -11,6 +14,7 @@
 #include "MenuSystem.h"
 #include "Enums.h"
 #include "Canvas.h"
+#include "JavaStream.h"
 
 ComicBook::ComicBook() {
 	//printf("ComicBook::Constructor %d\n", sizeof(ComicBook));
@@ -100,25 +104,37 @@ void ComicBook::Draw(Graphics* graphics) {
     ++this->field_0x14c;
     this->isLoaded = true;
 
-    if (this->comicBookIndex <= 16) {
-        if (!this->imgComicBook[this->comicBookIndex]) {
-            this->loadImage(this->comicBookIndex, 1);
-        }
-        this->comicBookIndex++;
-        this->isLoaded = false;
-    }
+    // [LOC] Lazy loading: keep only pages near the current one in memory.
+    // Full-size pages (1920x1280) would otherwise take hundreds of MB of VRAM.
+    {
+        Image** activePages = this->is_iPhoneComic ? this->imgComicBook : this->imgiPhoneComicBook;
+        int activeCount = this->is_iPhoneComic ? 17 : 39;
+        int activePage = this->is_iPhoneComic ? this->page : this->iPhonePage;
+        int targetPage = this->is_iPhoneComic ? this->curPage : this->cur_iPhonePage;
 
-    if (this->iPhoneComicIndex <= 38) {
-        if (!this->imgiPhoneComicBook[this->iPhoneComicIndex]) {
-            this->loadImage(this->iPhoneComicIndex, 0);
+        // The viewer draws the current page plus its neighbours, so unload
+        // anything further away from both the visible and the target page.
+        for (int i = 0; i < activeCount; i++) {
+            if (activePages[i] != nullptr &&
+                std::abs(i - activePage) > 2 && std::abs(i - targetPage) > 2) {
+                Image::dispose(activePages[i]);
+                activePages[i] = nullptr;
+            }
         }
-        this->iPhoneComicIndex++;
-        this->isLoaded = false;
-    }
 
-    if (!this->isLoaded) {
-        this->DrawLoading(graphics);
-        return;
+        // Load at most one missing page per frame, nearest first.
+        int loadOrder[6] = {
+            activePage, targetPage,
+            activePage + 1, activePage - 1,
+            targetPage + 1, targetPage - 1
+        };
+        for (int c = 0; c < 6; c++) {
+            int index = loadOrder[c];
+            if (index >= 0 && index < activeCount && activePages[index] == nullptr) {
+                this->loadImage(index, this->is_iPhoneComic);
+                break;
+            }
+        }
     }
 
     if (this->is_iPhoneComic && !GetOrientation())
@@ -133,7 +149,7 @@ void ComicBook::Draw(Graphics* graphics) {
 
     this->UpdateMovement();
     this->UpdateTransition();
-    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
     if (this->field_0x13c)
@@ -257,196 +273,89 @@ void ComicBook::DrawLoading(Graphics* graphics) {
 }
 
 
-void ComicBook::loadImage(int index, bool vComic) {
-    Applet* app = CAppContainer::getInstance()->app;
-    if (vComic)
-    {
-        switch (index)
-        {
-        case 0:
-            this->imgComicBook[0] = app->loadImage("ComicBook/Cover.bmp", true);
-            break;
-        case 1:
-            this->imgComicBook[1] = app->loadImage("ComicBook/page_01.bmp", true);
-            break;
-        case 2:
-            this->imgComicBook[2] = app->loadImage("ComicBook/page_02.bmp", true);
-            break;
-        case 3:
-            this->imgComicBook[3] = app->loadImage("ComicBook/page_03.bmp", true);
-            break;
-        case 4:
-            this->imgComicBook[4] = app->loadImage("ComicBook/page_04.bmp", true);
-            break;
-        case 5:
-            this->imgComicBook[5] = app->loadImage("ComicBook/page_05.bmp", true);
-            break;
-        case 6:
-            this->imgComicBook[6] = app->loadImage("ComicBook/page_06.bmp", true);
-            break;
-        case 7:
-            this->imgComicBook[7] = app->loadImage("ComicBook/page_07.bmp", true);
-            break;
-        case 8:
-            this->imgComicBook[8] = app->loadImage("ComicBook/page_08.bmp", true);
-            break;
-        case 9:
-            this->imgComicBook[9] = app->loadImage("ComicBook/page_09.bmp", true);
-            break;
-        case 10:
-            this->imgComicBook[10] = app->loadImage("ComicBook/page_10.bmp", true);
-            break;
-        case 11:
-            this->imgComicBook[11] = app->loadImage("ComicBook/page_11.bmp", true);
-            break;
-        case 12:
-            this->imgComicBook[12] = app->loadImage("ComicBook/page_12.bmp", true);
-            break;
-        case 13:
-            this->imgComicBook[13] = app->loadImage("ComicBook/page_13.bmp", true);
-        case 14:
-            this->imgComicBook[14] = app->loadImage("ComicBook/page_14.bmp", true);
-            break;
-        case 15:
-            this->imgComicBook[15] = app->loadImage("ComicBook/page_15.bmp", true);
-            break;
-        case 16:
-            this->imgComicBook[16] = app->loadImage("ComicBook/page_16.bmp", true);
-            break;
-        }
+// [LOC] Comic pages are loaded from an external comic\ folder when present.
+// Files keep the same base names as the IPA resources, e.g.
+// comic\iPhone page 1a.bmp; otherwise the English page from the IPA is used.
+static const char* kIPhoneComicPages[39] = {
+    "iPhone cover",
+    "iPhone page 1a", "iPhone page 1b",
+    "iPhone page 2a", "iPhone page 2b", "iPhone page 2c",
+    "iPhone page 3a", "iPhone page 3b",
+    "iPhone page 4a", "iPhone page 4b", "iPhone page 4c",
+    "iPhone page 5a", "iPhone page 5b", "iPhone page 5c",
+    "iPhone page 6a", "iPhone page 6b", "iPhone page 6c",
+    "iPhone page 7a", "iPhone page 7b",
+    "iPhone page 8a", "iPhone page 8b", "iPhone page 8c",
+    "iPhone page 9",
+    "iPhone page 10a", "iPhone page 10b", "iPhone page 10c",
+    "iPhone page 11a", "iPhone page 11b",
+    "iPhone page 12a", "iPhone page 12b",
+    "iPhone page 13a", "iPhone page 13b",
+    "iPhone page 14a", "iPhone page 14b",
+    "iPhone page 15a", "iPhone page 15b", "iPhone page 15c",
+    "iPhone page 16a", "iPhone page 16b"
+};
+
+static const char* kComicPages[17] = {
+    "Cover",
+    "page_01", "page_02", "page_03", "page_04", "page_05", "page_06", "page_07",
+    "page_08", "page_09", "page_10", "page_11", "page_12", "page_13", "page_14",
+    "page_15", "page_16"
+};
+
+static bool comicFileExists(const char* path) {
+    FILE* file = std::fopen(path, "rb");
+    if (file == nullptr) {
+        return false;
     }
-    else
-    {
-        switch (index)
-        {
-        case 0:
-            this->imgiPhoneComicBook[0] = app->loadImage("ComicBook/frames/iPhone cover.bmp", true);
-            break;
-        case 1:
-            this->imgiPhoneComicBook[1] = app->loadImage("ComicBook/frames/iPhone page 1a.bmp", true);
-            break;
-        case 2:
-            this->imgiPhoneComicBook[2] = app->loadImage("ComicBook/frames/iPhone page 1b.bmp", true);
-            break;
-        case 3:
-            this->imgiPhoneComicBook[3] = app->loadImage("ComicBook/frames/iPhone page 2a.bmp", true);
-            break;
-        case 4:
-            this->imgiPhoneComicBook[4] = app->loadImage("ComicBook/frames/iPhone page 2b.bmp", true);
-            break;
-        case 5:
-            this->imgiPhoneComicBook[5] = app->loadImage("ComicBook/frames/iPhone page 2c.bmp", true);
-            break;
-        case 6:
-            this->imgiPhoneComicBook[6] = app->loadImage("ComicBook/frames/iPhone page 3a.bmp", true);
-            break;
-        case 7:
-            this->imgiPhoneComicBook[7] = app->loadImage("ComicBook/frames/iPhone page 3b.bmp", true);
-            break;
-        case 8:
-            this->imgiPhoneComicBook[8] = app->loadImage("ComicBook/frames/iPhone page 4a.bmp", true);
-            break;
-        case 9:
-            this->imgiPhoneComicBook[9] = app->loadImage("ComicBook/frames/iPhone page 4b.bmp", true);
-            break;
-        case 10:
-            this->imgiPhoneComicBook[10] = app->loadImage("ComicBook/frames/iPhone page 4c.bmp", true);
-            break;
-        case 11:
-            this->imgiPhoneComicBook[11] = app->loadImage("ComicBook/frames/iPhone page 5a.bmp", true);
-            break;
-        case 12:
-            this->imgiPhoneComicBook[12] = app->loadImage("ComicBook/frames/iPhone page 5b.bmp", true);
-            break;
-        case 13:
-            this->imgiPhoneComicBook[13] = app->loadImage("ComicBook/frames/iPhone page 5c.bmp", true);
-            break;
-        case 14:
-            this->imgiPhoneComicBook[14] = app->loadImage("ComicBook/frames/iPhone page 6a.bmp", true);
-            break;
-        case 15:
-            this->imgiPhoneComicBook[15] = app->loadImage("ComicBook/frames/iPhone page 6b.bmp", true);
-            break;
-        case 16:
-            this->imgiPhoneComicBook[16] = app->loadImage("ComicBook/frames/iPhone page 6c.bmp", true);
-            break;
-        case 17:
-            this->imgiPhoneComicBook[17] = app->loadImage("ComicBook/frames/iPhone page 7a.bmp", true);
-            break;
-        case 18:
-            this->imgiPhoneComicBook[18] = app->loadImage("ComicBook/frames/iPhone page 7b.bmp", true);
-            break;
-        case 19:
-            this->imgiPhoneComicBook[19] = app->loadImage("ComicBook/frames/iPhone page 8a.bmp", true);
-            break;
-        case 20:
-            this->imgiPhoneComicBook[20] = app->loadImage("ComicBook/frames/iPhone page 8b.bmp", true);
-            break;
-        case 21:
-            this->imgiPhoneComicBook[21] = app->loadImage("ComicBook/frames/iPhone page 8c.bmp", true);
-            break;
-        case 22:
-            this->imgiPhoneComicBook[22] = app->loadImage("ComicBook/frames/iPhone page 9.bmp", true);
-            break;
-        case 23:
-            this->imgiPhoneComicBook[23] = app->loadImage("ComicBook/frames/iPhone page 10a.bmp", true);
-            break;
-        case 24:
-            this->imgiPhoneComicBook[24] = app->loadImage("ComicBook/frames/iPhone page 10b.bmp", true);
-            break;
-        case 25:
-            this->imgiPhoneComicBook[25] = app->loadImage("ComicBook/frames/iPhone page 10c.bmp", true);
-            break;
-        case 26:
-            this->imgiPhoneComicBook[26] = app->loadImage("ComicBook/frames/iPhone page 11a.bmp", true);
-            break;
-        case 27:
-            this->imgiPhoneComicBook[27] = app->loadImage("ComicBook/frames/iPhone page 11b.bmp", true);
-            break;
-        case 28:
-            this->imgiPhoneComicBook[28] = app->loadImage("ComicBook/frames/iPhone page 12a.bmp", true);
-            break;
-        case 29:
-            this->imgiPhoneComicBook[29] = app->loadImage("ComicBook/frames/iPhone page 12b.bmp", true);
-            break;
-        case 30:
-            this->imgiPhoneComicBook[30] = app->loadImage("ComicBook/frames/iPhone page 13a.bmp", true);
-            break;
-        case 31:
-            this->imgiPhoneComicBook[31] = app->loadImage("ComicBook/frames/iPhone page 13b.bmp", true);
-            break;
-        case 32:
-            this->imgiPhoneComicBook[32] = app->loadImage("ComicBook/frames/iPhone page 14a.bmp", true);
-            break;
-        case 33:
-            this->imgiPhoneComicBook[33] = app->loadImage("ComicBook/frames/iPhone page 14b.bmp", true);
-            break;
-        case 34:
-            this->imgiPhoneComicBook[34] = app->loadImage("ComicBook/frames/iPhone page 15a.bmp", true);
-            break;
-        case 35:
-            this->imgiPhoneComicBook[35] = app->loadImage("ComicBook/frames/iPhone page 15b.bmp", true);
-            break;
-        case 36:
-            this->imgiPhoneComicBook[36] = app->loadImage("ComicBook/frames/iPhone page 15c.bmp", true);
-            break;
-        case 37:
-            this->imgiPhoneComicBook[37] = app->loadImage("ComicBook/frames/iPhone page 16a.bmp", true);
-            break;
-        case 38:
-            this->imgiPhoneComicBook[38] = app->loadImage("ComicBook/frames/iPhone page 16b.bmp", true);
-            break;
-        }
-    }
+    std::fclose(file);
+    return true;
 }
 
+static Image* loadComicPage(Applet* app, const char* baseName, const char* ipaFolder) {
+    // (the translated pages only with the Russian text; the folders: beside the IPA, then the user's, InputStream::overlayRoots)
+    if (Localization::useRussian()) {
+        for (const std::string& root : InputStream::overlayRoots()) {
+            for (const char* folder : { "/comic/", "/assets/comic/" }) {
+                const std::string path = root + folder + baseName + ".bmp";
+                if (comicFileExists(path.c_str())) {
+                    Image* image = app->loadImage(path.c_str(), false);
+                    if (image != nullptr) {
+                        image->linearFilter = true;
+                        return image;
+                    }
+                }
+            }
+        }
+    }
 
+    char path[512];
+    std::snprintf(path, sizeof(path), "%s/%s.bmp", ipaFolder, baseName);
+    return app->loadImage(path, false);
+}
+
+void ComicBook::loadImage(int index, bool vComic) {
+    Applet* app = CAppContainer::getInstance()->app;
+
+    if (vComic) {
+        if (index < 0 || index >= 17) {
+            return;
+        }
+        this->imgComicBook[index] = loadComicPage(app, kComicPages[index], "ComicBook");
+    }
+    else {
+        if (index < 0 || index >= 39) {
+            return;
+        }
+        this->imgiPhoneComicBook[index] = loadComicPage(app, kIPhoneComicPages[index], "ComicBook/frames");
+    }
+}
 void ComicBook::CheckImageExistence(Image* image) {
     uint8_t* pBmp;
     uint16_t* data;
     int texWidth, texHeight;
 
-    if (!image->piDIB)
+    if (image == nullptr || !image->piDIB)
         return;
 
     if (image->texture == -1) {
@@ -463,16 +372,28 @@ void ComicBook::CheckImageExistence(Image* image) {
             image->texHeight = texHeight << 1;
         }
 
-        data = (uint16_t*)malloc(sizeof(uint16_t) * texWidth * texHeight);
+        data = (uint16_t*)calloc((size_t)texWidth * texHeight, sizeof(uint16_t));
         image->isTransparentMask = false;
-        for (int i = 0; i < image->piDIB->height; i++) {
-            for (int j = 0; j < image->piDIB->width; j++) {
-                int rgb = image->piDIB->pRGB565[pBmp[(image->piDIB->width * i) + j]];
-                if (rgb == 0xF81F) {
-                    image->isTransparentMask = true;
+        if (image->piDIB->pPixels565 != nullptr) {
+            // [LOC] True-color image (24-bit BMP): pixels are already in RGB565.
+            for (int i = 0; i < image->piDIB->height; i++) {
+                for (int j = 0; j < image->piDIB->width; j++) {
+                    if (data != nullptr) {
+                        data[(image->texWidth * i) + j] = image->piDIB->pPixels565[image->piDIB->width * i + j];
+                    }
                 }
-                if (data != nullptr) {
-                    data[(image->texWidth * i) + j] = rgb;
+            }
+        }
+        else {
+            for (int i = 0; i < image->piDIB->height; i++) {
+                for (int j = 0; j < image->piDIB->width; j++) {
+                    int rgb = image->piDIB->pRGB565[pBmp[(image->piDIB->width * i) + j]];
+                    if (rgb == 0xF81F) {
+                        image->isTransparentMask = true;
+                    }
+                    if (data != nullptr) {
+                        data[(image->texWidth * i) + j] = rgb;
+                    }
                 }
             }
         }
@@ -481,11 +402,20 @@ void ComicBook::CheckImageExistence(Image* image) {
             image->CreateTexture(data, image->texWidth, image->texHeight);
             std::free(data);
         }
+        // [LOC] The RGB565 copy is only needed to create the texture; drop it
+        // so large comic pages do not stay in RAM as well as in VRAM.
+        if (image->piDIB->pPixels565 != nullptr) {
+            std::free(image->piDIB->pPixels565);
+            image->piDIB->pPixels565 = nullptr;
+        }
     }
 }
 
 void ComicBook::DrawImage(Image* image, int a3, int a4, char a5, float alpha, char a7)
 {
+    if (image == nullptr) {
+        return;
+    }
     PFNGLACTIVETEXTUREPROC glActiveTexture = (PFNGLACTIVETEXTUREPROC)SDL_GL_GetProcAddress("glActiveTexture");
 
     int v10; // r3
@@ -504,8 +434,41 @@ void ComicBook::DrawImage(Image* image, int a3, int a4, char a5, float alpha, ch
 
     this->CheckImageExistence(image);
     v10 = (uint8_t)a5;
-    width = (float)image->width;
-    height = (float)image->height;
+    float srcWidth = (float)image->width;
+    float srcHeight = (float)image->height;
+
+    // [LOC] Fit the page into the real window while keeping its aspect ratio.
+    // The GL projection always maps the logical 480x320 canvas onto the whole
+    // window, so the window size has to be taken into account: otherwise a
+    // 3:2 page is stretched on a 16:9 or 16:10 display.
+    SDLGL* sdlGL = CAppContainer::getInstance()->sdlGL;
+    int winWidth = Applet::IOS_WIDTH;
+    int winHeight = Applet::IOS_HEIGHT;
+    if (sdlGL != nullptr && sdlGL->window != nullptr) {
+        SDL_GetWindowSize(sdlGL->window, &winWidth, &winHeight);
+    }
+    if (winWidth <= 0) {
+        winWidth = Applet::IOS_WIDTH;
+    }
+    if (winHeight <= 0) {
+        winHeight = Applet::IOS_HEIGHT;
+    }
+    float scaleX = (float)winWidth / (float)Applet::IOS_WIDTH;
+    float scaleY = (float)winHeight / (float)Applet::IOS_HEIGHT;
+
+    // Physical pixels per texel of the page, limited by the window; the
+    // rotated page set swaps the axes on screen.
+    float fitScale = (float)winWidth / (a5 ? srcHeight : srcWidth);
+    float fitScaleY = (float)winHeight / (a5 ? srcWidth : srcHeight);
+    if (fitScaleY < fitScale) {
+        fitScale = fitScaleY;
+    }
+    if (fitScale <= 0.0f) {
+        fitScale = 1.0f;
+    }
+    width = srcWidth * fitScale / (a5 ? scaleY : scaleX);
+    height = srcHeight * fitScale / (a5 ? scaleX : scaleY);
+
     if (a5)
         v10 = a4;
     if (a5)
@@ -530,14 +493,16 @@ void ComicBook::DrawImage(Image* image, int a3, int a4, char a5, float alpha, ch
     memset(st, 0, sizeof(st));
     v15 = 1.0 / (float)image->texWidth;
     v16 = 1.0 / (float)image->texHeight;
-    v17 = width * v15;
-    v18 = v15 * 0.0;
+    // [LOC] Keep a half-texel inset so linear filtering never samples the
+    // empty part of the power-of-two texture at the page edges.
+    v17 = (srcWidth - 0.5f) * v15;
+    v18 = v15 * 0.5f;
     st[0] = v17;
     st[2] = v18;
     st[4] = v17;
     st[6] = v18;
-    v19 = v16 * 0.0;
-    v20 = height * v16;
+    v19 = v16 * 0.5f;
+    v20 = (srcHeight - 0.5f) * v16;
     st[1] = v19;
     st[3] = v19;
     st[5] = v20;
@@ -562,10 +527,10 @@ void ComicBook::DrawImage(Image* image, int a3, int a4, char a5, float alpha, ch
     glEnable(GL_TEXTURE_2D);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, image->texture);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, image->linearFilter ? GL_LINEAR : GL_NEAREST);
+    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, image->linearFilter ? GL_LINEAR : GL_NEAREST);
     glVertexPointer(3, GL_FLOAT, 0, &vp);
     glEnableClientState(GL_VERTEX_ARRAY);
     glTexCoordPointer(2, GL_FLOAT, 0, &st);
@@ -576,12 +541,12 @@ void ComicBook::DrawImage(Image* image, int a3, int a4, char a5, float alpha, ch
     glLoadIdentity();
     if (a5)
     {
-        glTranslatef((float)(v14 + (float)a3) + (float)(240.0 - v14), v13 + (float)a4, 0.0);
+        glTranslatef(240.0f + (float)a3, 160.0f + (float)a4, 0.0);
         glRotatef(-90.0, 0.0, 0.0, 1.0);
     }
     else
     {
-        glTranslatef(v13 + (float)a3, v14 + (float)a4, 0.0);
+        glTranslatef(240.0f + (float)a3, 160.0f + (float)a4, 0.0);
     }
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     glPopMatrix();
@@ -1003,7 +968,7 @@ void ComicBook::DrawExitButton(Graphics* graphics) {
     graphics->fillRect(v3, v4, v5, v6, (v8 << 8) | (v8 << 16) | 0xFF);
     SmallBuffer = app->localization->getSmallBuffer();
     SmallBuffer->setLength(0);
-    sprintf(__s, "Done", this->curPage + 1);
+    snprintf(__s, sizeof(__s), "%s", Localization::pick("Done", "\xC9\xDC\xE3\xDC\xE0")); // Nazad
     SmallBuffer->append(__s);
     SmallBuffer->dehyphenate();
     graphics->drawString(SmallBuffer, v3 + v5 / 2, v4 + v6 / 2, (this->is_iPhoneComic) ? 67 : 3);
@@ -1012,23 +977,24 @@ void ComicBook::DrawExitButton(Graphics* graphics) {
 
 
 void ComicBook::handleComicBookEvents(int key, int keyAction) {
-    Applet* app = CAppContainer::getInstance()->app;
-    int cX = app->canvas->SCR_CX;
-    int cY = app->canvas->SCR_CY;
-    int i;
-
-    printf("handleComicBookEvents %d, %d\n", key, keyAction);
+    // [LOC] Touch coordinates are normalized (0..1) and the engine scales
+    // them to the screen. Simulate a swipe from the centre wide enough to
+    // cross the page-flip threshold (~half of the 480 px page width).
+    const float step = 0.0086f;
+    float cX = 0.5f;
+    float cY = 0.5f;
 
     CAppContainer::getInstance()->userPressed(cX, cY);
     if (keyAction == Enums::ACTION_LEFT) {
-        for (i = 0; i < 64; i++) {
-            CAppContainer::getInstance()->userMoved(cX++, cY);
+        for (int i = 0; i < 64; i++) {
+            cX += step;
+            CAppContainer::getInstance()->userMoved(cX, cY);
         }
     }
     else if (keyAction == Enums::ACTION_RIGHT) {
-
-        for (i = 0; i < 64; i++) {
-            CAppContainer::getInstance()->userMoved(cX--, cY);
+        for (int i = 0; i < 64; i++) {
+            cX -= step;
+            CAppContainer::getInstance()->userMoved(cX, cY);
         }
     }
     CAppContainer::getInstance()->userReleased(cX, cY);

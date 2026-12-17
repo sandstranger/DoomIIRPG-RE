@@ -62,6 +62,17 @@ std::string sdlControllerDBPath() {
 static std::atomic<int> g_javaShowScreenControls(1);
 #endif
 
+//! [LOC] The folder the IPA is in
+std::string gameFolderPath() {
+#if ANDROID
+    const std::string ipa = jnaPath(g_pathToIPA);
+    const size_t slash = ipa.find_last_of('/');
+    return slash == std::string::npos ? std::string() : ipa.substr(0, slash);
+#else
+    return ".";
+#endif
+}
+
 //! The folder of the user's files (the font): the launcher's on android, the working directory elsewhere
 std::string userFolderPath() {
 #if ANDROID

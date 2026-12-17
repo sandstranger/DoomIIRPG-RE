@@ -1,0 +1,96 @@
+
+Ge-hen-na
+I see you have trav-eled in-to my do-main.
+Now where the hell am I?
+VIOS: ^1No-where{85} eve-ry-where{85}
+VIOS: ^1I can trap you here for-ever.
+VIOS: ^1It would be wise of you to re-mem-ber that{85}
+Aide me and you will win my fa-vor.
+You have cho-sen well mor-tal.
+You de-fy me. So be it.
+You have tri-fled with me for the last time, mor-tal. Next time we meet, you will not sur-vive.
+Ugh, I'll nev-er get used to that.
+Where the hell am I?
+I'd bet-ter look around.
+WORK-ER: You've got to help me!
+Who are you?
+WORK-ER: The de-mons are com-ing!
+I hate de-mons{85}
+What the hell is that?
+Woah!
+TER-MI-NAL MAL-FUNC-TION-ING
+Damn de-mons{85}
+SCI-EN-TIST: I'm get-ting out of the way!
+May-be I should-n't have done that{85}
+Comic Book
+Irish Post-card
+Can-cun Shot Glass
+Small Fi-gur-ine
+Jump-er Cab-les
+Sen-try Bot can-not open doors.
+SCI-EN-TIST: What are you do-ing out there?
+SCI-EN-TIST: Quick! Get in here!
+Um, who are you and what are you do-ing here?
+We came to do geo-lo-gi-cal re-search, col-lect spe-ci-mens, things of that na-ture. We thought we could con-tain the mon-sters by set-ting up a se-cu-ri-ty bar-rier to re-strict their move-ments. We did-n't stand a chance{85}
+How did you sur-vive?
+I lock-ed my-self in this room. It seems to be keep-ing me safe. I had a close call but man-aged to lock the de-mon in the stor-age room. All of our sup-plies are in there but I did-n't have any oth-er op-tion.
+Well, we're both go-ing to need sup-plies. How do I get in there?
+Are you in-sane? You don't want to go in there!
+Look, we need sup-plies. Now, how do I get in there?
+You have to hack the ter-min-al, but I sug-gest you grab the red se-cu-ri-ty card in case we need to get out of here quick-ly. Umm, you'll have to search the bod-ies. I just can't do it.
+Search the bod-ies and get the red se-cu-ri-ty card. I'll stay put.
+I'm stay-ing put.
+Need Red Key-card
+Major?! How the{85}
+MAJOR: Quick! Get back! They're com-ing!
+Who's com-ing?
+Come on hell-spawn!
+What in God's name is that?
+It's called the BFG. Here, take it.
+You're not go-ing to use it?
+I need to be quick on my feet. Time's run-ning out. You're on your own now{85} hope-ful-ly we will meet up again.
+MAJOR: Good luck!
+Riley?! How the{85}
+RILEY: They're com-ing! Take this!
+Wait, what?! Who's com-ing?!
+De-mons{85} I should've known.
+Hey! Over here!
+Damn, this thing is pow-er-ful!
+HELP!
+Hey you, what are you do-ing over there?
+I got trapped when the floor gave way! Can you help me?
+How? I'm not sure what I can do?
+I'm go-ing to jump so I need you to grab me and pull me in. The la-va is dead-ly, so please be care-ful!
+SCI-EN-TIST: Here goes noth-ing!
+SCI-EN-TIST: AHH!!!
+Ughh! If I ever sleep in peace,
+it'll be a mi-ra-cle!
+LA-VA|La-va is ex-tre-me-ly dead-ly. Watch your step and don't fall in-to it un-less you are look-ing for cer-tain death.
+Se-cure stor-age ter-mi-nal lock-ed down.
+Do you want to try to hack this com-pu-ter?
+Se-cure stor-age ac-cess grant-ed.
+Se-cure stor-age ac-cess de-nied.
+Se-cure Stor-age al-ready un-locked.
+No Bot Ac-cess
+Sen-try Bot Sta-tus:|Al-ready De-ployed
+Email:|To: J. Samuel-son|From: G. Van-der-hat|Je-re-my, I just want-ed to let you know that the dig is pro-gress-ing at an alarm-ing rate. We've be-gun ex-ca-va-ting a large cav-ern and the ele-va-tor sys-tem has been up and run-ning for some time. The team is very ex-ci-ted about po-ten-tial dis-co-ver-ies but are still con-cern-ed about se-cu-ri-ty and work-ing out-side the pri-ma-ry per-i-me-ter.|--Gar-ret
+Email:|To: G. Van-der-hat|From: J. Samuel-son|Gar-ret, I un-der-stand your men may be con-cern-ed for their safe-ty, but you must be-lieve me when I say we have the best men in the com-pany on se-cu-ri-ty de-tail. Just keep the dig go-ing and we'll all get home safe and sound once we're fin-ished.|--Je-re-my
+Email:|To: J. Samuel-son|From: G. Van-der-hat|Je-re-my, I know we've got the best team in com-pany, but my men are still wor-ried. There have been more tre-mors and even more strange noi-ses com-ing from various cav-erns. Our pro-gress has in-creased due to the fact that the men just want to get out of here.|--Gar-ret
+Email:|To: J. Samuel-son|From: I. Kelliher|Je-re-my, I was won-der-ing just where we were in terms of ex-ca-va-tion at the new out-post. Please up-date me as soon as pos-si-ble.|--CEO Kelliher
+Email:|To: I. Kelliher|From: J. Samuel-son|Mr. Chair-man, We are mak-ing pro-gress at an alarm-ing rate, how-ev-er the casual-ty rate is in-creas-ing. The work-ers are be-coming more con-cern-ed and I feel they may strike in due time.|--Je-re-my
+Email:|To: J. Samuel-son|From: I. Kelliher|Je-re-my, I want you to un-der-stand some-thing. Cas-ual-ties are min-or set-backs. It is im-por-tant that the ex-ca-va-tion con-tin-ues un-al-tered. Do what-ever it takes, and I mean that.|--CEO Kelliher
+No more email.
+You do not have enough UAC Cre-dits.
+Jon's AMEX
+Crum-pled Map
+Bro-ken Flash-light
+Ball-point Pen
+Ca-me-ra Flash Bulb
+35mm Film
+Chewed Foot
+Birth-ing Lube
+Orcs & Elves XVII
+Tap Screen to Use
+Tread-mill: Would you like to use? Re-quires 2 UAC Cre-dits.
+Be-gin Work-out
+Ele-va-tor Con-trol

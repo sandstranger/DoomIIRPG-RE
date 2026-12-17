@@ -172,10 +172,13 @@ Image* Applet::createImage(InputStream* inputStream, bool isTransparentMask)
 	int Width, Height, offBeg, BitsPerPixel, ColorsUsed, rgb, pitch;
 	img = (Image*)std::malloc(sizeof(Image));
 	img->texture = -1;
+	img->linearFilter = false;
+	img->isTransparentMask = false;
 	img->piDIB = (IDIB*)std::malloc(sizeof(IDIB));
 	img->piDIB->pBmp = nullptr;
 	img->piDIB->pRGB888 = nullptr;
 	img->piDIB->pRGB565 = nullptr;
+	img->piDIB->pPixels565 = nullptr;
 
 	// read header
     inputStream->offsetCursor(10);
@@ -210,7 +213,7 @@ Image* Applet::createImage(InputStream* inputStream, bool isTransparentMask)
 		img->piDIB->pRGB565 = (uint16_t*)std::malloc(img->piDIB->cntRGB * sizeof(uint16_t));
 
 		// read palette
-		std::memcpy(img->piDIB->pRGB888, inputStream->data + inputStream->cursor, img->piDIB->cntRGB * sizeof(uint32_t));
+		std::memcpy(img->piDIB->pRGB888, inputStream->data + inputStream->getCursor(), img->piDIB->cntRGB * sizeof(uint32_t));
 		for (uint32_t i = 0; i < img->piDIB->cntRGB; i++) {
 			img->piDIB->pRGB888[i] = SDL_SwapLE32(img->piDIB->pRGB888[i]);
 		}
@@ -320,17 +323,64 @@ Image* Applet::createImage(InputStream* inputStream, bool isTransparentMask)
 		img->width = img->piDIB->width;
 		img->height = img->piDIB->height;
 	}
+	else if (BitsPerPixel == 24) {
+		// [LOC] True-color 24-bit BMP (Russian comic pages). Pixels are packed
+		// into RGB565 right away, so no palette is needed.
+		int srcPitch = ((Width * 3) + 3) & ~3;
+		long long needed = (long long)offBeg + (long long)srcPitch * Height;
+
+		img->isTransparentMask = false;
+		img->piDIB->width = Width;
+		img->piDIB->height = Height;
+		img->piDIB->pitch = Width * 3;
+		img->piDIB->depth = 24;
+		img->piDIB->cntRGB = 0;
+		img->piDIB->nColorScheme = 0;
+		img->piDIB->ncTransparent = 0;
+
+		if (Width <= 0 || Height <= 0 || offBeg <= 0 || inputStream->getFileSize() < needed) {
+			Image::dispose(img);
+			img = nullptr;
+			Error("Invalid 24-bit image header");
+			return nullptr;
+		}
+
+		uint16_t* pixels = (uint16_t*)std::malloc((size_t)Width * Height * sizeof(uint16_t));
+		if (pixels == nullptr) {
+			Image::dispose(img);
+			img = nullptr;
+			Error("Out of memory loading 24-bit image");
+			return nullptr;
+		}
+
+		const uint8_t* base = inputStream->data + offBeg;	// (from the file's start: getTop is past the header already)
+		for (int y = 0; y < Height; y++) {
+			const uint8_t* row = base + (size_t)(Height - 1 - y) * srcPitch;
+			uint16_t* dst = pixels + (size_t)y * Width;
+			for (int x = 0; x < Width; x++) {
+				uint8_t b = row[x * 3 + 0];
+				uint8_t g = row[x * 3 + 1];
+				uint8_t r = row[x * 3 + 2];
+				dst[x] = (uint16_t)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+			}
+		}
+
+		img->piDIB->pPixels565 = pixels;
+		img->width = Width;
+		img->height = Height;
+		img->depth = 24;
+	}
 	else {
 		Image::dispose(img);
 		img = nullptr;
 
-		Error("Expected image bpp 4 or 8. Found bpp %d", BitsPerPixel);
+		Error("Expected image bpp 4, 8 or 24. Found bpp %d", BitsPerPixel);
 	}
 
 	return img;
 }
 
-Image* Applet::loadImage(char* fileName, bool isTransparentMask) {
+Image* Applet::loadImage(const char* fileName, bool isTransparentMask) {
 	InputStream iStream = InputStream();
 	Image* img;
 
@@ -398,7 +448,8 @@ void Applet::Error(const char* fmt, ...) {
 void Applet::Error(int id)
 {
 	std::printf("Error id: %i\n", id);
-	this->Error("App Error");
+	std::fflush(stdout);
+	this->Error("App Error %d", id);
 	this->idError = id;
 }
 

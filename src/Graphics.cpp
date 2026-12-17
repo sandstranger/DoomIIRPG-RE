@@ -346,14 +346,26 @@ void Graphics::drawRegion(Image* img, int texX, int texY, int texW, int texH, in
         data = (uint16_t*)std::malloc(w * h * sizeof(uint16_t));
         img->isTransparentMask = false;
 
-        for (w = 0; w < piDIB->height; w++) {
-            for (h = 0; h < piDIB->width; h++) {
-                uint16_t rgb = piDIB->pRGB565[piDIB->pBmp[piDIB->width * w + h]];
-                if (rgb == 0xf81f) {
-                    img->isTransparentMask = true;
+        if (piDIB->pPixels565 != nullptr) {
+            // [LOC] True-color image (24-bit BMP): pixels are already in RGB565.
+            for (w = 0; w < piDIB->height; w++) {
+                for (h = 0; h < piDIB->width; h++) {
+                    if (data != nullptr) {
+                        data[(w * img->texWidth) + h] = piDIB->pPixels565[piDIB->width * w + h];
+                    }
                 }
-                if (data != nullptr) {
-                    data[(w * img->texWidth) + h] = rgb;
+            }
+        }
+        else {
+            for (w = 0; w < piDIB->height; w++) {
+                for (h = 0; h < piDIB->width; h++) {
+                    uint16_t rgb = piDIB->pRGB565[piDIB->pBmp[piDIB->width * w + h]];
+                    if (rgb == 0xf81f) {
+                        img->isTransparentMask = true;
+                    }
+                    if (data != nullptr) {
+                        data[(w * img->texWidth) + h] = rgb;
+                    }
                 }
             }
         }
@@ -497,15 +509,30 @@ static bool isValidChar(char32_t ch) {
     return true;
 }
 
+// (by hand: c32rtomb encodes for the C locale, where nothing beyond ASCII may exist)
 static const char* char32_to_char_ptr(char32_t ch) {
-    static char buffer[5]; // 4 байта максимум для UTF-8 + 1 для null terminator
-    std::mbstate_t state = std::mbstate_t();
-    size_t len = std::c32rtomb(buffer, ch, &state);
-    if (len != static_cast<size_t>(-1)) {
-        buffer[len] = '\0';
-        return buffer;
+    static char buffer[5]; // 4 bytes at most in UTF-8 + 1 for the terminator
+    int len = 0;
+    if (ch < 0x80) {
+        buffer[len++] = (char)ch;
     }
-    return "";
+    else if (ch < 0x800) {
+        buffer[len++] = (char)(0xC0 | (ch >> 6));
+        buffer[len++] = (char)(0x80 | (ch & 0x3F));
+    }
+    else if (ch < 0x10000) {
+        buffer[len++] = (char)(0xE0 | (ch >> 12));
+        buffer[len++] = (char)(0x80 | ((ch >> 6) & 0x3F));
+        buffer[len++] = (char)(0x80 | (ch & 0x3F));
+    }
+    else {
+        buffer[len++] = (char)(0xF0 | (ch >> 18));
+        buffer[len++] = (char)(0x80 | ((ch >> 12) & 0x3F));
+        buffer[len++] = (char)(0x80 | ((ch >> 6) & 0x3F));
+        buffer[len++] = (char)(0x80 | (ch & 0x3F));
+    }
+    buffer[len] = '\0';
+    return buffer;
 }
 
 void Graphics::initGlyphCache() {
@@ -706,6 +733,8 @@ void Graphics::renderGlyph(char32_t c,int x, int y, int rotateMode) {
         image->piDIB->pBmp = nullptr;
         image->piDIB->pRGB888 = nullptr;
         image->piDIB->pRGB565 = nullptr;
+        image->piDIB->pPixels565 = nullptr;
+        image->linearFilter = false;
         image->isTransparentMask = true;
         image->texture = textureID;
         image->texWidth = w;
@@ -943,12 +972,13 @@ void Graphics::drawString(Image* img, Text* text, int x, int y, int h, int flags
     this->currentCharColor = 0;
 }
 
-void Graphics::drawChar(Image* img, char c, int x, int y, int rotateMode) {
+void Graphics::drawChar(Image* img, char32_t c, int x, int y, int rotateMode) {
     Localization* loc = CAppContainer::getInstance()->app->localization;
     int renderMode, index1, index2;
 
     loc->getCharIndices(c, &index1, &index2);
-    if (((143 < (uint32_t)index1) || (index2 < 0)) || (0x8f < index2)) {
+    const uint32_t lastCell = Localization::useRussian() ? 211 : 143;	// (the IPA's font ends there)
+    if (((lastCell < (uint32_t)index1) || (index2 < 0)) || (0x8f < index2)) {
         index1 = 30;
         index2 = 0;
     }

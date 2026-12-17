@@ -19,6 +19,7 @@ public:
 	int height;
 	int depth;
 	bool isTransparentMask;
+	bool linearFilter;
 	int texWidth;
 	int texHeight;
 	GLuint texture;

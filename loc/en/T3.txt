@@ -1,0 +1,398 @@
+
+[None]
+PLAY-ER
+Health:
+Cur-rent and max health
+Ar-mor:
+Cur-rent and max ar-mor
+Play-er Rank:
+Cur-rent Rank
+Cur-rent XP:
+Your ex-pe-ri-ence points
+Next XP Rank:
+XP to reach the next rank
+De-fense:
+Re-duc-es dam-age re-ceived
+Strength:
+Af-fects me-lee dam-age dealt
+Fo-cus:
+Af-fects chance to hit
+Evade:
+Af-fects chance to dodge
+STA-TUS
+Play-er
+In-for-ma-tion about your rank and XP
+Lev-el
+Pro-gress through this lev-el
+Me-dals
+LEV-ELS
+Time:
+Time spent on this lev-el
+Se-crets:
+Se-crets found / to-tal
+En-e-mies:
+En-e-mies killed / to-tal
+Turns:
+Turns on this lev-el
+Grade:
+Level Grade
+A+
+A
+B
+C
+D
+F
+--
+Grades
+Level
+Current
+Best
+Grades for all le-vels
+Loot Found:
+Items found / to-tal
+World Ob-jects:
+Ob-jects de-stroyed / to-tal
+To-tal time spent play-ing
+To-tal turns
+Deaths:
+To-tal num-ber of deaths
+Best Shot:
+Most dam-a-ging at-tack
+Shots Fi-red:
+Num-ber of shots fi-red.
+Shots Missed:
+Num-ber of shots missed.
+To-tal Dam-age:
+To-tal dam-age dealt
+WEAP-ONS
+Na-no drink:
+100\% SE-CRETS
+None
+Con-tin-ue  
+New Game  
+Op-tions   
+Mini Games
+Game Help 
+About     
+Exit      
+Other Games
+Con-fig-ure the game
+Help with the game
+Back
+Back         
+Re-turn to pre-vi-ous menu
+How to Play  
+Ba-sic con-trols
+How to Move  
+Move-ment con-trol de-tails
+How to At-tack
+Com-bat con-trol de-tails
+Sni-per Ri-fle 
+Sni-per Ri-fle con-trol de-tails
+Ar-mor Help   
+De-tails on how ar-mor works
+Item Help    
+De-tails how items work
+Hack-er       
+Help with the Hack-er mini-game
+Ma-trix Skip  
+Help with the Ma-trix Skip mini-game
+Pow-er--Up     
+Help with the Pow-er--Up mini-game
+Ef-fects List 
+Sta-tus ef-fect de-tails
+Cre-dits      
+Cre-dits
+View de-ve-lo-per cre-dits
+Exit Game?
+This will erase\nyour saved game.\n\nAre you sure?
+Are you sure?
+Re-sume Game
+Re-turn to the game
+IN-VEN-TO-RY
+HEALTH
+AR-MOR
+In-ven-to-ry
+All of your items
+PDA
+Logs im-por-tant in-for-ma-tion
+Save Game
+Save game pro-gress
+Load Game
+Re-store last saved game
+View Map
+View the lev-el map
+Sta-tus
+View game sta-tis-tics
+Re-start Lev-el
+Load auto--saved game
+Save & Quit
+Save game and exit
+Main Menu
+Exit to main menu
+Mini Game Menu
+Exit to mini-game menu
+Re-start Lev-el?
+Save & Quit?
+Load Game?
+You will lose\nall un-saved pro-gress.\nAre you sure?
+No Saved Game
+GAME HELP
+Tap Screen to
+Doom II RPG
+on
+off
+Sound
+Music Volume:
+Effects:
+Vi-brate
+Vi-brate:
+SoundFx Volume:
+Lan-guage:
+Go to Main Menu?
+Save Game 
+Don't Save
+Can-cel    
+Ty-cho
+Ci-chus
+Kep-ler
+UAC Ad-min
+UAC Labs
+UAC R&D
+Ge-hen-na
+Abad-don
+VIOS
+Earth
+Earth's moon
+Hell
+Test Map
+En-a-ble Sounds?
+Try Again?
+Load Saved Game
+Re-start Lev-el  
+Main Menu      
+Yes, please!
+No, thanks!
+Weap-ons
+Your weap-ons
+NA-NO DRINKS
+Na-no Drinks
+Your na-no drinks
+UAC CRE-DITS
+UAC Cre-dits
+Cre-dits you have ac-quired
+OTH-ER
+Use %01?
+Your health is
+Your ar-mor is
+at its max-i-mum.
+Ok
+Can-not con-sume drink.
+Can-not drink any more.
+Ef-fects at max-i-mum.
+ x
+Menu
+Load-ing Game{85}
+Game Load-ed
+Sav-ing Game{85}
+Yes
+No 
+ABOUT
+RANK-ING
+DIF-FI-CULT RANK-ING
+NIGHT-MARE RANK-ING
+Your Final Grade:
+Your Rank:
+Con-tin-ue Play-ing?
+Choose Game Mode:
+Nor-mal   
+Dif-fi-cult
+Night-mare
+Choose a Char-ac-ter
+Use your di-rec-tion-al pad to se-lect one of the three im-a-ges, then press "OK."
+Major
+Sarge
+Sci-en-tist
+Kira Morgan
+Stan Blazkowicz
+Riley O'Connor
+Major Morgan
+Ser-geant Blazkowicz
+Dr. O'Connor
+Choose this char-ac-ter?
+Stats
+Agi-li-ty:
+Ac-cu-ra-cy:
+IQ:
+High-er IQ means easier minigames
+[Failed]
+Sav-ing
+Ver-sion: 
+Save Game?
+Hack-er     
+Ma-trix Skip
+Pow-er--Up   
+Back       
+You got 
+De-tailed stats can be found in the In--Game Sta-tus menu un-der 'Level'
+This will exit DOOM II RPG\nand open a browser window.
+Get More Games
+Orcs & Elves II
+Wolf-en-stein RPG
+%01
+%02
+%03
+%04
+%05
+%06
+%07
+%08
+%09
+%10
+%11
+%12
+%13
+%14
+%15
+%16
+%17
+%18
+%19
+%20
+%21
+%22
+%23
+%24
+%25
+%26
+%27
+%28
+%29
+%30
+%31
+%32
+%33
+%34
+%35
+%36
+%37
+%38
+%39
+%40
+%41
+%42
+%43
+%44
+%45
+%46
+%47
+%48
+%49
+%50
+r_skipDecals
+r_skip2D
+Drive
+Shoot
+Aim-Shoot
+TurnShoot
+renderMode
+Off
+De-bug
+De-fault
+Change Map
+De-bug Sys-tem
+showLocation
+r_frames
+r_speeds
+r_skipCull
+r_skipBSP
+r_skipFlats
+r_skipLines
+r_skipSprites
+r_onlyRender
+No Clip
+One Shot Kill
+Skip Minigames
+Dis-able AI
+Equip for map
+God mode
+Give all
+Give map
+Im-age Mem_b:
+Sprite Mem_k:
+Line Mem_k:
+BSP Mem_k:
+Totl Mem_k:
+Free Mem_k:
+Avail MemK:
+Peak MemK:
+Used Mem_k:
+Tex Mem_k:
+Init Mem_k:
+Map Mem_k:
+In-fi-nite Loop
+In-fi-nite Re-cur-sion
+Un-handled Ex-cep-tion
+Code Block
+Re-paint Block
+Sound Block
+Ran-dom Sound
+Ran-dom Sound De-lay
+Back Light
+Ad-vance Time
+{85} {A9} {A9} {99} {99} {D8} {BC} {BD} {BE} {8C} {9C} {C0} {C1} {C2} {C3} {C4} {C5} {DF} {C8} {C9} {CA} {CB} {CC} {CD} {CE} {CF} {D1} {D2} {D3} {D4} {D5} {D6} {D9} {DA} {DB} {DC} {DD} {E0} {E1} {E2} {E3} {E4} {E5} {E7} {E8} {E9} {EA} {EB} {EC} {ED} {EE} {EF} {F0} {F1} {F2} {F3} {F4} {F5} {F6} {F9} {FA} {FB} {FC} {FD} {FF} {BF} {A1} {A2} x
+De-bug Font
+Ven-ding Ma-chine
+Con-firm Or-der
+Press UP/DOWN
+to change quan-ti-ty
+Tap item to buy
+Press back to go back  
+%01 x %02
+To-tal Cost: %01
+Snacks
+Meals
+You can't af-ford this!
+Re-turn To Play-er
+Auto-ma-ti-cal-ly re-turn to the play-er
+Show Heap
+Moon Cake
+Moon Shine
+Moon Tofu
+Moon Paste
+Space Chips
+Space Coo-kies
+Swiss Cheese
+Gou-da Cheese
+Ched-dar Cheese
+Cheese Crack-ers
+Mac n' Cheese
+Christy's Cake
+Baked Chips
+Fried Chips
+Su-gar Coo-kies
+Sni-cker Doo-dle
+Ma-ca-roon
+Scone
+Cho-co-late Bar
+Cann-ed Tuna
+Rai-sins
+Rice Cakes
+Ha-ba-nero Nuts
+Ja-la-pe-no Chips
+Ca-jun Chi-cken
+Creole Craw-fish
+Hot Ta-ma-les
+Kim Chi
+Bibimbap
+Vin-da-loo
+Cur-ry Rice
+Wat Har Bo
+Sri-ra-cha
+Comic Book
+Chevrons
+Arrows
+Classic
+Controls
+Layout
+Flip

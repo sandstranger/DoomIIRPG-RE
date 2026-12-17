@@ -1,0 +1,252 @@
+TALK|Tap screen to talk to char-ac-ters with chat bub-bles.
+LOCK-ED OB-JECT|Un-lock with a key-card. Find the cor-rect key-card to ac-ti-vate.
+WIN-DOW|De-stroy with most wea-pons.
+CRATE|Tap screen to open and get con-tents
+FOOD|In-stant-ly re-stores some health.
+NOTE|You made a PDA en-try. Open menu then se-lect PDA to read, or tap the Key-card slots to open the PDA.
+OB-STA-CLE|De-stroy it with a me-lee wea-pon, if you've found one.
+DOOR|Tap screen to open. Some doors must be un-locked with a key-card be-fore you can open them.
+WEA-PON SE-LEC-TION|Tap wea-pon icon to cy-cle weap-ons, or press MENU then se-lect "In-ven-to-ry".
+US-A-BLE OB-JECT|If you have the re-quired strength you can tear these out and toss them!
+HEALTH LOW!|Use a health pack, snack, or wa-ter from your in-ven-to-ry.
+HEALTH LOW!|Use a health pack, snack, or wa-ter from you in-ven-to-ry.
+SHOOT-ING BOT CON-TROLS|You are now in con-trol of a shoot-ing sen-try bot. Use di-rec-tion-al keys to move, and tap screen to fire. To un--de-ploy this sen-try bot, walk back in-to the play-er, tap screen, or se-lect "Re-turn To Play-er" from the menu 
+EX-PLO-DING SEN-TRY BOT|You are now in con-trol of an ex-plo-ding sen-try bot. Use di-rec-tion-al keys to move, and tap screen to self-de-struct. To un--de-ploy this sen-try bot, walk back in-to the play-er, tap screen, or se-lect "Re-turn To Play-er" from the menu.
+WA-TER PIS-TOL RE-FILL|You have re-filled your wa-ter pis-tol. You can do this at any sink, toi-let, or wa-ter spout.
+AR-MOR RE-PAIR STA-TION|Use to turn 5 ar-mor shards in-to a flak jac-ket.  Do-ing so will give you a per-ma-nent boost to your de-fense.
+SEN-TRY BOT DIS-CARD|You can hold on-ly one sen-try bot at a time. Since you hacked anoth-er sen-try bot, your old bot has been dis-card-ed. You may re-trieve the dis-card-ed bot when you no long-er have a bot on hand.
+VIR-TUAL TAR-GET PRAC-TICE|To be-come a great marks-man, go for head-shots, it's an auto-ma-tic crit-i-cal. Prac-tice makes per-fect! Zoom in and out us-ing the scroll bar, and ad-just the cross-hair po-si-tion by tilt-ing the dev-ice. Ses-sion ends af-ter 8 shots. Tap screen af-ter 8 shots to exit tar-get prac-tice.
+TREAD-MILL WORK-OUT|Be-come more agile by run-ning on tread-mills.  Al-ter-nate press-ing the left and right icons to take steps.  Tim-ing is cru-cial; step-ping too slow or too fast will cause you to fall off!
+WARN-ING|At-tack-ing a corpse with the chain-saw will de-stroy it, re-duc-ing the amount of loot you can col-lect. To loot first, switch to a weap-on other than the chain-saw, then tap screen.
+I want my mommy!
+Ho-ly hell, can't you do any bet-ter?  Wipe your tears and try again!
+Need prac-tice!
+You made it but you could use some prac-tice{85} may-be a lot of prac-tice.
+Wan-na-be Ma-rine
+Not yet a Ma-rine but you're on your way. Good job!
+Hard-core Ma-rine
+Great job! You could be a Doom Ma-rine!
+Doom Ma-rine
+You are the UL-TI-MATE DOOM MA-RINE!
+Exit
+Play
+To use, press MENU then se-lect "In-ven-to-ry" then "Na-no drinks", or tap the Armor icon on the HUD.
+To use, press MENU then se-lect "In-ven-to-ry" then "Oth-er".
+Fix me to say PDA in the "B" col-umn.  Text in "C" col-umn should say: To view notes, press MENU then se-lect "PDA".
+To use, press MENU then se-lect "In-ven-to-ry", or tap the Health icon on the HUD.
+Tap weap-ons icon to cy-cle weap-ons, or press MENU then se-lect "In-ven-to-ry".
+An err-or has oc-curred. Please try start-ing the ap-pli-ca-tion again.\n\nEr-ror De-tails:\n %01
+Game Saved
+Game Load-ed
+Skip
+Load-ing{85}
+En-ter
+Con-tin-ue
+Door is Lock-ed
+Turn Passed
+Health at max-i-mum
+Sor-ry!
+Stop
+De-tails
+||
+Load-ing Game
+Menu
+Leave
+Help
+Map
+More
+Pro-ces-sing{85}
+Just a mo-ment!
+Mon-ster is Im-mune!
+Mon-ster stun-ned!
+Last Shot!
+1 Shot Left
+%01 Shots Left
+Out of Range!
+%01 dodged!
+%01 blocked!
+Dodged!
+Missed!
+%01 missed!
+Crit! 
+%01 dam-age!
+De-flect-ed!
+Wea-pon De-flect-ed!
+%01 took %02 dam-age and died!
+%01 took %02 dam-age!
+Ammo: 
+Base Dam-age: %01 \n
+Ide-al Range: %01 -- %02 \n
+Ide-al Range: %01 \n
+De-flect: %01 \n
+For more de-tails go to "Ar-mor Help" un-der the "Help" menu.
+It burns!
+Can't hold more %01s.
+You got the key-card
+Got %01
+Got %01 %02.
+Ammo at max-i-mum
+%01 flees!
+%01 de-stroyed!
+%01%02x %03|
+%01%02|
+%01's raise failed!
+%01 rais-es %02!
+%01 fire dam-age!
+%01 poi-son dam-age!
+Tap Screen to Con-tin-ue
+Ammo
+Health
+Tar-get
+Sta-tus
+Ef-fects
+Lost %01 XP!
+Gain-ed %01 XP.
+LEV-EL UP: %01|
+Max Health: %01|
+De-fense: %01|
+Strength: %01|
+Ac-cu-ra-cy: %01|
+Agi-li-ty: %01|
+Health re-stored.|To see stats press MENU then se-lect "Sta-tus".
+Gain-ed %01 health
+%01 did %02 dam-age!
+Near Death!
+Low Health!
+Out of Ammo!
+Not Enough Ammo!
+Not Ful-ly Charged!
+Pain!
+Found Se-cret!
+Can-cel
+Se-lect
+0.1.3.en.lg8100
+Build 01
+BETA
+PgUp
+Tap Screen to Exit
+x%01
+Undo
+ Con-tents:|
+You Got:|
+Re-flect-ed %01 dam-age!
+# En-ter / * Back
+Mysterious oc-cur-ren-ces in-volv-ing UAC fa-ci-li-ties have eve-ry-one on high alert. Not much is known about the class-i-fied in-ci-dent on Mars but con-tain-ment is be-coming more dif-fi-cult as a se-ries of dis-tress sig-nals have been sent from a UAC out-post on Earth's Moon.  A con-tin-gent of Space Ma-rines, along with a rook-ie sci-en-tist, has been sent to in-ves-ti-gate{85}
+As the Icon of Sin turns to rub-ble and dust, the evil pres-ence you've felt dis-si-pa-tes. Though VIOS has been de-stroyed, you sense that else-where oth-er bat-tles are rag-ing.  You may have won this bat-tle, but the out-come of this WAR has yet to be de-cid-ed.  
+Con-grat-u-la-tions!|You have found all of the %01 in this lev-el.
+items
+se-crets
+en-e-mies
+break-ables
+No
+Yes
+%01 %02
+[Re-ceived noth-ing of any use]
+[Re-ceived %01 for %02 turns]
+De-stroyed %01 loot items
+Noth-ing of use
+Re-flec-tion
+Pur-i-fy
+Agi-li-ty
+Re-gen-er-a-tion
+De-fense
+Strength
+Evade
+Fo-cus
+An-ger
+Anti--Fire
+For-ti-tude
+Fear
+Air
+Fire
+Dis-ease
+Drunk
+Dizzy
+Hack-er
+Sort the squares ac-cor-ding to their co-lor on-to the cor-res-pon-ding co-lor col-umn.||Tap a co-lu-mn to pick up or drop a square.
+To se-lect/-de-se-lect a square, tap the square. Tap co-lu-mn to move square to that co-lu-mn.
+Turns:
+Goal
+Mem-o-ry col-umns re-stored! Tap screen to con-tin-ue.
+Mem-o-ry col-umn re-store failed! Tap screen to con-tin-ue.
+Ma-trix Skip
+Find the four cor-rect num-bers to break the code. Use the Skip Code to help you find the num-bers. Start-ing from the top left of the grid, ad-vance to the right as many spa-ces as the Skip Code in-di-cates, and ob-serve the num-ber in the space you land on. If the num-ber in the space is DIF-FER-ENT from the Skip Code, then tap the num-ber to add it to the code at the bot-tom of the screen. If the num-ber in the space is the SAME as the Skip Code, then SKIP this num-ber, and do NOT en-ter it. Re-peat this pro-cess again, start-ing from the last space you land-ed on, and con-tin-ue this pro-cess until all four num-bers are en-ter-ed. Use the Del-ete but-ton to erase the pre-vi-ous number. Use the Sub-mit but-ton to con-firm the code.
+Hint:
+Skip Code:
+En-ter your code
+Tap num-ber to pick a num-ber
+Code Ac-cept-ed!
+Code De-nied!
+In-cor-rect In-put!
+Se-lect a bot type
+Shoot-ing
+Ex-plo-ding
+Can be used to scout near-by ar-eas, col-lect items, and de-stroy en-e-mies with mount-ed ri-fle.
+Can be used to scout near-by ar-eas, col-lect items, and de-stroy en-e-mies with self--de-struct me-cha-nism.
+De-scrip-tion:
+WARN-ING!
+Sen-try Bot in-i-ti-a-ting de-fen-sive ac-tion.
+You are be-ing log-ged out. Good day.
+Pro-gress will be lost. Still exit?
+No room to de-ploy, step back.
+Re-ceived all the Sen-try Bot's items.
+Your Sen-try Bot has pe-rished!
+Sen-try Bot can-not open doors.
+Self--de-struct?
+Pow-er--Up
+Fig-ure out the unique code that adds up to the to-tal. To change a num-ber use up/down. Press "OK" to con-firm the se-lect-ed num-bers.  If the code is in-cor-rect, you will be giv-en 3 ad-di-tion-al chanc-es to fix the in-cor-rect code.
+Cre-dits: %01
+What would you like to do?
+Would you like to buy?
+Code ac-cept-ed! Pri-ces have drop-ped! 
+Hack failed!|In-i-ti-a-ting se-cu-ri-ty pro-to-cols. 
+Buy
+Hack
+High
+Low
+Cor-rect
+Press "OK" to Sub-mit
+Tap screen to Con-tin-ue.
+Wrong code!|Tries left: 
+You do not have enough ar-mor shards (5) to use this sta-tion.
+Would you like to turn 5 ar-mor shards in-to a flak jac-ket?
+Cre-at-ed a flak jac-ket|+%01 to De-fense
+Cre-at-ed a flak jac-ket|No De-fense Bo-nus|De-fense at Max
+MALLOC
+DELETE
+Re-turn
+Can-not de-ploy sen-try bot here.
+You are un-der at-tack!|Sen-try bot has re-turned.
+You are un-der at-tack!|Sen-try bot can-not be de-ployed.
+Dis-card
+Can-not dis-card sen-try bot here.
+No Bot Ac-cess
+You picked up a|dis-card-ed sen-try bot.
+Major Morgan
+Dr. O'Connor
+Sgt. Blazkowicz
+Loot-ed Items:
+None found!|
+Score:
+Head-shot!
+Body-shot!
+Leg-shot!
+Prac-tice Score: %01|+%02 to Ac-cu-ra-cy
+Prac-tice Score: %01|No Ac-cu-ra-cy Bo-nus
+Prac-tice Score: %01|No Ac-cu-ra-cy Bo-nus|Ac-cu-ra-cy at Max
+Hack Suc-cess-ful!|+%01 to I.Q.
+Hack Suc-cess-ful!|No Bo-nus.|I.Q. is at Max.
+You don't have the strength to pick this up!
+Hack Suc-cess-ful!
+Hack Failed!
++%01 to Strength|due to chain-saw use
+Work-out Pro-gress: %01\%
+Work-out Com-plete!|+%01 to Agi-li-ty
+Work-out Com-plete!|No Bo-nus.|Agi-li-ty is at Max.
+Work-out Failed!|Watch your step!
+Work-out Abort-ed
+Warn-ing:|Tread-mill ex-cee-ding safe-ty speed!
+Wa-ter Pis-tol Re-filled
+Wa-ter Pis-tol Al-ready Full
+In-suf-fi-cient Space.|Please de-lete|some files and|try again.
+Cloth-ing will|jam your chain-saw!

@@ -1,0 +1,17 @@
+# Build output
+/build/
+/dist/
+
+# Localisation working data (large / generated)
+/comic/
+/comic_src/
+/loc/*.bmp
+
+# Tool binaries and backups
+/tools/loc/*.exe
+*.bak
+
+# Original game data
+*.ipa
+*.jar
+/Doom2rpg.app/

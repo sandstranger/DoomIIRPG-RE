@@ -1,0 +1,185 @@
+
+Ty-cho
+RE-MIND-ER|You can save your game at any time. To save game, press Menu to open menu then se-lect "Save Game."
+HINT|To pass a turn and stay in place, tap character image.
+HINT|To change your weap-ons, tap on the weap-on icon.
+HINT|Health Packs re-store 80 health points. Use them wise-ly. 
+HINT|Push-ing against some walls un-covers se-crets.
+HINT|You can side step left and right -- to side step left, swipe screen left, to side step right, swipe screen right.
+HINT|Ar-mor helps re-duce the amount of dam-age an en-e-my does to you. If you have ar-mor, equip it by press-ing Menu to ac-cess the menu then choose in-ven-to-ry.
+Cap-tain: Eve-ry-one, bu-ckle up!
+Cap-tain: We're land-ing at Ty-cho Sta-tion.
+Cap-tain: Rough land-ing. Sor-ry about that!
+Cap-tain: What the{85} what was that?!
+Major: Some-thing strange is go-ing on here. 
+Some-thing strange is go-ing on here. 
+Major: Eve-ry-one, be on guard.
+Eve-ry-one, be on guard.
+HELP! There's{85}
+Die hell spawn!
+Fol-low me! HUR-RY!!
+Caldex
+It's about time you got here! We need all the as-sis-tance we can get. Hur-ry, let's get mov-ing!
+Some-one needs to stay here to meet the rest of our squad.
+Some-one needs to stay here to meet the rest of our squad. I'll stay. The rest of you move out.
+I'll stay.
+Al-right, you'll need this then. With luck, we'll meet up soon.
+We'll stay in touch via our comm link. Stay alert!
+Let's go!
+This area is un-sta-ble. You have to get out of here! 
+I can't aban-don the squad.
+Caldex said to get you out! I'll stay in the next room and wait as long as I can. Hur-ry!
+How do I find the oth-ers?
+They're head-ing to Maglev sta-tion. You'll need a blue key-card to get through. I gave mine to Caldex and{85} the tech in this room has the oth-er one. Er{85} I mean, what's left of him. Search the body and get the key-card{85} you don't have much time.
+Are you kid-ding me?! You want me to loot the corpse to your right?
+Did-n't know I'd be knee deep in the dead so soon.
+You're go-ing. I'm stay-ing. The on-ly way to get out is that key-card. I sug-gest you hur-ry up. Pick up the key-card, ga-ther as many sup-plies as you can and go!
+Find Maglev sta-tion to find the rest of your par-ty.
+Loot the corpse to get the Blue Key-card.
+Get the blue key-card off that{85} body over there.
+Maglev sta-tion is near the car-go bays. Hur-ry!
+Please, go. I'll wait as long as I can.
+LOOT-ING|To loot, stand next to a corpse, face it, then tap screen. A corpse that can be loot-ed will have a glow-ing out-line.
+Major Morgan
+Sgt. Blazkowicz
+Dr. O'Connor
+Damn! I have to warn the cap-tain and re-main-ing crew.
+COMM LINK: Dead-eye, this is Maelstrom, over.
+COMM LINK: Dead-eye, this is Ci-gar, over.
+COMM LINK: Um, hel-lo? This is Dr. O'Connor. Can any-one hear me?
+*hisss*
+Comm link's dead{85} I have a bad feel-ing things are go-ing to get worse.
+I should try to con-tact the squad.
+I should try the Comm Link again.
+COMM LINK: Fire-star One this is Maelstrom, over.
+COMM LINK: Fire-star One this is Ci-gar, over.
+COMM LINK: Hel-lo? Can any-one hear me? This is Dr. O'Connor.
+Comm link is dead{85}
+Still dead{85}
+Whoa!
+Voice across shaft:|THE BRIDGE IS OFF-LINE! YOU NEED TO POW-ER IT UP WITH THAT COM-PU-TER ON YOUR LEFT!
+Come on over!
+Thanks! The sys-tems are go-ing hay-wire and the peo-ple too. I mean, some of the crew are turn{85} turn{85} I{85} gggrl-rgl{85} I don't feel so good{85}
+Argh!
+DAHHH!
+You start-led me! Oh great, anoth-er Ma-rine! So are you go-ing to help or just stand there? Ugh, don't bo-ther an-swer-ing.
+What the{85}
+Oh sor-ry! You start-led me. Well, it's good that we have anoth-er sci-en-tist in our midst. Hope-ful-ly you can help us fig-ure out what's go-ing on around here.
+Gaahh!
+Door Mal-func-tion
+Ty-cho Stor-age 2B Log:|Al-vin, did you sign for this ship-ment of chain-saws? Super-vi-sor Kim in Car-go is giv-ing me lip about it. They were sup-posed to go up to Kep-ler. What use are they here?|--S.A. Fel-lows
+Ty-cho Stor-age 2B Log:|Wasn't me{85} but you can AL-WAYS use a good chain-saw!|--Al-vin McPeak
+Se-cure stor-age ter-mi-nal lock-ed down.
+Do you want to try to hack this com-pu-ter?
+Se-cure stor-age ac-cess grant-ed.
+Se-cure stor-age ac-cess de-nied.
+Se-cure Stor-age al-ready un-locked.
+Sys-tem Err-or:|Pow-er Fail-ure. Re-store pow-er in sub-sta-tion to pro-ceed.
+Dis-abled
+Pow-er Sub-sta-tion
+Sys-tem Prompt:|Pow-er Proc-es-sor Nom-i-nal
+Sys-tem Prompt:|Run-ning Di-ag-nos-tics
+Sys-tem Prompt:|Off-line
+Sys-tem Err-or:|Core dump in pro-gress: code 41 72 6D 61 64 69 6C 6C 6F 
+Sys-tem Prompt:|Sys-tem Re-set-ting. Two to go{85}
+Sys-tem Prompt:|Sys-tem Re-set-ting. One to go{85}
+Sys-tem Prompt:|Aux-il-ia-ry pow-er on-line. Base-line func-tions re-stored.
+Sys-tem Prompt:|Re-set-ting. Re-set two more.
+Sys-tem Prompt:|Re-set-ting. Re-set one more.
+Sys-tem Prompt:|That com-pu-ter to your left al-ways lies.
+Sys-tem Prompt:|That com-pu-ter to your right al-ways tells the truth.
+Sys-tem Prompt:|Don't trust all com-pu-ters.
+Vir-tual Tar-get Prac-tice: Would you like to play? Re-quires 2 UAC Cre-dits.
+You do not have enough UAC Cre-dits.
+Email:|To: D. Quinn|From: R. Antema|Mr. Quinn, is it real-ly nec-es-sary to take oth-er peo-ple's lun-ches out of the fridge? There's a ven-ding ma-chine down the hall, you know!|--Dr. Antema
+Email:|To: R. Antema|From: D. Quinn|Dr. Ene-ma, I do NOT take oth-er peo-ple's lun-ches. I would-n't eat your food if it was the last mor-sel on the Moon. The stuff you eat is so foul it makes me gag just think-ing about it{85} and the gas-es you ex-pel are ab-so-lute-ly pu-trid. Keep the stink in your own cu-bi-cle!|--Dave
+Email:|To: D. Quinn|From: R. Antema|It's Antema, you mo-ron! And it's not me con-tam-i-na-ting the hall-ways you thief!|--Dr. Antema
+Email:|To: All Employees|From: Caldex|What is all this talk about de-mons and pos-ses-sed souls? I want any-one who is aware of the source of these ru-mors to re-port to me im-me-di-ate-ly.|--Caldex
+No More Mes-sages
+Email:|To: P. Ham-er-shock|From: L. De-chant|Pat-ricia, I've been at the ter-mi-nals in the pow-er sub-sta-tion for hours; we're bare-ly run-ning at base-line. Some of the guys here are get-ting spo-oked. Do you have any news on what's go-ing on?|--Lee
+Email:|To: L. De-chant|From: P. Ham-er-shock|We're as much in the dark as you are. The folks here are pret-ty ner-vous too. Some are spout-ing non-sense about pos-ses-sed souls. Just keep those se-cu-ri-ty bridges on-line; ap-par-ent-ly we've got Ma-rines on the way.|--Pat-ricia
+Email:|To: P. Ham-er-shock|From: L. De-chant|Ma-rines? In-te-rest-ing{85} did-n't think this was a com-bat si-tu-a-tion. Any-way, un-less the pow-er sta-bi-li-zes, we'll have to call off death-match to-night.|--Lee
+Email:|To: C. Castle|From: M. Lake|Cal, what's go-ing on at the Kep-ler Site? My sub-or-di-nates are throw-ing around ru-mors like spit-wads.|--Max
+Email:|To: C. Castle|From: M. Lake|Cal, did you get my earlier mes-sage? What's go-ing on there?|--Max
+Email:|To: M. Lake|From: C. Castle|Max, we need help! There are weird{85} crea-tures ap-pearing out of no-where and some peo-ple down here are turn-ing [rest of mes-sage trun-cated]
+Email:|To: C. Castle|From: M. Lake|Cal, some peo-ple are head-ing out to Ci-chus base to help. Hang in there!|--Max
+Email:|To: Staff|From: Dir. Amador|It has come to my at-ten-tion that un-au-tho-rized per-son-nel have been us-ing Super-vi-sor Lake's wash-room. This is a PRI-VATE wash-room. Any-one caught vio-lat-ing this will be ter-mi-nated im-me-di-ate-ly.|--Of-fice of the Di-rec-tor
+Email:|To: Dir. Amador|From: Har-ry Larry|Why does Lake have his own pri-vate wash-room while the rest of us have to trudge all the way to the oth-er side of the sta-tion to take a leak? What are we sup-posed to do when the se-cu-ri-ty bridges are off-line, piss down a shaft?|--Har-ry
+Email:|To: Staff|From: M. Lake|I have a hand-i-cap that makes it nec-es-sary that I have my own pri-vate fa-ci-li-ties. It is writ-ten in my em-ploy-ment con-tract. I sug-gest you plan ahead and stay away from my pri-vate wash-room.|--M. Lake
+Email:|To: M. Lake|From: Har-ry Larry|Yeah, you're hand-i-cap-ped al-right. Plan ahead my ASS!|--Har-ry
+Car-go Bay Doors
+Ty-cho Sta-tion Maglev:|Trans-port to Ci-chus base ready for im-me-di-ate de-par-ture.
+To Ci-chus Base
+Dock-ing Ele-va-tor
+No more email.
+You made it! The oth-ers are head-ing to Kep-ler; the trou-ble seems to have start-ed up there. You should hur-ry if you want to join them. The rail sta-tion is past the car-go bays and Kep-ler is two stops along the Maglev rail.
+Get to the Maglev sta-tion, it'll take you to Ci-chus base. From there con-tin-ue on to Kep-ler. I'll try to fol-low, but first I've got to try to sta-bi-lize this se-cu-ri-ty sys-tem.
+Go!
+Hav-ing fun?
+Done yet?
+(whist-ling)
+Se-cu-ri-ty Sys-tem Sta-tus:|Ter-mi-nal Un-sta-ble; run-ning di-ag-nos-tics.
+Se-cu-ri-ty Sys-tem Sta-tus:|Emer-gen-cy shut-down ini-ti-a-ted.
+Se-cu-ri-ty Shaft Sta-tus:|Bridge Func-tion Re-stored
+Bridge Rai-sing
+Bridge Low-er-ing
+Main-te-nance Ac-cess
+Need Red Key-card
+Need Blue Key-card
+Find a Red Key-card to open Red Doors.
+I think Caldex wants to talk to you.
+Talk to Caldex; quit wast-ing our time!
+Grrrr! Arggh!
+[Key-board is smashed as if some-one was pound-ing on it]
+You equip-ped your wea-pon.
+Ac-cess De-nied:|West main-te-nance tun-nel hatch lock-ed from with-in.
+Ap-proach Con-trol:|Scan-ning Sys-tem Tra-con Fre-quen-cies.
+Ap-proach Con-trol:|No-body in-bound or out-bound. A slow day to-day.
+Ter-mi-nal in Sleep Mode
+ATM
+Sys-tem Mal-func-tion
+Out Of Or-der
+Log 2144--03--03|Glad we were able to get these new sys-tems in-stalled, qui-et and smooth. The Rhoom-ba 5000 is awe-some. Eve-ry-thing checks out fine.|-- R. Za-cha-ry (tech 007)
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Vi-tal signs nor-mal.
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Ele-vat-ed heart rate and adre-na-line lev-els.
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Vi-tal signs crit-i-cal. Seek med-i-cal at-ten-tion im-me-di-ate-ly.
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Vi-tal signs ex-cep-tion-al. If you think you have a na-no--drink-ing prob-lem, please re-port to the Med-i-cal Di-rec-tor-ate.
+Log 2144--03--10|009, can't be-lieve we didn't up-grade soon-er! These ma-chines are sweet! Eve-ry-thing checks out A okay.|-- R. Za-cha-ry (tech 007)
+Log 2144--03--17|Some strange things are hap-pen-ing to all of the ma-chines. Can't fig-ure it out.|-- R. Za-cha-ry (tech 007)
+PER-FOR-MANCE READ-ING|Sep-tic sys-tem at 88\% ef-fi-cien-cy.
+Log 2144--03--24|The air, wa-ter, sep-tic, and life sup-ports seem to be func-tion-ing but we're get-ting odd da-ta re-ports. We've called in a spe-cial-ist. Tech 007 is miss-ing.|-- C. Sukut (tech 009)
+Log 2144--01--16|Chris, please see what you can do about this unit. I can't touch the Echo Sier-ras un-til my new parts ship-ment ar-rives from Earth.|-- M. Burns (tech 116)
+Log 2144--02--04|I can't ca-li-brate the flow me-ters un-til the Mixom tech gets down here and ser-vi-ces this tank.|-- R. Za-cha-ry (tech 007)
+PER-FOR-MANCE READ-ING|Sep-tic sys-tem mal-func-tion.
+ --Mixom Glae-ven-scope--|    **ERR-OR**|Sen-sors need clean-ing.|Please con-tact ser-vice per-son-nel.
+Log 2143--12--22|This one's sched-uled for re-fur-bish-ment af-ter the first of the year. Hap-py Hol-i-days, eve-ry-one!|-- R. Za-cha-ry (tech 007)
+PER-FOR-MANCE READ-ING|*Read--out Dam-aged*
+PER-FOR-MANCE READ-ING|WARN-ING! Im-me-di-ate shut-down nec-es-sary!
+Log 2144--01--21|User re-port-ed in-con-sis-tent be-hav-ior, but I can't re-pro-duce. Will keep an eye on it.|-- R. Za-cha-ry (tech 007)
+Log 2144--02--27|Car-go per-son-nel are re-port-ing that their Man-i-fest Da-ta-base is hav-ing is-sues. I've placed a new pow-er sup-ply on or-der for this unit to see if it will fix the prob-lem.|-- R. Za-cha-ry (tech 007)
+Note to Car-go Bay Per-son-nel:|Who-ev-er took one of the ship-ments of chain-saws, please re-turn it. They're ex-pec-ting it up at the Kep-ler ag-ri-cul-tur-al fa-cil-i-ty.|--Super-vi-sor Kim.
+Ar-mor Re-pair Sta-tion
+Go away.
+Um, this com-pu-ter is tell-ing me to go away.
+AH, THAT'S JUST SAL{85} DON'T MIND HER. JUST KEEP AT IT.
+Leave me alone.
+Umm, I don't think this com-pu-ter's go-ing to co-ope-rate.
+JUST KEEP AT HER; SHE'LL RE-LENT.
+Fine! Here you go{85}
+Sen-try Bot can-not open doors.
+No Bot Ac-cess
+You al-ready have one
+De-mon-ic Dan-druff
+Lunar Tran-sit Pass
+Bro-ken Wrench
+Bloody Rab-bit's Foot
+Neck-lace of Teeth
+Hell-ish Idol
+Tan-gle of Wires
+Fried Cir-cuit Board
+UAC ID: "Max Lake"
+Pock-et Lint
+Hu-man Fin-ger
+Rub-ber Ducky
+Ac-tion Fig-ure
+Dead Bat-tery

@@ -30,14 +30,15 @@ void Image::dispose(Image* img) {
 }
 
 void Image::CreateTexture(uint16_t* data, uint32_t width, uint32_t height) {
+    GLint filter = this->linearFilter ? GL_LINEAR : GL_NEAREST;
     glEnable(GL_TEXTURE_2D);
     glGenTextures(1, &this->texture);
     glBindTexture(GL_TEXTURE_2D, this->texture);
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
+    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
 
     // [ASTC] ASTC on the OpenGL ES 3.2 path (GLAstc.h; 4x4), else as before. The image's own texels: the rest of the
     // power of two texture is padding its callers leave uninitialised

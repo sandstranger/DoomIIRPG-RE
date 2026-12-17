@@ -115,7 +115,7 @@ public:
 	void loadConfig();
 
 	Image* createImage(InputStream* inputStream, bool isTransparentMask);
-	Image* loadImage(char* fileName, bool isTransparentMask);
+	Image* loadImage(const char* fileName, bool isTransparentMask);
 
 	void beginImageLoading();
 	void endImageLoading();

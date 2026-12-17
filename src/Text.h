@@ -40,16 +40,23 @@ public:
 	int textCurOffset;
 	InputStream* textChunkStream;
 
+	// [LOC] The Russian translation (EmbeddedAssets.cpp: font and strings, in an encoding of its own: 0xBC to 0xFF are
+	// the letters). Its bytes become Unicode as they enter a Text, so the picture font, SDL_ttf and the case functions
+	// all see letters. Off: the IPA's English text, as it was.
+	static bool useRussian();
+	static const char* pick(const char* english, const char* russian) { return useRussian() ? russian : english; }
+	static char32_t toChar32(char c);
+
 	// Constructor
 	Localization();
 	// Destructor
 	~Localization();
 
 	bool startup();
-	static bool isSpace(char c);
-	static bool isDigit(char c);
-	static char toLower(char c);
-	static char toUpper(char c);
+	static bool isSpace(char32_t c);
+	static bool isDigit(char32_t c);
+	static char32_t toLower(char32_t c);
+	static char32_t toUpper(char32_t c);
 	Text* getSmallBuffer();
 	Text* getFatalErrorBuffer();
 	Text* getLargeBuffer();
@@ -76,7 +83,7 @@ public:
 	void composeTextField(int i, Text* text);
 	bool isEmptyString(int16_t i, int16_t i2);
 	bool isEmptyString(int i);
-	void getCharIndices(char c, int* i, int* i2);
+	void getCharIndices(char32_t c, int* i, int* i2);
 };
 
 // -----------

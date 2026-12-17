@@ -1,0 +1,99 @@
+
+UAC R&D
+RE-MIND-ER|Save your game at any time. Press "Menu" to open the menu and se-lect "Save Game".
+EX-PER-I-MENT IN PRO-GRESS
+EX-PER-I-MENT TER-MI-NATED
+Need Red Key-card
+Need Blue Key-card
+Um{85} ex-cuse me{85}
+SCI-EN-TIST: What are you do-ing here?!
+SCI-EN-TIST: You have no busi-ness be-ing here!
+SCI-EN-TIST: Leave, while you still can.
+SCI-EN-TIST: You will not get anoth-er warn-ing.
+TER-MI-NAL LOCK-ED
+I can take one more mon-ster{85}
+What the hell?
+This is not good.
+Not good{85}
+De-fin-it-ely not good{85}
+What are you do-ing? Are you mad!?!
+Ex-cuse me?
+You just shut down the pow-er go-ing to the hy-per-ther-mal plas-ma con-dens-er!
+So?
+So!?! By chan-nel-ing the pow-er I was able to seal the ex-per-i-ment cham-ber and cre-ate a safe room from the crea-tures run-ning amok!
+Oh{85} sor-ry.
+Now I'm doomed, DOOMED I TELL YOU!!!
+Why are you fol-low-ing me? I'm go-ing to get torn to shreds just like eve-ry-one else and I'd pre-fer it if no one watched.
+Lis-ten, I did-n't mean to break your safe room. I'm just try-ing to find a way out of here.
+If you're cra-zy enough to go to the pri-ma-ry lab-o-ra-to-ry, I hear there may be a way out through there. The sci-en-tists won't like the in-tru-sion.
+I think I can han-dle a bunch of sci-en-tists.
+You'll need a red key-card to get past the se-cu-ri-ty door, which I hap-pen to have.
+And let me guess, you're not go-ing to give it to me.
+Well you de-stroyed any chance I had at sur-viv-al, so I need some-thing to re-place that.
+What do you have in mind?
+There's a stor-age room for se-cu-ri-ty per-son-nel in the south-east-ern part of this lev-el, bring me a rock-et launch-er and I'll give you the key-card.
+Sounds easy enough.
+Take this, you'll need it to get in-to the stor-age room.
+Please hur-ry, I don't like hang-ing around un-armed.
+Geez!! 
+Oops, too late{85}
+I'm go-ing to have night-mares.
+Bet-ter search him for the key-card{85}
+The sci-en-tist might know the where-a-bouts of those re-spon-si-ble for eve-ry-thing. Ques-tion the sci-en-tist.
+Re-trieve the rock-et launch-er from the stor-age room and give it to the sci-en-tist.
+Use the red key-card to get through the red se-cu-ri-ty door and find those re-spon-si-ble for the cha-os spread-ing through the UAC fa-ci-li-ties.
+Day 1: The por-tal tech-nol-ogy has failed! We've cre-at-ed a path-way to some al-ter-nate di-men-sion or some-thing. I've lock-ed my-self in the ex-per-i-ment cham-ber to stay safe.
+Day 2: In my haste to find safe-ty I for-got to bring any food or wa-ter with me. The si-tu-a-tion is look-ing for dire as time goes on.
+Day 3: It is so damn boring in here! I'm go-ing to go cra-zy if I stay here much long-er.
+End of log.
+SCI-EN-TIST: Your med-dling will get you killed. 
+SCI-EN-TIST: I tried to warn you{85}
+Why are you do-ing this?
+Don't you care about hu-man-i-ty?!
+SCI-EN-TIST: It is all for the great-er good.
+SCI-EN-TIST: It's a shame you can't see that.
+SCI-EN-TIST: Now, if you'll ex-cuse me{85}
+*EX-PER-I-MENT INI-TI-A-TED* 
+Co-lor-Ma-gic 2300 XL: Warm-ing up{85}
+Co-lor-Ma-gic 2300 XL: Still warm-ing up{85}
+Co-lor-Ma-gic 2300 XL: Nice and toas-ty.
+NOOO!!!!!!!!
+To UAC Labs
+Ar-mor Re-pair Sta-tion
+Sen-try Bot can-not open doors.
+I don't talk to bots.
+This item is too heavy for the bot to car-ry.
+Con-nec-tion ter-mi-nated
+Major!
+Sarge!
+Riley!
+I don't have much time. VIOS has be-gun to cor-rupt my core sys-tems.
+Can't you stop him?
+Don't you think I've tried?!
+Sor-ry.
+VIOS is not of our world, or so-lar sys-tem for that mat-ter. It is a vir-tual re-pre-sen-ta-tion of some-thing hor-ri-ble, some-thing that is try-ing to en-ter our world.
+How is that pos-si-ble?
+Not sure, but he must be stop-ped. I fear that hu-man-ity is at risk{85} and as an-noying as you hu-mans are, I have grown fond of you.
+I knew it, you're not as grumpy as you lead eve-ry-one to be-lieve.
+Ugh, go away now.
+Pock-et Qu'ran
+Bro-ken Wrist-watch
+Soap on a Rope
+Toy Car
+Glow Stick
+Vir-tual Tar-get Prac-tice: Would you like to play? Re-qui-res 2 UAC Cre-dits.
+No Bot Ac-cess
+Se-cure stor-age ter-mi-nal lock-ed down.
+Do you want to try to hack this com-pu-ter?
+Se-cure stor-age ac-cess grant-ed.
+Se-cure stor-age ac-cess de-nied.
+Se-cure Stor-age al-ready un-locked.
+Sen-try Bot Sta-tus:|Al-ready De-ployed
+You do not have enough UAC Cre-dits.
+Spicy Buf-fa-lo Wing
+Meat Ther-mo-me-ter
+Bar-be-que Sauce
+Pros-the-tic Limb
+Glass Eye-ball
+Tap Dan-cing Shoes
+Mon-sters are near-by--it's not safe to use this now!

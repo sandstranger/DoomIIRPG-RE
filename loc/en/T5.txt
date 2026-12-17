@@ -1,0 +1,154 @@
+
+Ci-chus
+To Ty-cho Sta-tion
+To Kep-ler Site
+Cool-ant Tank
+Look out! They're com-ing!
+I'm go-ing to blow them in-to or-bit!
+What{85} no, wait!
+DIE!!!
+AHHHH!
+You're lucky the breach door low-ered in time. I can't be-lieve Steve's gone{85} he was a good man.
+The main lob-by's pres-sure seal has been com-pro-mised. The on-ly way out now is through the main-te-nance duct. I'll open it if you want out, but I'm stay-ing.
+Open the duct. I have to go.
+I hate say-ing this, but please o-pen the duct.
+I'm stay-ing.
+Se-cu-ri-ty Alert:|Due to re-cent un-ex-plained oc-cur-ren-ces, ar-rivals must check in at the se-cu-ri-ty desk through the main lob-by.
+Off Lim-its: De-pres-sur-ized Sec-tor
+Lad-der Con-trol
+No Bot Ac-cess
+JIG IT!
+YEAH!
+Oh, hey man{85} umm, did you need some-thing?
+Oh, hey{85} umm, did you need some-thing?
+Were you just{85} dan-cing?
+Umm{85} may-be? Well, I'm very busy so if you don't mind, I have work to do.
+Why are you fol-low-ing me?
+I was hop-ing you might be able to help me find the ca-fe-te-ria.
+I need to get to the ca-fe-te-ria.
+Oh, I wouldn't go out there if I were you. If you're real-ly hun-gry, find a ven-ding ma-chine. It's real-ly ug-ly out there. I'd stay put if I were you.
+Not an op-tion.
+*sigh* Un-for-tu-nate-ly, I don't be-lie-ve that is an op-tion.
+Humm, okay but I sug-gest you take one of these bots. They'll come in han-dy. If you come up against a ma-chine like this, hack the sys-tem to get one of these ba-bies. They may save your hide. 
+What are they for?
+This one's a shoot-er bot. It'll do some snoop-ing, pick up some use-ful items and even shoot mon-sters. You can de-ploy it at will.
+These may in-deed come in han-dy. Thanks!
+Hey, did you ever hear about the moon walk dance? I saw it in some an-cient vi-deo and it was pret-ty slick. Check it out!
+Uhhh{85} okay{85} hey, where're you go-ing?
+Cir-cuit Board
+Elec-tron-ic Box
+Set of Fuses
+Sev-er-ed Head
+Sen-try Bot Sta-tus:|Al-ready De-ployed
+Need Red Key-card
+Lo-cate key-card in the ca-fe-te-ria food con-veyor.
+You got the Ho-ly Wa-ter Pis-tol
+Liv-ing Quar-ters Log:|We've holed up in here to try to hide from those{85} what-ever they are. Beau-champ in Com-mu-ni-ca-tions in-ter-cept-ed some-thing from head-quar-ters about some "por-tals" pop-ping up{85} wait{85} BRB, Landau is here. HELP! LANDAU IS WITH THEM. HE HAS BEEN{85}
+No more Logs
+Ci-vil-ian 1: What the Hell are you do-ing?! Steal-ing cre-dits while the world is crumb-ling around us?! 
+Ci-vil-ian 2: If the world is end-ing, what do you care?
+Ci-vil-ian 1: Wait! Stop! PUT THAT WEA-PON AWAY! I HAVE THE DROP ON YOU!
+Mood Light-ing Con-trol Panel:|Cy-cle through the op-tions ac-cor-ding to your mood!
+Stan-dard Light-ing
+Ro-man-tic Light-ing
+Spooky Light-ing
+I Can't See A Thing
+Mood Light-ing Re-set
+Ter-mi-nal:|I AM VIOS.
+Ter-mi-nal:|A sen-try bot. How quaint. Put it away.
+Err{85} okay.
+VIOS: Amu-sing. 
+I real-ly don't have time for some UAC hack's Tur-ing Test.
+Great, ano-ther bad--man-ner-ed AI.
+VIOS: You'd be wise to watch your tongue with me{85} else I may take it and feed it to my pets.
+What the?!
+HA-HA-HA!
+That was fun! Now, to busi-ness. I would like you to al-lo-cate some re-sources to me.
+SAL: ^7Don't do it!
+SAL: ^7Delete the re-sources!
+SAL: ^7De-prive VIOS. Your soul de-^7pends on it!
+VIOS: ^1You pathetic fog of ones ^1and zeroes! 
+Choose Malloc. It is the right choice.
+Good. This is a much less mess-y{85} route. Ha-ha-ha!
+You de-sire punish-ment. So be it.
+I wish I could fin-ish this flesh-ling, but I must be else-where. We will meet again.
+Yes, this was quite amu-sing. Per-haps next time we will have more time.
+What on Earth was that?! I hope I find SAL again{85}
+Ter-mi-nal un-re-spon-sive.
+Door Mal-func-tion
+Sen-try Bot can-not open doors.
+Vir-tual Tar-get Prac-tice: Would you like to play? Re-quires 2 UAC Cre-dits.
+You again?
+Well what do you know, it's the com-pu-ter with at-ti-tude.
+Fas-cin-a-ting{85}
+*sigh* I'm SAL, UAC's cen-tral main-frame.
+SAL? What kind of name is SAL?
+It's a good ac-ro-nym. Nice to meet you, SAL.
+You're a very rude hu-man.
+Sor-ry. Hey, SAL, since you're the main-frame, you must have ac-cess to eve-ry-thing hap-pen-ing around here. Can you tell me what's go-ing on?
+If I give you some in-for-ma-tion, pro-mise to re-move your-self from this fa-cil-i-ty.
+Thank you for the offer, SAL. That is gen-er-ous of you.
+That's what I'm try-ing to do!
+Some hu-mans have un-leashed a strange en-ti-ty that I can-not com-pre-hend. This en-ti-ty has quite a bit of con-trol over the ma-te-ri-al and cy-ber worlds. It is very dan-ger-ous and it has made it un-safe here.
+Now you must leave. I've un-locked the door up ahead. Use cau-tion -- I sense this en-ti-ty is afoot. Move along now.
+Are you still here? I said, move along.
+Ter-mi-nal Non--re-spon-sive
+COMM LINK: *crack-le* Maelstrom, this is Ci-gar, over.
+COMM LINK: *crack-le* Ci-gar, this is Maelstrom, over.
+COMM LINK: *crack-le* Dr. O'Connor, this is Maelstrom, over.
+COMM LINK: Fi-nal-ly, a sig-nal! This is Maelstrom. Good to hear your voice. I just ar-rived at Ci-chus.
+COMM LINK: Maelstrom, this is Ci-gar. The comm link's been giv-ing me trou-ble but I'm glad to have you back on-line. Just ar-rived at Ci-chus.
+COMM LINK: Uh{85} uh hel-lo? Is that you, Major? Where are you?!
+COMM LINK: Major, I've got the Dr. and a civie with me. We've made it up to Kep-ler but I sure could use your help. I stashed a key-card for you in the ca-fe-te-ria in Ci-chus. Use the food tray con-veyor a few times and it'll come around. *crack-le*
+COMM LINK: I've got the Dr. and a civie with me. We've made it up to Kep-ler but I could use your help. I stashed a key-card for you in the ca-fe-te-ria in Ci-chus. Use the food tray con-veyor a few times and it'll come around. *crack-le*
+COMM LINK: We're at Kep-ler. Try to make your way here as soon as you can. We stashed a key-card in the ca-fe-te-ria for you at Ci-chus -- you'll need it to get out. The key-card is in the food tray con-veyor. Try it a few times and it'll come around. *crack-le*
+COMM LINK: Sarge! *crack-le* Gah!
+COMM LINK: Major? Major! *crack-le* Gah! Stu-pid an-cient tech-nol-ogy!
+COMM LINK: Major! *crack-le* Gah!
+Lad-der Con-trol Mal-func-tion
+PER-FOR-MANCE READ-ING|Cool-ant sys-tem pres-sure Lev-els Crit-i-cal!
+Cool-ant Con-trol
+Pri-ma-ry cool-ant tank pres-sur-i-zing{85}|WARN-ING: Cool-ant ves-sel pres-sure al-ready at crit-i-cal lev-els.
+This tank can-not re-lieve over--pres-sure event if ad-di-tion-al pres-sure is add-ed. To over-ride, use ter-mi-nal in the mon-i-tor-ing sta-tion on this lev-el.
+Se-cond-ary cool-ant tank pres-sur-i-zing{85}|WARN-ING: Cool-ant ves-sel pres-sure al-ready at crit-i-cal lev-els. Over--pres-sure event will not be mi-ti-gated.
+Emer-gen-cy over-ride:|Pres-sur-i-za-tion sys-tem will now al-low more than one tank at a time. USE EX-TREME CAU-TION: Over--pres-sure may oc-cur if de-sign to-le-rances are ex-cee-ded. 
+Cool-ant Sys-tem Sta-tus:|OVER--PRES-SUR-I-ZA-TION EVENT -- Cool-ant sys-tem re-routed. Pow-er lev-els at 50\% 
+Cool-ant Ter-mi-nal
+Con-trol Mal-func-tion
+Log 2144--02--12|We're see-ing in-ter-mit-tent heavy loads on the pow-er grid, but I haven't been able to track the source yet.|-- J. Klein (tech 114)
+Log 2144--01--16|I'm start-ing to see some pres-sure anom-a-lies in the cool-ant tanks. This may be caused by the re-cent pow-er spikes. Keep-ing an eye on them. |-- J. Klein (tech 114)
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Vi-tal signs nor-mal.
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Ele-vat-ed heart rate and adre-na-line lev-els.
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Vi-tal signs crit-i-cal. Seek med-i-cal at-ten-tion im-me-di-ate-ly.
+ --Mixom Glae-ven-scope--||Ana-ly-zing{85} |Ana-ly-zing{85} |Re-sults: Vi-tal signs ex-cep-tion-al. If you think you have a na-no--drink-ing prob-lem, please re-port to the Med-i-cal Di-rec-tor-ate.
+Log 2144--03--02|Month-ly ser-vice com-plete. Pow-er reg-u-la-tion sys-tems nom-i-nal. Next ser-vice sched-uled for 2144-04-02.|-- J. Klein (tech 114)
+Ter-mi-nal Mal-func-tion
+Ooh{85} not good.
+Umm{85} okay{85}
+Tap Screen to Use
+Tread-mill: Would you like to use? Re-quires 2 UAC Cre-dits.
+Be-gin Work-out
+You do not have enough UAC Cre-dits.
+Ac-cess to Maglev sta-tion has been lock-ed down through a near-by com-pu-ter ter-mi-nal.
+Mar-bles
+Gum Wrap-pers
+Bot-tle Open-er
+Nuts and Bolts
+Lin-ger-ie Cat-a-log
+Birth-day Card
+Mints
+Work Gloves
+Scalps
+De-mon-ic Charms
+An-cient Stone Idol
+Dried Eye-balls
+Toes--on--a--Stick
+Can of 3--in--1 Oil
+Crude Claw Shar-pen-er
+Bloody Shoe
+Eerily Life-like Ba-by Doll
+Pock-et Lint
+Hu-man Ear
+Pu-trid En-trails
+Ac-tion Fig-ure
+Fried Cir-cui-try

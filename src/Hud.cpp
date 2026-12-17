@@ -746,7 +746,7 @@ void Hud::drawBottomBar(Graphics* graphics) {
 	{
 		Text* texBuff = app->localization->getSmallBuffer();
 		texBuff->setLength(0);
-		texBuff->append("Wait");
+		texBuff->append(Localization::pick("Wait", "\xD1\xEA\xE0"));
 		texBuff->dehyphenate();
 		graphics->drawString(texBuff, 240, 320, 33);
 		texBuff->dispose();

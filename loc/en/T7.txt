@@ -1,0 +1,157 @@
+
+UAC Ad-min
+Hey, how did you get in here?!
+I'm not ex-act-ly sure{85} where am I?
+This is UAC's East Coast re-search fa-cil-i-ty.
+East Coast? The Moon doesn't have an East Coast!
+Moon? What are you talk-ing about? You're on Earth! You bump your head or some-thing?
+I'm{85} on{85} Earth?
+You're spook-ing me. I don't know what you're up to but I want no part of it.
+For-get it. Just tell me how to get out of here.
+Get out? The fa-cil-i-ty is un-der lock-down. You're stuck un-til it's over.
+You mean there's ab-so-lute-ly no way to get out of here?!
+Well, if you got ac-cess to the labs and hacked in-to the ad-min-is-tra-tor's com-pu-ter, may-be you could get out{85} but I would-n't go there if I were you. Lots of weird things go-ing on and I'm not so sure it's safe up there.
+I'll try my luck.
+You'll need a blue se-cu-ri-ty card to get in-to the ad-min-is-tra-tor's of-fice. I think there's one in the of-fice up the ramp from the square cor-ridor{85} if you're cra-zy enough to go get it. Well, I've got to get back to work so ex-cuse me.
+I'm busy. Got work to do.
+Where did you come from?
+Nev-er-mind{85} how do I get out of here?
+Umm, we're un-der lock-down{85}
+Yeah, I got that part. Which way to the labs?
+Umm, out the door?!
+Leave me alone{85} you're strange.
+Great, just need to make my way to the ad-min-is-tra-tor's of-fice.
+WORK-ER: EAT LEAD YOU MON-STER!
+WORK-ER: Ugh, how do I dis-en-gage the safe-ty?
+WORK-ER: AHH!!!
+RE-MIND-ER|Save your game at any time. Press "Menu" to open the menu and se-lect "Save Game".
+Email:|To: E. Bax-ter|From: K. Pomme|Erik, any word on when the guys down in R&D are go-ing to be fin-ished with the next pro-to-type? I have up-per man-age-ment breath-ing down my neck here and I don't have any-thing to do un-til the pro-to-type is ready. The share hold-ers meet-ing is less than a month away and they want some-thing con-crete to show in-ves-tors.|--Kim
+Email:|To: K. Pomme|From: E. Bax-ter|Kim, the pro-to-type is still a few weeks out. If you're real-ly look-ing for some-thing to do you could go vo-lun-teer as a test subject{85}|--Erik
+Email:|To: E. Nieslen|From: K. Pomme|Very fun-ny Erik. I know what goes on down in those labs and there's no way I'm go-ing to set one foot down there. Just tell the guys to hur-ry up and fin-ish the pro-to-type.|--Kim
+UAC Coded Ad-vi-so-ry:|The ad-min-is-tra-tion lev-el and oth-er sub-lev-els are un-der lock-down un-til the cur-rent si-tu-a-tion is re-sol-ved. All per-son-nel should re-main calm and con-tin-ue work as di-rect-ed.
+Email:|To: Ad-min Al-bert-son|From: I. Kelliher|Ad-min-is-tra-tor Al-bert-son, our re-search-ers on Mars in-form me that they are wait-ing on the re-sults of sev-er-al ex-per-i-ments as-signed to your fa-cil-i-ty. Please let me know where these ex-per-i-ments stand.|--CEO Ian Kelliher
+Email:|To: I. Kelliher|From: Ad-min Al-bert-son|Mr. Chair-man, our sci-en-tists are work-ing full sched-ules but we are un-a-ble to keep up with the amount of work that has been as-signed to our fa-cil-i-ty. If we try to in-crease our yield we will be op-er-at-ing out-side safe pa-ra-me-ters.|--Ad-min-is-tra-tor Al-bert-son
+Email:|To: Ad-min Al-bert-son|From: I. Kelliher|Ad-min-is-tra-tor Al-bert-son, your job is to in-sure that the com-pany sees re-sults. If you are un-a-ble to pre-sent those re-sults you may need to re-think the way you oper-ate your fa-cil-i-ty, or I may need to re-think who is in charge.|--CEO Ian Kelliher
+Email:|To: G. Mumbi|From: E. Water-son|Gandhi, what is up with these print-ers? I can't get a sin-gle one to work pro-per-ly. Can we get some-one to fix these.|--E. Water-son
+Email:|To: E. Water-son|From: G. Mumbi|Mr. Water-son, I am sor-ry you are hav-ing trou-ble with our print-ers to-day. Could you please send me your cust-o-mer ser-vice num-ber? Once I get that in-for-ma-tion I will be in a bet-ter po-si-tion to help you.|--G. Mumbi
+Email:|To: G. Mumbi|From: E. Water-son|Gandhi, what cust-o-mer ser-vice num-ber are you talk-ing about? I did-n't buy these damn things, I have no idea who did, and I have no idea where that num-ber could be. Just send some-one to fix the print-er!|--E. Water-son
+*Print-er Queue*|Lisa -- Gra-phic Doc|Lisa -- Test Doc|John -- Gra-phic Doc|Lisa -- Gra-phic Doc|Erik -- Blank Page
+Email:|To: J. Alard|From: W. Gate|James, I real-ly need the pro-duct sum-ma-ries for the meet-ing to-mor-row, any idea when you'll have them ready?|--Bill
+Email:|To: W. Gate|From: J. Alard|Bill, I'll have them on your desk first thing in the morn-ing, sor-ry about the de-lay. A lot of my staff has been sick so its been a lit-tle hard to get eve-ry-thing done.|--James
+Email:|To: J. Alard|From: W. Gate|James, Thank you. Hope-ful-ly your team will start feel-ing bet-ter soon enough.|--Bill
+Email:|To: E. Wido|From: A. Feng|El-len, have you heard from the di-rec-tor? We've been in de-ve-lop-ment for a few months now and we're wait-ing on pro-duct feed-back be-fore we move in-to the next phase of de-ve-lop-ment.|--An-drew
+Email:|To: A. Feng|From: E. Wido|An-drew, I haven't seen the di-rec-tor in quite some time. He's been out of the of-fice for a while now. He's caught some-thing nas-ty, must've picked it up while he was in Ve-gas a few months ago. You know how cra-zy it can be over there.|--El-len
+Email:|To: E. Wido|From: A. Feng|El-len, I do know how cra-zy it can get. If you do see the di-rec-tor can you send him my way? I've got a ton of ques-tions I'd like to ask.|--An-drew
+Need Blue Key-card
+Find the blue se-cu-ri-ty card need-ed to get in-to the ad-min-is-tra-tor's of-fice.
+Make your way to the ad-min-is-tra-tor's of-fice and and look for a way to by-pass the lock-down.
+AACK!!
+Ar-rived
+Ex-press ele-va-tor to ad-min. Would you like to go up?
+Would you like to go down?
+To UAC Labs
+Richard
+DOOR LOCK-ED
+AC-CESS RE-STRICT-ED BY AD-MIN-IS-TRA-TOR
+Great, key-card and sleep-ing mon-sters!
+If I can get there with-out wak-ing{85}
+* SNAP *
+these crea-tures.
+TER-MI-NAL MAL-FUNC-TION-ING
+Ex-cuse me, how do I get to the labs?
+Labs? Why would you want to go there?
+You haven't no-ticed any-thing strange hap-pen-ing around here?
+Strange? How so?
+Strange as in mon-sters and un-dead roam-ing the hall-ways?
+Have you been drink-ing?! That's some cra-zy stuff you've got in your head!
+There real-ly are mon-sters roam-ing the halls! Its not safe!
+Rrright! I{85} umm{85} need to get back to work. See you around!
+Like I said, mon-sters{85}
+AHH!!!
+Co-lor-Ma-gic 2300 XL: Out of pa-per! Find some and put it in.
+Co-lor-Ma-gic 2300 XL: Pa-per jam! Pull out the pa-per or con-tact IT per-son-nel.
+Co-lor-Ma-gic 2300 XL: Huuunn-rrraaa!
+Co-lor-Ma-gic 2300 XL: Print-er off-line. Con-tact IT de-part-ment for as-sis-tance.
+Co-lor-Ma-gic 2300 XL: Print-er on-line
+Wow, that's a first.
+I spoke too soon{85}
+What the{85}
+No more email.
+Thanks for get-ting me out! Feels like I've been trapped in that ele-va-tor for-ever.
+How did you get stuck?
+I was on my way to see the ad-min-is-tra-tor when the fa-cil-i-ty went in-to lock-down and the ele-va-tors stop-ped func-tion-ing. It's a good thing I emp-tied my blad-der just be-fore head-ing out!
+Well, be glad you were stuck. It was prob-a-bly the saf-est place to be.
+What do you mean?
+The fa-cil-i-ty is over-run by mon-sters and un-dead.
+Okay! Nice talk-ing to you. I got-ta go now.
+WORK-ER: What a nut job{85}
+Why won't peo-ple be-lieve me?!
+Humm, there's some-thing on the floor{85}
+A sni-per scope. This will sure come in han-dy!
+Door Un-locked
+Sen-try Bot can-not open doors.
+Sen-try Bot can-not use ele-va-tors.
+Let us con-tin-ue where we left off.
+Where are you?!
+VIOS: ^1Here
+VIOS: ^1And here
+In this place I can be any-where and eve-ry-where. I am pow-er and I can share my pow-er with those who aide me.
+Give me what I want. Choose Malloc!
+Wise choice.
+You dis-ap-point me. Ah well, at least I will en-joy drain-ing you slow-ly.
+HA-HA-HA! You have a bite! I seem to get called away when-ever we are hav-ing fun. Till next time.
+Lab doors un-locked
+What in the world{85}
+Scope
+Man, that was rough. 
+Where am I?
+I should prob-a-bly radio the oth-ers.
+Comm Link: Doc-tor, Ci-gar, re-port in!
+I must be out of range. I bet-ter scout around and fig-ure out where I am.
+Comm Link: Maelstrom, do you copy?
+Damn. These in-fer-nal things nev-er work.
+Comm Link: Major? 
+Comm Link:Sarge?
+Comm Link:Is there any-one on this thing?
+Looks like I'll have to do this alone.
+Comm Link:*hiss*
+Hey!
+Come on SAL, please be there{85}
+You again{85} and I see you used the por-tal.
+SAL, what is go-ing on here? How did I get from the Moon to the Earth?
+I don't have time to an-swer stu-pid ques-tions. What you need to know is that VIOS is here and he's get-ting more pow-er-ful.
+What is he? What does he want?
+He's dif-fer-ent. He seems to be look-ing for some-thing. Try to stay alive. I may need you.
+Gee, thanks for car-ing.
+Con-nec-tion to SAL ter-mi-nated
+I have a bad feel-ing about this{85}
+I need in-for-ma-tion{85}
+Come for-ward mor-tal.
+Pock-et Bi-ble
+Hu-man Fin-ger
+Rub-ber Ducky
+Ac-tion Fig-ure
+Dead Bat-tery
+I think I heard some-thing{85}
+What are you do-ing in here?
+Please, leave me alone!
+Why are you crawl-ing through the ceil-ing?
+I had noth-ing to do with it. I was fol-low-ing or-ders. I swear, I did-n't know about these de-mons. I was told eve-ry-thing was con-tained!
+What are you talk-ing about? What is go-ing on?
+SAL has all the da-ta. She will be able to clear my name. She'll make it right! I just have to copy her files and save it some-where.
+WORK-ER: Ugh!
+WORK-ER: Don't feel{85}
+ARGH!
+Sen-try Bot Sta-tus:|Al-ready De-ployed
+No Bot Ac-cess
+You do not have enough UAC Cre-dits.
+UAC Em-ploy-ee
+Tweezers
+Moldy Warm Pock-et
+Chip-ped To-ma-hawk
+Bloody Wow-sham
+Thing 3
+Pop-si-cle Stick
+Tap Screen to Use
+Tread-mill: Would you like to use? Re-quires 2 UAC Cre-dits.
+Be-gin Work-out

@@ -1,0 +1,135 @@
+
+Kep-ler
+To Ci-chus Base
+Un-locked Blue Door
+Fer-ti-li-zer Tank
+Email:|To: C. Castle|From: M. Lake|I doubt you'll get this, Cal, but the Ma-rine trans-port is about 2 hours out. Hang in there. Help is on the way.|--Max
+Email:|To: T. Sabnani|From: R. Nguyen|Hey, man. Do you know what this Zanax guy is about? He just takes my work-ers and doesn't say when I'll get them back.|--Rick
+Email:|To: R. Nguyen|From: T. Sabnani|No, dude. The guy's like a zom-bie -- like he's pos-ses-sed or some-thing. I asked the boss-man about him once and just got a cold stare.|--Tom
+Email:|To: T. Sabnani|From: R. Nguyen|Oh, man{85} get this. I just talked to Lee down at Ty-cho and she said the guy's not even on the man-i-fests. They don't even know how or when he comes and goes!|--Rick
+No more email.
+Thank god, you're hu-man! Are you part of the res-cue team?
+We hadn't been aware a res-cue was need-ed{85} so no. But it seems we're in need of one. I'm try-ing to fig-ure out what's go-ing on.
+I don't know much. Peo-ple have been get-ting real-ly se-cret-ive. I do know that some folks came through here a lit-tle earlier and head-ed to the oth-er side of this fa-cil-i-ty. Is that where you're head-ed?
+Yes, if that's where they went.
+Well, you'll need a se-cu-ri-ty key-card to get over to that side. I gave mine to Caldex just a lit-tle bit ago but he might still be around. May-be you can find him.
+Caldex? Great! I'll go look for him.
+He was near{85} wait{85} what was that{85}?
+Oh hi there lit-tle guy. You're not so scary{85}
+AAHHHhhhh{85}
+WARN-ING:|Jump-ing down an ele-va-tor shaft is prob-a-bly not the wis-est course of ac-tion.
+Ele-va-tor Mal-func-tion
+Ele-va-tor Shaft
+Need Red Key-card
+Need Blue Key-card
+Find a Red Key-card to open the Red Door.
+Find the Blue Key-card.
+Find the switch that opens the se-cret lab.
+Find Caldex. He may have a key-card you need.
+Log 2144--01--12:|Spe-ci-mens cap-tu-red fol-low-ing the ini-ti-al pri-ma-ry por-tal grid pow-er-up. Suc-cess-ful-ly sus-pend-ed in sta-sis for fur-ther stu-dy.|-- X. Zanax
+Log 2144--01--13:|Have just re-ceived con-fir-ma-tion from Dr. Gue-rard on Mars that he is en-coun-ter-ing si-mi-lar fau-na in his lat-est re-search.|-- X. Zanax
+Log 2144--02--07:|We are clas-si-fying this spe-ci-men as an "imp," though my as-sis-tant has tak-en to on-o-mat-o-po-et-i-cal-ly call-ing it "Gwocklego" af-ter its cu-ri-ous vo-cal-iza-tions.|-- X. Zanax
+Log 2144--02--08:|This imp seems par-tic-u-lar-ly re-sis-tant to sta-sis sus-pen-sion. It ap-pears sta-ble for now, but ex-er-cise ex-treme cau-tion when han-dling.|-- X. Zanax
+Log 2144--02--05:|The crea-tures are high-ly re-sis-tant to pain and in-jury, which has made spe-ci-men acq-ui-si-tion trou-ble-some. It's been dif-fi-cult to sub-due a crea-ture with-out mor-tal-ly wound-ing it.|-- X. Zanax
+Log 2144--02--06:|Ad-di-ti-on-al-ly, in-it-ial field re-ports in-di-cate the crea-tures ex-hi-bit var-y-ing tol-er-ance for dif-fer-ent types of weap-on at-tacks. Ex-per-i-men-ta-tion will help us de-ter-mine the most ef-fi-cient means of sub-du-ing these crea-tures.|-- X. Zanax
+No more logs.
+GAAAH!
+Sneaky!
+Cir-cuit Board
+Elec-tron-ic Box
+Set of Fuses
+Un-rec-og-niz-able Parts
+(Be-hind the Door) STOP! Don't send that bot through the por-tal, you idi-ot! We won't be able to sta-bi-lize it! STOP! LOOK OUT!
+Now you've done it!
+We have no con-trol over that por-tal now!
+Now what?
+AAAHH-HHH!
+What in Hades?
+POI-SONED|Each turn with-in the pes-ti-cide de-creas-es 10 ac-cu-ra-cy (max --30) and 10 health points. Ef-fects last 30 turns.
+*cough* Don't go in there! *cough* A pes-ti-cide tank blew. The whole place is gas-sed and very nox-ious. It's no place for hu-mans{85} ro-bots may-be, but not hu-mans. Now if you'll ex-cuse me, I've had quite enough of this.
+PER-FOR-MANCE READ-ING|Fer-ti-li-zer de-liv-ery sys-tem op-er-at-ing nom-i-nal-ly. How-ev-er, pes-ti-cide sys-tem seems to have mal-func-tion-ed. Call main-te-nance.
+Oh{85}kay{85}
+Atrium 02 Log|2144--01--08:|Please do not tend to any-thing in this atrium un-til we have a bet-ter sense of what killed eve-ry-thing here. If you have any in-for-ma-tion to con-tri-bute to the in-ves-ti-ga-tion, please email me di-rect-ly.|-- Dir. Castle
+Sen-ding bots through por-tals is a no--no.
+Sen-try Bot can-not open doors.
+Sen-try Bot Sta-tus:|Al-ready De-ployed
+No Bot Ac-cess
+Tap Screen to Use
+Tread-mill: Would you like to use? Re-quires 2 UAC Cre-dits.
+Be-gin Work-out
+You do not have enough UAC Cre-dits.
+Green-house Log|2144--02--26:|In spite of hav-ing to work around Dr. Zanax's{85} well, what-ever he's up to, we've man-aged some real break-throughs. The adap-ted hydro-ponics with the new ap-proach to pro-ces-sing the lunar re-golith is ex-tre-me-ly pro-mis-ing.
+Green-house Log|2144--03--09:|I want to go on re-cord with a com-plaint about Dr. Zanax. His con-stant re-di-rec-tion of pow-er, per-son-nel, and oth-er re-sources has se-ri-ous-ly hind-er-ed our abi-li-ty to work.|--Dr. Spen-cer.
+Caldex?!
+Oh, hi. I know you, don't I? *sniff * *cough* 
+Oh, hel-lo Major! *sniff* *cough*
+Oh, hel-lo Sarge!
+Oh, hel-lo Dr. O'Reilly
+What are you do-ing run-ning on the tread-mill at a time like this?
+Oh come on, tell me you haven't done the same to work on your butt{85} er, I mean agi-li-ty{85} *cough*
+What's go-ing on? Where are the oth-ers?
+They moved on to the oth-er side of the fa-cil-i-ty fol-low-ing a lead about some por-tal tech-nol-ogy. *sniff* Why there's por-tal tech in an argicult{85} agritur{85} plant fa-cil-i-ty es-capes me, and I've been on the Doom for more than a year. I mean Moon.
+I need to catch up to them, but I can't with-out a key-card.
+Ahh, the Red Key-card. Yes, I've got it. I'll give it to you for 50 UAC cre-dits.
+Just kid-ding! Here you go.
+I'm go-ing to stay around this pop-corn stand a while un-til I feel a bit bet-ter. I think I got too much pes-ti-cide in my sys-tem.
+Okay. Thanks Caldex. Take care of your-self.
+You too. I'll see you next week, Mary. *cough*
+Move along. I'll stay and guard the cho-co-late.
+Caldex: *huff* *puff* Man, I'm exhausted{85}
+So tired{85}
+{85}need a nap.
+Zzzz{85}
+Caldex?  Wake up!
+Zzzz{85} no, more to the left{85} zzz{85} yeah, right there{85} *snort*
+Why are you sleep-ing in here?
+*wheeze* I got a big lung-ful of pest-i-cide when the tank blew. I figured I'd *hack* come over to the hyd-ro-pon{85} uh, hyd-ro-cort{85} uh, the little plant grow-ing lab to chill out for a whi-le. *cough* I feel kind-a woo-zy.
+Sorry to hear that.
+So am I. *gasp* This is tot-ally put-ting me behind on my jog-ging. *cough*
+Vir-tual Tar-get Prac-tice: Would you like to play? Re-qui-res 2 UAC Cre-dits.
+Caldex
+Well Ma-rine, you seem to be do-ing well but don't get over con-fi-dent. VIOS has its sights on you. Be care-ful.
+Dr. O'Connor, for a sci-en-tist you have fared much bet-ter than I would have guess-ed. Nev-er-the-less, you could use some help. Near the pes-ti-cide con-tam-i-na-tion there's an al-cove with two Sen-try Bot ter-mi-nals. Be-hind the Sen-try Bot on the right is a se-cret room with sup-plies. Good luck.
+I think I'm start-ing to grow on you SAL.
+Thank you, SAL.
+Thank you, SAL, but I did find that on my own. Do you have any oth-er in-for-ma-tion?
+Some hu-mans are toy-ing with dan-ger. The forces that have been un-leashed can-not be eas-i-ly stop-ped and this evil has leapt in-to the vir-tual world. This must be stop-ped.
+We'll do what needs to be done.
+This must be stop-ped how?
+Do what-ever you can. There is great per-il.
+Major, watch your step! A cou-ple of work-ers al-ready fell to their deaths. The Doc-tor and I were look-ing in-to some-thing about por-tals when this whole area start-ed com-ing down. We'll con-tin-ue our search. You'll need to find anoth-er way through.
+Ser-geant, watch your step! A cou-ple of work-ers al-ready fell to their deaths. The Doc-tor and I were look-ing in-to some-thing about por-tals when this whole area start-ed com-ing down. We'll con-tin-ue our search. You'll need to find anoth-er way through.
+Dr. O'Connor, watch your step! A cou-ple of work-ers al-ready fell to their deaths. Sarge and I were look-ing in-to some-thing about por-tals when this whole area start-ed com-ing down. We'll con-tin-ue our search. You'll need to find anoth-er way through.
+There's a se-cret lab near-by but I on-ly got the en-try code. I should be able to re-veal the switch re-motely from here. There, that ought to do it. It should be pret-ty easy to find the switch now.
+You're go-ing to need the blue key-card for the switch. One of the sci-en-tists had it, but we're not sure what hap-pened to him. The key-card could be any-where. I'd look through dead bod-ies, just in case. Good luck. We'll see you on the oth-er side.
+Here goes noth-ing!
+I won-der how that beast got a hold of the key-card{85} un-less{85} I'm creep-ing my-self out. Bet-ter high tail it out of here!
+GRRR!
+RE-MIND-ER|You can save your game at any time. Press "Menu" to open the menu and se-lect "Save Game".
+Anoth-er por-tal!
+Sto-rage Log|2144--02--07:|This is the third re-pair work or-der I've put in. The el-eva-tor real-ly needs to be fixed! It is dan-ger-ous!
+Chi-nese Fin-ger Pri-son
+Bot-tle Caps
+Cork-screw
+Ex-pired Rail Pass
+Ro-mance No-vel
+Soil-ed Hand-ker-chief
+Rat Pelts
+Dried Flow-ers{85}
+Vial of{85} Some-thing Green
+Brim-stone
+Shar-pened Fe-mur
+Dried Spleens
+No-ses--on--a--Stick
+Can of 3--in--1 Oil
+Horn Pol-isher
+Bloody Glove
+Charred Fam-i-ly Por-trait
+437 Pinky Em-bry-os
+Be-ret & Mime Make-up
+Ger-man Hatch-back Car
+Green Goo
+Bag of Bone Frag-ments
+Hu-man Ashes
+Bot-tle Open-er
+De-mon Pa-ra-sites

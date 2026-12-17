@@ -464,7 +464,7 @@ void SentryBotGame::drawSuccessScreen(Graphics* graphics) {
         int n4 = app->canvas->screenRect[0] + 12;
         graphics->fillRect(n4, n3, app->canvas->screenRect[2] - app->canvas->screenRect[0] - 24, 140, 0xFF464C43);
         smallBuffer->setLength(0);
-        smallBuffer->append("Shooting Bot:");
+        smallBuffer->append(Localization::pick("Shooting Bot:", "\xCD\xEE\xEC\xE1\xE7\xE6\xEA\xDE\xF7\xE5 \xDD\xEA\xEE:"));
         smallBuffer->dehyphenate();
         graphics->drawString(smallBuffer, n4 + 10, n3 + 8, 20);
         smallBuffer->setLength(0);
@@ -480,7 +480,7 @@ void SentryBotGame::drawSuccessScreen(Graphics* graphics) {
         graphics->drawString(smallBuffer, n4 + 10, n3 + 27, 20, false);
 
         smallBuffer->setLength(0);
-        smallBuffer->append("Exploding Bot:");
+        smallBuffer->append(Localization::pick("Exploding Bot:", "\xBE\xE3\xEC\xF7\xDE\xE9\xEA\xE5 \xDD\xEA\xEE:"));
         smallBuffer->dehyphenate();
         graphics->drawString(smallBuffer, n4 + 10, n3 + 73, 20);
         smallBuffer->setLength(0);
@@ -503,7 +503,7 @@ void SentryBotGame::drawHelpScreen(Graphics* graphics) {
     app->canvas->drawMiniGameHelpScreen(graphics, Localization::STRINGID((short)0, (short)171), Localization::STRINGID((short)0, (short)172), this->imgHelpScreenAssets);
     Text* text = app->localization->getSmallBuffer();
     app->setFontRenderMode(0);;
-    app->localization->composeText((short)0, (short)30, text); // Old -> text->append("Exit");
+    app->localization->composeText((short)0, (short)30, text); // Old -> text->append("\xBE\xF7\xF1\xEA\xE0");
     if (!this->m_sentryBotButtons->GetButton(0)->highlighted) {
         app->setFontRenderMode(2);
     }
@@ -692,7 +692,7 @@ void SentryBotGame::drawGameScreen(Graphics* graphics) {
     graphics->drawString(smallBuffer, n, n5 + 294, 3);
 
     smallBuffer->setLength(0);
-    smallBuffer->append("Back");
+    smallBuffer->append(Localization::pick("Back", "\xC9\xDC\xE3\xDC\xE0"));
     if (!this->m_sentryBotButtons->GetButton(1)->highlighted) {
         app->setFontRenderMode( 2);
     }
@@ -700,7 +700,7 @@ void SentryBotGame::drawGameScreen(Graphics* graphics) {
     app->setFontRenderMode(0);
 
     smallBuffer->setLength(0);
-    smallBuffer->append("Exit");
+    smallBuffer->append(Localization::pick("Exit", "\xBE\xF7\xF1\xEA\xE0"));
     if (!this->m_sentryBotButtons->GetButton(0)->highlighted) {
         app->setFontRenderMode(2);
     }
@@ -733,7 +733,7 @@ void SentryBotGame::drawGameScreen(Graphics* graphics) {
     int y = this->m_sentryBotButtons->GetButton(3)->touchArea.y + (this->m_sentryBotButtons->GetButton(3)->touchArea.h / 2);
 
     smallBuffer->setLength(0);
-    smallBuffer->append("Delete");
+    smallBuffer->append(Localization::pick("Delete", "\xCF\xE0\xDC\xE7\xE4\xEE\xF8"));
     //if (!this->m_sentryBotButtons->GetButton(3)->highlighted) {
         //app->setFontRenderMode( 2);
     //}
@@ -744,7 +744,7 @@ void SentryBotGame::drawGameScreen(Graphics* graphics) {
     y = this->m_sentryBotButtons->GetButton(2)->touchArea.y + (this->m_sentryBotButtons->GetButton(2)->touchArea.h / 2);
     
     smallBuffer->setLength(0);
-    smallBuffer->append("Submit");
+    smallBuffer->append(Localization::pick("Submit", "\xCA\xEE\xEB\xEC\xDC\xDE\xE4\xEE\xF8"));
     //if (!this->m_sentryBotButtons->GetButton(2)->highlighted) {
         //app->setFontRenderMode(2);
     //}

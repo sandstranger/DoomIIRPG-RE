@@ -11,6 +11,9 @@ public:
 	uint8_t* pBmp;
 	uint32_t* pRGB888;
 	uint16_t* pRGB565;
+	// [LOC] True-color pixels (RGB565), used by 24-bit BMPs such as the
+	// Russian comic pages. When set, pBmp/pRGB565 palette lookup is skipped.
+	uint16_t* pPixels565;
 	unsigned int cntRGB;
 	unsigned int nColorScheme;
 	unsigned int ncTransparent;

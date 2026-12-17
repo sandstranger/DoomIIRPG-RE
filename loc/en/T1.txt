@@ -1,0 +1,182 @@
+As-sault Ri-fle
+An auto-mat-ic ri-fle with 2 shots per turn.
+Chain-saw
+Pow-er-ful me-lee wea-pon for sli-cing and di-cing op-po-nents, and break-ing de-struc-ti-ble ob-jects such as chairs and tab-les. Use this wea-pon on mon-sters enough and your strength will in-crease!
+Ho-ly Wa-ter Pis-tol
+A sa-cred amu-let charms the wa-ter in-side and creates ho-ly wa-ter; bad news for Hell-spawn. Crea-tures from Hell will take dam-age and be-come ter-ri-fied of you when at-tacked with this wea-pon. Re-fill at sinks, toi-lets, and wa-ter spouts. You can al-so drink the ho-ly wa-ter to re-gain health and in-still fear in mon-sters. To use this func-tion-al-ity, press MENU then se-lect "In-ven-to-ry".
+Shoot-ing Bot
+Shoot-ing Sen-try Bot
+Can be used to scout near-by ar-eas, col-lect items, and de-stroy en-e-mies with mount-ed ri-fle. Sen-try bots are im-per-vious to fire, and you can on-ly have one sen-try bot at a time. You can dis-card your bot by press-ing dis-card while the sen-try bot is equipped. Dis-card-ed sen-try bots can be picked back up at a lat-er time.
+Ex-plo-ding Bot
+Ex-plo-ding Sen-try Bot
+Can be used to scout near-by ar-eas, col-lect items, and de-stroy en-e-mies with a self--de-struct me-cha-nism. Sen-try bots are im-per-vious to fire, and you can on-ly have one sen-try bot at a time. You can dis-card your bot by press-ing dis-card while the sen-try bot is equipped. Dis-card-ed sen-try bots can be picked back up at a lat-er time.
+Su-per Shot-gun
+A pow-er-ful close--range wea-pon. Fires 2 shells at a time. 
+Chain-gun
+A mighty gun that fires 4 pow-er-ful shots in one turn. Uses reg-u-lar bul-lets.
+Ri-fle with Scope
+As-sault Ri-fle w/ Scope
+The attached scope al-lows for very pre-cise tar-get-ing. Aim for soft spots!
+Plas-ma Gun
+Fires bursts of en-er-gy at a rate of 3 per turn. Good for en-e-mies that won't back down.
+Rock-et Launch-er
+Fires pow-er-ful rock-ets that ex-plode on con-tact. Just make sure you are far enough from where the dam-age hap-pens!
+BFG
+The. Ul-ti-mate. Gun.  Shoots a slow--mov-ing ball of green plas-ma that con-tains a small com-pu-ter chip. This chip iden-ti-fies and shoots rays at op-po-nents be-fore the ini-ti-al ex-plo-sion that will kill most de-mons near the blast.
+Soul Cube
+"We are many, we are one; we are the Prael-ean-thor, you know us as the Soul Cube." Pow-ered with the life force li-be-ra-ted fol-low-ing the death of any en-e-my,  5 kills will leave the Cube ful-ly--charged and ready to wreak havoc.
+Spikes
+Sen-try Bot
+Red Sen-try Bot
+Zom-bie Work-er
+Zom-bie Ci-vil-ian
+Zom-bie Tech
+Imp-ling
+Imp
+Imp Lord
+Lesser Saw-cu-bus
+Great-er Saw-cu-bus
+Chain-stro-sity
+Bull De-mon
+Pinky
+Bel-phe-gor
+Be-he-moth
+Man-cu-bus
+Druj
+Mal-wrath
+Ca-co-de-mon
+Wretch-ed
+Brier
+Watcher
+Sen-ti-nel
+Troop
+Com-man-do
+As-sas-sin
+Phan-tom
+Lost Soul
+Night-mare
+In-fer-nis
+Arch--Vile
+Apol-lyon
+Ghoul
+Fiend
+Rev-e-nant
+Ar-ach-no-tron
+Cy-ber-de-mon
+Pink-i-na-tor
+Mas-ter-mind
+VIOS
+Red Key-card
+Key-card that un-locks red doors.
+Blue Key-card
+Key-card that un-locks blue doors.
+Flak Jac-ket
+Gives you 50 ar-mor. Ar-mor pro-vides pro-tec-tion from close and long--range as-saults.
+Ar-mor Shard
+Gives you 10 ar-mor. Ar-mor pro-vides pro-tec-tion from close and long--range as-saults.
+Bot-tled Wa-ter
+Fills up 20\% of your ho-ly wa-ter pis-tol, ap-plied auto-ma-ti-cal-ly.
+Bul-lets
+Am-mu-ni-tion for guns that use reg-u-lar bul-lets.
+Shells
+Am-mu-ni-tion for guns that use shot-gun shells.
+Rock-ets
+High ex-plo-sives that can be launched.
+En-er-gy Cell
+Am-mu-ni-tion for guns that use en-er-gy cells.
+Ho-ly Wa-ter
+Gives you 25 health per gulp, and makes all near-by hell--spawned en-e-mies fear you for their next two turns. Con-sumed straight from the ho-ly wa-ter pis-tol.
+Souls
+Souls for the spi-ri-tual po-ten-tial-ity ma-trix of the Soul Cube.
+Pack
+Wor-ker's Pack
+A sim-ple pack full of tools.
+Smoo-thie
+Smoo-thie Drink
+In-creas-es your speed -- move twice as fast as op-po-nents for 20 turns. Not ef-fec-tive ag-ainst bos-ses!
+Caf-feine Block
+Caf-feine Block Drink
+Gives +25 to your De-fense for 30 turns.
+Fo-cus Juice
+Fo-cus Juice Drink
+Gives +5 to your Ac-cu-ra-cy for 30 turns.
+Su-per Quench
+Su-per Quench Drink
+Re-moves fire ef-fects and pro-tects against fire for 10 turns.
+Mon-ster Shot
+Mon-ster Shot Drink
+In-creas-es the dam-age of all your at-tacks by 100\% for 30 turns.
+Di-et Might
+Di-et Might Drink
+Gives +25 to your Agi-li-ty for 30 turns.
+En-er-gy Blast
+En-er-gy Blast Drink
+In-creas-es your max-i-mum health by 20 points for 30 turns. Heals you the same amount as well.
+Youth Ser-um
+Youth Ser-um Drink
+Re-gen-er-ates some of your health eve-ry turn for 30 turns.
+Hell Knight Sweat
+Gives +25 to De-fense and Agi-li-ty, gives +5 to Ac-cu-ra-cy, and in-creas-es the dam-age of all your at-tacks by 25\%.  Drink's ef-fect lasts 30 turns.
+Pow-er Punch
+Pow-er Punch Drink
+In-creas-es the dam-age of all your at-tacks by 25\% and gives +20 to your Strength for 30 turns.
+Snake Ve-nom
+Snake Ve-nom Drink
+Gives you the pow-er to poi-son en-e-mies! En-e-my will be con-tin-uous-ly dam-aged for 10 turns once en-e-my is hit. Drink's ef-fect lasts 10 turns.
+Switch
+Ven-ding Ma-chine
+Ar-mor Re-pair Sta-tion
+Ta-ble
+Com-pu-ter
+Fire
+Toi-let
+Sink
+Wa-ter Spout
+Chair
+Ske-le-ton
+Crate
+Win-dow
+Un-locked Red Door
+Lock-ed Red Door
+Un-locked Blue Door
+Lock-ed Blue Door
+Lock-ed Door
+Un-locked Door
+Wrench this item free to throw it at things.
+Snack
+Gives you 20 health.
+Health Pack
+Gives you 80 health.
+Tray of Food
+Exit
+NONOBSPRITEWALL
+SPRITEWALL
+SECRET_SPRITEWALL
+World
+PDA
+Auto-ma-ti-cal-ly keeps im-por-tant notes.
+UAC Cre-dits
+Use at ven-ding ma-chines, tar-get prac-tice ma-chines, and tread-mills.
+
+Print-er
+Tar-get Prac-tice
+Main-frame Ac-cess
+Sen-try Bot Ac-cess
+Stor-age Ac-cess
+Lad-der
+Tread-mill
+Tar-get
+Lock-ed Ex-ter-i-or Door
+Un-locked Ex-ter-i-or Door
+Tech Sta-tion
+Mixom Glae-ven-scope
+Sep-tic Sta-tion
+Riley O'Connor
+Kira Morgan
+Caldex
+Ci-vil-ian
+Stan Blazkowicz
+Lisa
+Evil Sci-en-tist
+Sci-en-tist
+Re-search-er

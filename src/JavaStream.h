@@ -1,6 +1,8 @@
 #ifndef __JAVASTREAM_H__
 #define __JAVASTREAM_H__
 
+#include <string>
+#include <vector>
 #include <stdint.h>
 #include <stdio.h>
 #define LT_RESOURCE 5
@@ -39,6 +41,8 @@ public:
     uint8_t* getTop();
     const uint8_t* getData();
     const uint8_t* readBytes(int n);	// the n bytes at the cursor, or zeroes past the data's end
+    uint32_t getCursor() const;
+    static const std::vector<std::string>& overlayRoots();	// [LOC] where the translation's files may lie
     int getFileSize();
     void offsetCursor(int offset);
 	bool startup();

@@ -1,84 +1,144 @@
-# DoomIIRPG-RE
+# Doom II RPG — русская сборка (PC-порт)
 
-![image](https://github.com/Erick194/DoomIIRPG-RE/assets/41172072/6249f7bd-18e6-4838-b1ec-8654d18cc1b4)<br>
-https://www.doomworld.com/forum/topic/135602
+Русская локализация PC-порта **Doom II RPG**. Проект основан на
+[DoomIIRPG-RE](https://github.com/Erick194/DoomIIRPG-RE) — обратной разработке
+мобильной версии игры, выполненной **GEC** (Erick Vásquez García).
 
-## Español
-Doom II RPG ingeniería inversa por [GEC]<br />
-Creado por Erick Vásquez García.
+Тема на Doomworld: https://www.doomworld.com/forum/topic/135602
 
-Versión actual 0.1
+Версия: 0.1
 
-Requiere CMake para crear el proyecto.<br />
-Requisitos para el projecto:
-  * SDL2
-  * Zlib
-  * OpenAL
+![Русское меню](docs/ru-menu.png)
 
-Configuración por defecto de las teclas.
+## Скачать
 
-Move Forward: W, Up<br />
-Move Backward: S, Down<br />
-Move Left: A<br />
-Move Right: D<br />
-Turn Left: Left<br />
-Turn Right: Right<br />
-Atk/Talk/Use: Return<br />
-Next Weapon: Z<br />
-Prev Weapon: X<br />
-Pass Turn: C<br />
-Automap: Tab<br />
-Menu Open/Back: Escape<br />
-Menu Items/Info: I<br />
-Menu Drinks: O<br />
-Menu PDA: P<br />
-Bot Dis/Ret: B<br />
+Готовая сборка и архивы: [Releases v0.1-rus](https://github.com/v-avn/DoomIIRPG-RE-RUS/releases/tag/v0.1-rus).
 
-Trucos originales del juego:
+## Что в русской версии
 
-Versión J2ME/BREW:<br />
-Abres menu e ingresa los siguientes numeros.<br />
-3666 -> Abre el menú debug.<br />
-1666 -> Reinicia el nivel.<br />
-4332 -> Da al jugador todas las llaves, items y armas.<br />
-3366 -> Inicia el testeo de velocidad, "Benchmark".<br />
+- Переведены меню, диалоги, описания предметов и внутриигровые строки.
+- Добавлен кириллический шрифт (расширенный `Font.bmp`, ячейки 144–211).
+- Переведён комикс — 39 страниц в разрешении 1920×1280.
+- Шрифт и строки встроены в exe; папка `assets/` не обязательна.
+- Комикс читается из папки `comic/`, при отсутствии файла берётся
+  оригинальная страница из IPA.
+- Английский IPA не изменяется.
 
-## English
-Doom II RPG Reverse Engineering By [GEC]<br />
-Created by Erick Vásquez García.
+## Источники перевода
 
-Current version 0.1
+За основу русского текста взята готовая русская **Java/J2ME-версия Doom II RPG**
+(`doom_ii_rpg_rus_320_240.jar`). Её строки использованы как память перевода:
+формулировки сохранены там, где они совпадают по смыслу и помещаются в интерфейс.
 
-You need CMake to make the project.<br />
-What you need for the project is:
-  * SDL2
-  * Zlib
-  * OpenAL
+При переносе на iOS/PC-порт текст пришлось адаптировать:
 
-Default key configuration:
+- часть фраз сокращена под ширину кнопок и диалоговых окон;
+- строки, которых нет в Java-версии (настройки видео, звука, управления и т. п.),
+  переведены заново по английскому оригиналу из IPA;
+- термины и имена приведены к единому виду, отдельные формулировки сверены
+  с BREW-версией;
+- перевод ручной, без машинного перевода;
+- английский IPA не изменялся — он остаётся источником ресурсов и резервным
+  вариантом.
 
-Move Forward: W, Up<br />
-Move Backward: S, Down<br />
-Move Left: A<br />
-Move Right: D<br />
-Turn Left: Left<br />
-Turn Right: Right<br />
-Atk/Talk/Use: Return<br />
-Next Weapon: Z<br />
-Prev Weapon: X<br />
-Pass Turn: C<br />
-Automap: Tab<br />
-Menu Open/Back: Escape<br />
-Menu Items/Info: I<br />
-Menu Drinks: O<br />
-Menu PDA: P<br />
-Bot Dis/Ret: B<br />
+## Сборка
 
-Original game cheat codes:
+Требования:
 
-J2ME/BREW Version:<br />
-3666 -> Opens debug menu.<br />
-1666 -> Restarts level.<br />
-4332 -> Gives all keys, items and weapons to the player.<br />
-3366 -> Starts speed test "Benchmark".<br />
+- CMake 3.22 или новее;
+- SDL2, zlib, OpenAL, OpenGL;
+- компилятор с поддержкой C++17 (на Windows — Visual Studio 2022 / MSBuild).
 
+Windows (Visual Studio):
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release --parallel
+```
+
+Готовый файл: `build\src\Release\DoomIIRPG.exe`.
+
+Linux / macOS:
+
+```bash
+cmake -S . -B build
+cmake --build build --config Release --parallel
+```
+
+## Запуск
+
+Положите `Doom 2 RPG.ipa` рядом с `DoomIIRPG.exe` и запустите exe.
+Консольное окно не открывается.
+
+Порядок поиска ресурсов:
+
+- шрифт и строки: `assets\` рядом с exe → встроенные в exe → IPA;
+- страницы комикса: `comic\<имя>.bmp` → `assets\comic\<имя>.bmp` → IPA.
+
+Папка `assets\` нужна только для правок без пересборки: файлы из неё имеют
+приоритет над встроенными.
+
+## Комикс
+
+Переведённый комикс в высоком разрешении: [Google Drive](https://drive.google.com/drive/folders/12pcnajFY7sJC3n8L4BsbXrBgti8_Bfp2).
+
+- 39 страниц iPhone-версии, имена совпадают с ресурсами IPA
+  (например, `comic\iPhone page 1a.bmp`).
+- Формат — 24-bit BMP 1920×1280. Страница вписывается в окно с сохранением
+  пропорций; фон чёрный.
+- Страницы загружаются лениво: в памяти держится текущая и соседние (±2).
+- Листание — стрелки влево/вправо, выход — Esc.
+- Исходные PNG лежат в `comic_src\`, пересборка BMP:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\loc\comic-bmp.ps1
+```
+
+![Переведённая страница комикса](docs/ru-comic.jpg)
+
+## Управление (по умолчанию)
+
+| Действие | Клавиши |
+| --- | --- |
+| Вперёд | `W`, `↑` |
+| Назад | `S`, `↓` |
+| Шаг влево / вправо | `A` / `D` |
+| Поворот влево / вправо | `←` / `→` |
+| Атака / разговор / использовать | `Enter` |
+| Следующее / предыдущее оружие | `Z` / `X` |
+| Пропуск хода | `C` |
+| Автомаппа | `Tab` |
+| Меню / назад | `Esc` |
+| Предметы / информация | `I` |
+| Напитки | `O` |
+| КПК (PDA) | `P` |
+| Бот: отозвать / вернуть | `B` |
+
+## Читы (как в оригинале)
+
+Версия J2ME/BREW: откройте меню и введите цифры.
+
+| Код | Действие |
+| --- | --- |
+| `3666` | Открывает debug-меню |
+| `1666` | Перезапускает уровень |
+| `4332` | Выдаёт все ключи, предметы и оружие |
+| `3366` | Запускает тест скорости (Benchmark) |
+
+## Структура репозитория
+
+| Путь | Назначение |
+| --- | --- |
+| `src/` | Исходники PC-порта и локализации |
+| `assets/` | Русский шрифт и строки (источник встроенных ресурсов) |
+| `loc/en`, `loc/ru` | Исходные и переведённые тексты |
+| `tools/loc/` | LocTool и скрипты сборки шрифта, строк и комикса |
+| `comic_src/`, `comic/` | Исходные PNG и готовые BMP (в git не входят) |
+| `dist/` | Готовая сборка и zip (в git не входят) |
+| `docs/` | Скриншоты для README |
+
+## Лицензия
+
+Исходный код распространяется по лицензии **GNU GPL v3** (см. `LICENSE`).
+Doom II RPG и связанные материалы принадлежат их правообладателям
+(id Software / ZeniMax). Файл `Doom 2 RPG.ipa` в репозиторий не входит.

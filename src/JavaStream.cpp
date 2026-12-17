@@ -2,6 +2,12 @@
 #include <cstdio>
 
 #include "JavaStream.h"
+#include "EmbeddedAssets.h"
+#include <cstring>
+#include <string>
+#include <vector>
+#include <sys/stat.h>
+#include "Text.h"
 #include "CAppContainer.h"
 #include "App.h"
 #include "ZipFile.h"
@@ -69,8 +75,45 @@ const uint8_t* InputStream::getData() {
     return this->data;
 }
 
+uint32_t InputStream::getCursor() const {
+    return this->cursor;
+}
+
 int InputStream::getFileSize() {
     return this->fileSize;
+}
+
+std::string gameFolderPath();	// Main.cpp: the IPA's folder
+std::string userFolderPath();
+
+// the folders the translation's own files are looked for in: the IPA's, then the user's (the working directory is
+// neither on android)
+const std::vector<std::string>& InputStream::overlayRoots() {
+	static const std::vector<std::string> roots = [] {
+		std::vector<std::string> found;
+		for (const std::string& root : { gameFolderPath(), userFolderPath() }) {
+			if (!root.empty() && (found.empty() || found[0] != root)) {
+				found.push_back(root);
+			}
+		}
+		return found;
+	}();
+	return roots;
+}
+
+// those of them with an assets folder, asked once: every resource of the game goes through loadFile
+static const std::vector<std::string>& overlayAssetFolders() {
+	static const std::vector<std::string> folders = [] {
+		std::vector<std::string> found;
+		for (const std::string& root : InputStream::overlayRoots()) {
+			struct stat info;
+			if (stat((root + "/assets").c_str(), &info) == 0 && (info.st_mode & S_IFDIR) != 0) {
+				found.push_back(root + "/assets/");
+			}
+		}
+		return found;
+	}();
+	return folders;
 }
 
 bool InputStream::loadResource(const char* fileName)
@@ -83,6 +126,48 @@ bool InputStream::loadFile(const char* fileName, int loadType) {
 	this->cursor = 0;
 
 	if (loadType == LT_RESOURCE) {
+		// [LOC] The Russian translation: a file given by its path (the comic's pages, ComicBook.cpp), then
+		// assets/<name> in an overlay folder (a change without a rebuild), then the assets compiled in
+		// (EmbeddedAssets.cpp: the font and the strings). Without it the IPA's own files only.
+		if (Localization::useRussian()) {
+			FILE* overlay = nullptr;
+			if (fileName[0] == '/' || fileName[0] == '.') {
+				overlay = std::fopen(fileName, "rb");
+			}
+			else {
+				for (const std::string& folder : overlayAssetFolders()) {
+					overlay = std::fopen((folder + fileName).c_str(), "rb");
+					if (overlay != nullptr) {
+						break;
+					}
+				}
+			}
+			if (overlay != nullptr) {
+				std::fseek(overlay, 0, SEEK_END);
+				const long size = std::ftell(overlay);
+				std::fseek(overlay, 0, SEEK_SET);
+				this->data = size > 0 ? (uint8_t*)std::malloc((size_t)size) : nullptr;
+				const bool whole = this->data != nullptr && std::fread(this->data, 1, (size_t)size, overlay) == (size_t)size;
+				std::fclose(overlay);
+				if (whole) {
+					this->fileSize = (int)size;
+					return true;
+				}
+				std::free(this->data);
+				this->data = nullptr;
+			}
+
+			const EmbeddedAsset* embedded = FindEmbeddedAsset(fileName);
+			if (embedded != nullptr) {
+				this->data = (uint8_t*)std::malloc(embedded->size);
+				if (this->data != nullptr) {
+					this->fileSize = (int)embedded->size;
+					std::memcpy(this->data, embedded->data, embedded->size);
+					return true;
+				}
+			}
+		}
+
 		strncpy(namePath, "Payload/Doom2rpg.app/Packages/", sizeof(namePath));
 		strncat(namePath, fileName, sizeof(namePath) - strlen(namePath) - 1);
 		//printf("namePath %s\n", namePath);

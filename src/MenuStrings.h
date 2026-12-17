@@ -190,6 +190,9 @@ public:
     static constexpr int16_t DOOM_2_RPG_LABEL = 141;
     static constexpr int16_t ON_LABEL = 142;
     static constexpr int16_t OFF_LABEL = 143;
+    // [LOC] The Russian table has the sides of the flipped controls (left, right) there, and yes and no here
+    static constexpr int16_t YES_LABEL_RU = 197;
+    static constexpr int16_t NO_LABEL_RU = 198;
     static constexpr int16_t SOUND_LABEL = 144;
     static constexpr int16_t SOUND_MUSIC_VOLUME = 145;
     static constexpr int16_t EFFECTS_LABEL = 146;
