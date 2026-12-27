@@ -846,6 +846,9 @@ void Render::draw2DSprite(int tileNum, int frame, int x, int y, int flags, int r
 		scaleFactor = (int)((float)scaleFactor * 1.35f);
 	}
 
+	if (!this->isMediaLoaded(tileNum, frame)) {
+		return;
+	}
 	this->setupTexture(tileNum, frame, renderMode, renderFlags);
 
 	int v12 = (176 * scaleFactor) / 0x10000;
@@ -932,6 +935,9 @@ void Render::renderSprite(int x, int y, int z, int tileNum, int frame, int flags
 		renderFlags |= Render::RENDER_FLAG_MULTYPLYSHIFT;
 	}
 
+	if (!this->isMediaLoaded(tileNum, frame)) {
+		return;
+	}
 	this->setupTexture(tileNum, frame, renderMode, renderFlags);
 	int n11 = app->tinyGL->imageBounds[1] - app->tinyGL->imageBounds[0];
 	int n12 = app->tinyGL->imageBounds[3] - app->tinyGL->imageBounds[2];
@@ -1957,6 +1963,9 @@ void Render::renderStreamSprite(int n) {
 		n14 = -320;
 	}
 	app->tinyGL->faceCull = TinyGL::CULL_NONE;
+	if (!this->isMediaLoaded(n4, n5)) {
+		return;
+	}
 	this->setupTexture(n4, n5, n6, 0);
 	int n27 = app->tinyGL->imageBounds[1] - app->tinyGL->imageBounds[0];
 	int n28 = app->tinyGL->imageBounds[3] - app->tinyGL->imageBounds[2];
@@ -2205,7 +2214,7 @@ void Render::renderSpriteObject(int n) {
 				return;
 			}
 			if (n3 == Enums::TILENUM_OBJ_CORPSE || n3 == Enums::TILENUM_OBJ_OTHER_CORPSE || n3 == Enums::TILENUM_OBJ_SCIENTIST_CORPSE) {
-				if (entity->param == 0 && app->canvas->state != Canvas::ST_CAMERA && !entity->hasEmptyLootSet()) {
+				if (entity != nullptr && entity->param == 0 && app->canvas->state != Canvas::ST_CAMERA && !entity->hasEmptyLootSet()) {
 					this->renderSprite(x, y, z, n3, n7, n2, 0, 18 * scaleFactor >> 4, 512);
 				}
 			}
@@ -2531,6 +2540,20 @@ int (*Render::getImageFrameBounds(int n, int n2, int n3, int n4))[4]{
 
 uint16_t* Render::getPalette(int n, int n2, int n3) {
 	return this->mediaPalettes[this->mediaPalColors[this->mediaMappings[n] + n2] & 0x3FFF][n3];
+}
+
+// A level loads the pictures it was told of. The number of another one is not in the tables: what lies there was read as one of the
+// loaded ones, far past their arrays (a chair carried into the next level, in the hands)
+bool Render::isMediaLoaded(int tileNum, int frame) {
+	if (tileNum == Enums::TILENUM_SKY_BOX) {
+		return true;
+	}
+	if (tileNum < 0 || tileNum >= Render::MEDIA_MAX_MAPPINGS) {
+		return false;
+	}
+	const int media = this->mediaMappings[tileNum] + frame;
+	return media >= 0 && media < Render::MEDIA_MAX_IMAGES && (this->mediaTexelSizes[media] & Render::MEDIA_TEXELS_REGISTERED) != 0 &&
+		(this->mediaPalColors[media] & Render::MEDIA_PALETTE_REGISTERED) != 0;
 }
 
 void Render::setupTexture(int n, int n2, int renderMode, int renderFlags) {

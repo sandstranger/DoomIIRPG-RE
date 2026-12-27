@@ -265,7 +265,7 @@ public:
     int executeStaticFunc(int n);
     int queueStaticFunc(int n);
     int getSaveVersion();
-    void loadEntityStates(InputStream* IS);
+    bool loadEntityStates(InputStream* IS);
     void saveEntityStates(OutputStream* OS, bool b);
     bool tileObstructsAttack(int n, int n2);
     bool isInputBlockedByScript();

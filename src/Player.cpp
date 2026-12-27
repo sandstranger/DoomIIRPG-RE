@@ -760,6 +760,10 @@ void Player::familiarDying(bool familiarSelfDestructed) {
 bool Player::fireWeapon(Entity* entity, int n, int n2) {
     Applet* app = CAppContainer::getInstance()->app;
 
+    if (this->ce->weapon < 0) {
+        return false;
+    }
+
     if (this->ce->weapon == Enums::WP_SOUL_CUBE && entity->monster == nullptr) {
         return false;
     }
@@ -1100,6 +1104,9 @@ void Player::updateQuests(short n, int n2) {
                 return;
             }
         }
+        if (this->numNotebookIndexes >= Player::MAX_NOTEBOOK_INDEXES) { // (the ninth one went on into the fields behind)
+            return;
+        }
         if (n2 == 1) {
             this->questComplete |= (uint8_t)(bit32(this->numNotebookIndexes));
             this->questFailed &= (uint8_t)~(bit32(this->numNotebookIndexes));
@@ -1289,7 +1296,7 @@ bool Player::loadState(InputStream* IS) {
     this->killedMonstersLevels = IS->readInt();
     this->foundSecretsLevels = IS->readInt();
     this->disabledWeapons = IS->readInt();
-    this->prevWeapon = IS->readByte();
+    this->prevWeapon = IS->readSignedByte();
     this->gamePlayedMask = IS->readInt();
     this->lastCombatTurn = IS->readInt();
     this->inCombat = IS->readBoolean();
@@ -1659,6 +1666,23 @@ void Player::setPickUpWeapon(int n) {
         find->longName = 159;
         find->description = 159;
     }
+}
+
+// A thing picked up as a weapon was carried on into the next level, which has no picture of it
+void Player::leavePickUpWeapon() {
+    Applet* app = CAppContainer::getInstance()->app;
+
+    if (this->ce->weapon != 14 || app->render->isMediaLoaded(app->entityDefManager->find(6, 1, 14)->tileIndex, 0)) {
+        return;
+    }
+    this->weapons &= ~bit32(14);
+    for (int i = 0; i < 14; ++i) {
+        if ((this->weapons & ~this->disabledWeapons & bit32(i)) != 0x0) {
+            this->selectWeapon(i);
+            return;
+        }
+    }
+    this->ce->weapon = -1; // (no other one)
 }
 
 void Player::giveAll() {

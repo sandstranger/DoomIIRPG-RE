@@ -1,3 +1,4 @@
+#include <iterator>
 #include <stdexcept>
 #include <cstdio>
 #include <algorithm>
@@ -170,11 +171,11 @@ Image* Applet::createImage(InputStream* inputStream, bool isTransparentMask)
 {
 	Image* img;
 	int Width, Height, offBeg, BitsPerPixel, ColorsUsed, rgb, pitch;
-	img = (Image*)std::malloc(sizeof(Image));
+	img = (Image*)std::calloc(1, sizeof(Image));
 	img->texture = -1;
 	img->linearFilter = false;
 	img->isTransparentMask = false;
-	img->piDIB = (IDIB*)std::malloc(sizeof(IDIB));
+	img->piDIB = (IDIB*)std::calloc(1, sizeof(IDIB));
 	img->piDIB->pBmp = nullptr;
 	img->piDIB->pRGB888 = nullptr;
 	img->piDIB->pRGB565 = nullptr;
@@ -209,8 +210,10 @@ Image* Applet::createImage(InputStream* inputStream, bool isTransparentMask)
 
 		img->piDIB->cntRGB = ColorsUsed;
 		img->piDIB->nColorScheme = 0;
-		img->piDIB->pRGB888 = (uint32_t*)std::malloc(img->piDIB->cntRGB * sizeof(uint32_t));
-		img->piDIB->pRGB565 = (uint16_t*)std::malloc(img->piDIB->cntRGB * sizeof(uint16_t));
+		// (all of the 256 a pixel can name: some pictures name colors past the ones they have)
+		const size_t paletteSize = std::max<size_t>(img->piDIB->cntRGB, 256);
+		img->piDIB->pRGB888 = (uint32_t*)std::calloc(paletteSize, sizeof(uint32_t));
+		img->piDIB->pRGB565 = (uint16_t*)std::calloc(paletteSize, sizeof(uint16_t));
 
 		// read palette
 		std::memcpy(img->piDIB->pRGB888, inputStream->data + inputStream->getCursor(), img->piDIB->cntRGB * sizeof(uint32_t));
@@ -242,9 +245,9 @@ Image* Applet::createImage(InputStream* inputStream, bool isTransparentMask)
 		}
 
 		// read pixels
-		img->width = img->piDIB->width;
-		img->height = img->piDIB->height;
-		img->depth = img->piDIB->depth;
+		img->width = Width;
+		img->height = Height;
+		img->depth = BitsPerPixel;
 
 		pitch = BitsPerPixel * Width;
 		int _pitch = pitch;
@@ -449,8 +452,8 @@ void Applet::Error(int id)
 {
 	std::printf("Error id: %i\n", id);
 	std::fflush(stdout);
-	this->Error("App Error %d", id);
 	this->idError = id;
+	this->Error("App Error %d", id);
 }
 
 void Applet::beginImageLoading() {

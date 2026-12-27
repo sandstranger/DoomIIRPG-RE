@@ -145,6 +145,13 @@ void CAppContainer::TestCheatEntry(float pressX, float pressY) {
 }
 
 bool CAppContainer::testCheatCode(int code) {
+	// The taps come at any time, from the logos on: there may be no level (the main menu's map 0 was loaded: index -1
+	// of every table of the levels) or no way back from the debug menu
+	const Canvas* canvas = this->app->canvas;
+	const bool inLevel = canvas->loadMapID >= 1 && (canvas->state == Canvas::ST_PLAYING || canvas->state == Canvas::ST_AUTOMAP || canvas->state == Canvas::ST_MENU);
+	if (!inLevel && canvas->state != Canvas::ST_MENU) {
+		return false;
+	}
 	switch (code) {
 		case 123434: {
 			this->app->menuSystem->scrollIndex = 0;
@@ -153,15 +160,19 @@ bool CAppContainer::testCheatCode(int code) {
 			break;
 		}
 		case 123414: {
-			this->app->canvas->loadMap(this->app->canvas->loadMapID, true, false);
+			if (inLevel) {
+				this->app->canvas->loadMap(this->app->canvas->loadMapID, true, false);
+			}
 			break;
 		}
 		case 123424: {
-			this->app->player->giveAll();
+			if (inLevel) {
+				this->app->player->giveAll();
+			}
 			break;
 		}
 		case 123432: {
-			if (this->app->menuSystem->menu >= Menus::MENU_INGAME) {
+			if (inLevel && this->app->menuSystem->menu >= Menus::MENU_INGAME) {
 				this->app->canvas->startSpeedTest(0);
 			}
 			break;

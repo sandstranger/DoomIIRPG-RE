@@ -54,10 +54,18 @@ void LerpSprite::loadState(InputStream* IS) {
     this->startTime = app->gameTime - IS->readInt();
     this->hSprite = IS->readShort();
     int n = this->hSprite - 1;
-    app->render->mapSprites[app->render->S_X + n] = IS->readShort();
-    app->render->mapSprites[app->render->S_Y + n] = IS->readShort();
-    app->render->mapSprites[app->render->S_Z + n] = IS->readShort();
-    app->render->relinkSprite(n);
+    const short x = IS->readShort();
+    const short y = IS->readShort();
+    const short z = IS->readShort();
+    if (n >= 0 && n < app->render->numSprites) {
+        app->render->mapSprites[app->render->S_X + n] = x;
+        app->render->mapSprites[app->render->S_Y + n] = y;
+        app->render->mapSprites[app->render->S_Z + n] = z;
+        app->render->relinkSprite(n);
+    }
+    else { // (a damaged file)
+        this->hSprite = 0;
+    }
     this->srcX = IS->readShort();
     this->srcY = IS->readShort();
     this->srcZ = IS->readShort();
@@ -69,7 +77,7 @@ void LerpSprite::loadState(InputStream* IS) {
     this->dstScale = (int)IS->readByte();
     this->flags = IS->readShort();
     int index = IS->readSignedByte();
-    if (index == -1) {
+    if (index < 0 || index >= Game::SCRIPTS_THREADS_SIZE || this->hSprite == 0) {
         this->thread = nullptr;
     }
     else {

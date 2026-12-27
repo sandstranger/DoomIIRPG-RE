@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <iterator>
 #include <stdexcept>
 #include "Bits.h"
 
@@ -51,7 +53,7 @@ void ScriptThread::loadState(InputStream* IS) {
     }
     this->state = IS->readByte();
     this->IP = IS->readInt();
-    this->FP = IS->readInt();
+    this->FP = std::clamp(IS->readInt(), 0, (int)std::size(this->scriptStack));
     for (int i = 0; i < this->FP; i++) {
         this->scriptStack[i] = IS->readInt();
     }

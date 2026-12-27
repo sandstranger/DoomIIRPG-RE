@@ -98,6 +98,8 @@ private:
 public:
     bool isTranslated;
     char32_t *chars;
+    int capacity;	// of chars, with its last 0
+    void reserve(int length);	// makes room for so many characters: the buffers grow, nothing is written past them
 	int _length;
 	int stringWidth;
 

@@ -1,3 +1,4 @@
+#include <iterator>
 #include <stdexcept>
 #include "Bits.h"
 #include <algorithm>
@@ -211,6 +212,9 @@ void Game::trace(int n, int n2, int n3, int traceCollisionX, int traceCollisionY
 	Entity** traceEntities = this->traceEntities;
 	this->traceEntity = nullptr;
 	this->numTraceEntities = 0;
+	if (app->render->nodeBounds == nullptr) { // (no level: the main menu, or one being changed)
+		return;
+	}
 	tracePoints[0] = n;
 	tracePoints[1] = n2;
 	tracePoints[2] = traceCollisionX;
@@ -1022,6 +1026,10 @@ int Game::eventFlagForDirection(int n, int n2) {
 void Game::givemap(int n, int n2, int n3, int n4) {
 	Applet* app = CAppContainer::getInstance()->app;
 
+	if (app->render->lineFlags == nullptr) { // (no level: from the main menu, by its debug one)
+		return;
+	}
+
 	for (int i = 0; i < app->render->numLines; ++i) {
 		app->render->lineFlags[i >> 1] |= (uint8_t)(8 << ((i & 0x1) << 2));
 	}
@@ -1651,7 +1659,7 @@ void Game::saveWorldState(OutputStream* OS, bool b) {
 			if (b && mapSprites[app->render->S_ENT + n3] != -1) {
 				Entity* entity = &this->entities[mapSprites[app->render->S_ENT + n3]];
 				EntityDef* def = entity->def;
-				if (def->eType == 9 && def->eSubType != 17 && (entity->monster->flags & 0x80) == 0x0) {
+				if (def->eType == 9 && def->eSubType != 17 && entity->monster != nullptr && (entity->monster->flags & 0x80) == 0x0) {
 					n5 = 1;
 				}
 			}
@@ -1698,13 +1706,15 @@ void Game::saveWorldState(OutputStream* OS, bool b) {
 		OS->writeInt(n10);
 	}
 	app->canvas->updateLoadingBar(false);
-	OS->writeByte(this->numLerpSprites);
 	int n13 = 0;
+	for (const LerpSprite& lerpSprite : this->lerpSprites) {
+		n13 += lerpSprite.hSprite != 0;
+	}
+	OS->writeByte(n13); // (as many as follow)
 	for (int n14 = 0; n14 < 16; ++n14) {
 		LerpSprite lerpSprite = this->lerpSprites[n14];
 		if (lerpSprite.hSprite != 0) {
 			lerpSprite.saveState(OS);
-			++n13;
 		}
 	}
 	OS->writeByte(this->numScriptThreads);
@@ -1778,13 +1788,26 @@ bool Game::loadWorldState(InputStream* IS) {
 		app->render->buildFogTables(app->tinyGL->fogColor);
 
 		app->canvas->updateLoadingBar(false);
-		if (app->player->ce->weapon == 14) {
-			app->player->setPickUpWeapon(IS->readByte() & 0xFF);
+		// The tile of the thing picked up as a weapon, there only when one was held as the level was saved. The file of a level left
+		// before tells by itself: next come the numbers of the bombs, all 0 there, and a tile is not. By what the player holds
+		// now, all of the rest was read a byte off, sprite and thread numbers with it.
+		const bool holdsItem = app->player->ce->weapon == 14;
+		if ((this->activeLoadType == 1) ? holdsItem : (IS->peekByte() != 0)) {
+			const int tile = IS->readByte() & 0xFF;
+			if (holdsItem) {
+				app->player->setPickUpWeapon(tile);
+			}
 		}
 		for (int i = 0; i < 4; ++i) {
 			this->placedBombs[i] = IS->readShort();
+			if (this->placedBombs[i] < 0 || this->placedBombs[i] >= this->numEntities) {
+				this->placedBombs[i] = 0;
+			}
 		}
-		this->loadEntityStates(IS);
+		if (!this->loadEntityStates(IS)) {
+			this->prepareMonsters();
+			return false;
+		}
 
 		app->canvas->updateLoadingBar(false);
 		int numLines = app->render->numLines;
@@ -1800,7 +1823,8 @@ bool Game::loadWorldState(InputStream* IS) {
 			}
 			++n;
 		}
-		for (uint8_t byte2 = IS->readByte(), b = 0; b < byte2; ++b) {
+		const int maxDeathFunctions = (int)std::size(this->entityDeathFunctions) / 2;
+		for (uint8_t byte2 = IS->readByte(), b = 0; b < byte2 && b < maxDeathFunctions; ++b) {
 			this->entityDeathFunctions[b * 2 + 0] = IS->readShort();
 			this->entityDeathFunctions[b * 2 + 1] = IS->readShort();
 		}
@@ -1864,6 +1888,10 @@ bool Game::loadWorldState(InputStream* IS) {
 				lerpSprite->hSprite = 0;
 			}
 		}
+		this->numLerpSprites = 0; // (as many as there are)
+		for (const LerpSprite& lerpSprite : this->lerpSprites) {
+			this->numLerpSprites += lerpSprite.hSprite != 0;
+		}
 
 		this->numScriptThreads = IS->readByte();
 		for (int n16 = 0; n16 < 20; ++n16) {
@@ -1881,7 +1909,7 @@ bool Game::loadWorldState(InputStream* IS) {
 
 		this->dropIndex = IS->readInt();
 		app->player->moves = IS->readInt();
-		app->player->numNotebookIndexes = IS->readByte();
+		app->player->numNotebookIndexes = std::min<int>(IS->readByte(), 8);
 		app->player->questComplete = IS->readByte();
 		app->player->questFailed = IS->readByte();
 		for (int n17 = 0; n17 < 8; ++n17) {
@@ -1892,7 +1920,7 @@ bool Game::loadWorldState(InputStream* IS) {
 		app->render->useMastermindHack = (IS->readByte() == 1);
 		app->render->useCaldexHack = (IS->readByte() == 1);
 		short short1 = IS->readShort();
-		if (short1 != -1) {
+		if (short1 >= 0 && short1 < this->numEntities) {
 			this->watchLine = &this->entities[short1];
 		}
 		int numMallocsForVIOS = IS->readInt();
@@ -2173,8 +2201,8 @@ void Game::saveState(int lastMapID, int loadMapID, int viewX, int viewY, int vie
 
 		if (OS.openFile(name, 1)) {
 			if (!this->savePlayerState(&OS, loadMapID, viewX, viewY, viewAngle, viewPitch, prevX, prevY, saveX, saveY, saveZ, saveAngle, savePitch)) {
+				OS.discard();
 				OS.dispose();
-				OS.close();
 				return;
 			}
 			OS.close();
@@ -2238,6 +2266,9 @@ void Game::saveLevelSnapshot() {
 				app->canvas->updateLoadingBar(false);
 			}
 		}
+		else {
+			OS.discard();
+		}
 	}
 	OS.dispose();
 }
@@ -2280,7 +2311,7 @@ bool Game::loadPlayerState(InputStream* IS) {
 
 bool Game::loadState(int activeLoadType) {
 	Applet* app = CAppContainer::getInstance()->app;
-	const char* name;
+	const char* name = nullptr;
 	InputStream IS;
 	bool rtn = false;
 
@@ -2292,6 +2323,9 @@ bool Game::loadState(int activeLoadType) {
 		name = this->GetSaveFile(Game::FILE_NAME_BRIEFPLAYER, 0);
 	}
 
+	if (name == nullptr) {
+		return false;
+	}
 	if (IS.loadFile(name, LT_FILE)) {
 		if (this->loadPlayerState(&IS)) {
 			this->activeLoadType = activeLoadType;
@@ -2731,7 +2765,9 @@ void Game::allocDynamite(int n, int n2, int n3, int n4, int n5, int n6) {
 	app->render->mapSprites[app->render->S_RENDERMODE + sprite] = 0;
 	app->render->mapSpriteInfo[sprite] = (n4 | freeDropEnt->def->tileIndex);
 	app->render->relinkSprite(sprite);
-	this->placedBombs[n5] = this->lastDropEntIndex;
+	if (n5 >= 0 && n5 < 4) { // (-1: all the places taken)
+		this->placedBombs[n5] = this->lastDropEntIndex;
+	}
 }
 
 Entity* Game::spawnDropItem(int n, int n2, int n3, EntityDef* def, int param, bool b) {
@@ -3125,6 +3161,18 @@ LerpSprite* Game::allocLerpSprite(ScriptThread* thread, int n, bool b) {
 			lerpSprite2 = lerpSprite3;
 		}
 	}
+	if (lerpSprite == nullptr && lerpSprite2 == nullptr) {
+		// (all 16 are moving: one gets to where it goes at once. A null one was looked into here, before the error below)
+		for (int i = 0; i < 16 && lerpSprite2 == nullptr; ++i) {
+			this->freeLerpSprite(&this->lerpSprites[i]);
+			if (this->lerpSprites[i].hSprite == 0) {
+				lerpSprite2 = &this->lerpSprites[i];
+			}
+		}
+		if (lerpSprite2 == nullptr) {
+			app->Error(36); // ERR_MAX_LERPSPRITES
+		}
+	}
 	if (lerpSprite2 != nullptr && lerpSprite == nullptr) {
 		lerpSprite = lerpSprite2;
 		lerpSprite->flags = 0;
@@ -3151,9 +3199,6 @@ LerpSprite* Game::allocLerpSprite(ScriptThread* thread, int n, bool b) {
 			}
 			app->render->mapSpriteInfo[n2] = ((app->render->mapSpriteInfo[n2] & 0xFFFF00FF) | n3 << 8);
 		}
-	}
-	if (lerpSprite == nullptr) {
-		app->Error(36); // ERR_MAX_LERPSPRITES
 	}
 	if (thread == nullptr) {
 		lerpSprite->flags |= Enums::LS_FLAG_ASYNC;
@@ -3458,13 +3503,20 @@ int Game::getSaveVersion() {
 	return 11;
 }
 
-void Game::loadEntityStates(InputStream* IS) {
+bool Game::loadEntityStates(InputStream* IS) {
 	Applet* app = CAppContainer::getInstance()->app;
 	for (short short1 = IS->readShort(), n = 0; n < short1; ++n) {
 		app->resource->readMarker(IS);
+		// (the marker is not checked: the saves up to now have it broken wherever it lay across the writer's 256 bytes)
 		int index = IS->readInt();
+		const int entity = index & 0xFFFF;
+		if (entity < 1 || entity >= this->numEntities ||
+			this->entities[entity].getSprite() < 0 || this->entities[entity].getSprite() >= app->render->numSprites) { // (a damaged file)
+			return false;
+		}
 		this->entities[index & 0xFFFF].loadState(IS, index);
 	}
+	return true;
 }
 void Game::saveEntityStates(OutputStream* OS, bool b) {
 	Applet* app = CAppContainer::getInstance()->app;
@@ -3719,6 +3771,10 @@ int Game::VecToDir(int n, int n2, bool b) {
 
 void Game::NormalizeVec(int n, int n2, int* array) {
 	int n3 = (int)this->FixedSqrt(n * n + n2 * n2);
+	if (n3 == 0) { // (no way to go, no direction)
+		array[0] = array[1] = 0;
+		return;
+	}
 	array[0] = (n << 12) / n3;
 	array[1] = (n2 << 12) / n3;
 }

@@ -105,7 +105,7 @@ void CombatEntity::loadState(InputStream* inputStream, bool b) {
         this->stats[5] = (int)inputStream->readByte();
         this->stats[6] = (int)inputStream->readByte();
         this->stats[7] = (int)inputStream->readByte();
-        this->weapon = (int)inputStream->readByte();
+        this->weapon = inputStream->readSignedByte(); // (-1 for none, it came back as 255)
     }
     else {
         this->stats[0] = (int)inputStream->readShort();

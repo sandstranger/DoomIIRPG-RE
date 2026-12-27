@@ -298,16 +298,19 @@ bool MenuSystem::enterDigit(int i) {
 		this->gotoMenu(Menus::MENU_DEBUG);
 		return true;
 	}
+	const bool inLevel = app->canvas->loadMapID >= 1; // (not in the main menu: map 0)
 	if (this->cheatCombo == 1666) {
-		app->canvas->loadMap(app->canvas->loadMapID, true, false);
+		if (inLevel) {
+			app->canvas->loadMap(app->canvas->loadMapID, true, false);
+		}
 		return true;
 	}
-	if (this->cheatCombo == 4332) {
+	if (this->cheatCombo == 4332 && inLevel) {
 		app->player->giveAll();
 	}
 	else if (this->cheatCombo == 3366) {
 		this->cheatCombo = 0;
-		if (this->menu >= Menus::MENU_INGAME) {
+		if (inLevel && this->menu >= Menus::MENU_INGAME) {
 			app->canvas->startSpeedTest(false);
 		}
 	}
@@ -369,7 +372,7 @@ void MenuSystem::scrollPageUp() { // J2ME
 
 bool MenuSystem::shiftBlockText(int n, int i, int j) { // J2ME
 	Applet* app = CAppContainer::getInstance()->app;
-	if (n > this->numItems || (this->items[n].flags & 0x100) == 0x0) {
+	if (n < 0 || n >= this->numItems || (this->items[n].flags & 0x100) == 0x0) {
 		return false;
 	}
 	Text* largeBuffer = app->localization->getLargeBuffer();
@@ -469,7 +472,7 @@ void MenuSystem::moveDir(int n) { // J2ME
 	//printf("this->selectedIndex %d\n", this->selectedIndex);
 
 	// [GEC] Actualiza la posicion del scroll touch
-	if (this->m_scrollBar->field_0x0_ && this->menu != Menus::MENU_COMIC_BOOK) {
+	if (this->m_scrollBar->field_0x0_ && this->numItems > 0 && this->menu != Menus::MENU_COMIC_BOOK) {
 		int numItems = this->numItems;
 		int maxScroll = (this->m_scrollBar->field_0x40_ - this->m_scrollBar->field_0x3c_);
 		int maxScroll2 = ((this->m_scrollBar->barRect).h - this->m_scrollBar->field_0x4c_);
@@ -655,6 +658,9 @@ void MenuSystem::setMenu(int menu) {
 	//}
 
 	if (this->menu != Menus::MENU_NONE) {
+		if (this->menu < Menus::MENU_INGAME && this->menu != Menus::MENU_LEVEL_STATS && this->menu != Menus::MENU_END_RANKING) {
+			this->loadMainMenuImages();
+		}
 		this->initMenu(this->menu);
 		if (app->canvas->state != Canvas::ST_MENU) {
 			app->canvas->setState(Canvas::ST_MENU);
@@ -773,7 +779,7 @@ void MenuSystem::paint(Graphics* graphics) {
 	else if (this->background) {
 		graphics->setClipRect(0, 0, Applet::IOS_WIDTH, Applet::IOS_HEIGHT);
 		graphics->drawImage(this->background, 240, 160, 3, 0, 0);
-		if (this->drawLogo) {
+		if (this->drawLogo && this->imgLogo) {
 			graphics->drawImage(this->imgLogo, (Applet::IOS_WIDTH - this->imgLogo->width) >> 1, 0, 0, 0, 0);
 		}
 	}
@@ -1160,7 +1166,7 @@ LABEL_61:
 		v33 = v35;
 		++v79;
 	}
-	if (this->drawLogo) {
+	if (this->drawLogo && this->imgLogo) {
 		graphics->setClipRect(0, 0, 480, 320);
 		graphics->drawImage(this->imgLogo, (480 - this->imgLogo->width) >> 1, 0, 0, 0, 0);
 	}
@@ -1240,6 +1246,11 @@ void MenuSystem::setItemsFromText(int i, Text* text, int i2, int i3, int i4) {
 
 void MenuSystem::returnToGame() {
 	Applet* app = CAppContainer::getInstance()->app;
+
+	if (app->canvas->loadMapID < 1) { // (no game to go back to: from the main menu, by its debug one)
+		app->canvas->backToMain(false);
+		return;
+	}
 
 	this->numItems = 0;
 	app->time = app->lastTime = app->upTimeMs;
@@ -2848,7 +2859,9 @@ void MenuSystem::initMenu(int menu) {
 }
 
 void MenuSystem::gotoMenu(int menu) {
-	if (menu != this->menu) {
+	// (only a menu that is open is one to come back to: from the game, this->menu is the last one that was, the main menu
+	// after a start, and "back" showed that over the game, its pictures already freed)
+	if (menu != this->menu && CAppContainer::getInstance()->app->canvas->state == Canvas::ST_MENU) {
 		this->pushMenu(this->menu, this->selectedIndex, this->m_scrollBar->field_0x44_, this->m_scrollBar->field_0x48_, this->scrollIndex); // [GEC]
 	}
 
@@ -3542,7 +3555,7 @@ void MenuSystem::select(int i) {
 			break;
 		}
 		default:
-			app->Error("Unhandled Menu Action: %i", this->items[i].action);
+			printf("Unhandled Menu Action: %i\n", this->items[i].action); // (of the debug menu: no reason to quit the game)
 			break;
 	}
 }
@@ -3609,6 +3622,18 @@ void MenuSystem::systemTest(int sysType) {
 	}
 }
 
+// The background and the logo of the main menus: startGame frees them
+void MenuSystem::loadMainMenuImages() {
+	Applet* app = CAppContainer::getInstance()->app;
+
+	if (this->imgMainBG == nullptr) {
+		this->imgMainBG = app->loadImage("logo.bmp", true);
+	}
+	if (this->imgLogo == nullptr) {
+		this->imgLogo = app->loadImage("logo2.bmp", true);
+	}
+}
+
 void MenuSystem::startGame(bool b) {
 	Applet* app = CAppContainer::getInstance()->app;
 
@@ -3620,6 +3645,7 @@ void MenuSystem::startGame(bool b) {
 
 	this->background = nullptr;
 	this->imgMainBG = nullptr;
+	this->drawLogo = false; // (there is no main menu to draw it in, and in Wolfenstein no logo)
 
 	app->sound->soundStop();
 
@@ -4072,7 +4098,9 @@ void MenuSystem::loadMenuItems(int menu, int begItem, int numItems) {
 		}
 	}
 
-	app->Error(29); // ERR_LOADMENUITEMS
+	// (ERR_LOADMENUITEMS quit the game: some of the debug menus are not in its data)
+	printf("loadMenuItems: no menu %d\n", menu);
+	this->addItem(Localization::STRINGID(Strings::FILE_MENUSTRINGS, MenuStrings::BACK_ITEM), MenuSystem::EMPTY_TEXT, Menus::ITEM_NORMAL, Menus::ACTION_BACK, 0, MenuSystem::EMPTY_TEXT);
 }
 
 int MenuSystem::onOffValue(bool b) {
@@ -4854,8 +4882,12 @@ LABEL_17:
 					this->returnToGame();
 				}
 				else {
-					this->selectedIndex = this->m_menuButtons->GetButton(TouchedButtonID)->selectedIndex;
-					this->select(this->selectedIndex);
+					// (a button that no item has is of item -1, and that stayed the selected one)
+					const int item = this->m_menuButtons->GetButton(TouchedButtonID)->selectedIndex;
+					if (item >= 0 && item < this->numItems) {
+						this->selectedIndex = item;
+						this->select(this->selectedIndex);
+					}
 				}
 			}
 		}
@@ -4865,8 +4897,11 @@ LABEL_17:
 				this->m_infoButtons->GetButton(v17)->SetHighlighted(true);
 			}
 			else {
-				this->drawHelpText = true;
-				this->selectedHelpIndex = this->m_infoButtons->GetButton(v17)->selectedIndex;
+				const int item = this->m_infoButtons->GetButton(v17)->selectedIndex;
+				if (item >= 0 && item < this->numItems) {
+					this->drawHelpText = true;
+					this->selectedHelpIndex = item;
+				}
 			}
 		}
 		goto LABEL_49;

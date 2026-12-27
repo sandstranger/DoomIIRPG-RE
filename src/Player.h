@@ -180,6 +180,7 @@ public:
 	void resetCounters();
 	Entity* getPlayerEnt();
 	void setPickUpWeapon(int n);
+	void leavePickUpWeapon();	// one that is of another level
 	void giveAll();
 	void equipForLevel(int highestMap);
 	bool addArmor(int n);

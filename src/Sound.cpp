@@ -241,6 +241,8 @@ bool Sound::openAL_LoadWAVFromFile(ALuint bufferId, const char* fileName) {
 }
 
 bool Sound::openAL_LoadAudioFileData(const char* fileName, ALenum* format, ALvoid** data, ALsizei* size, ALsizei* freq) {
+	*data = nullptr; // (a file can have no "data" part)
+	*size = 0;
 	InputStream IS;
 	AudioStreamBasicDescription outPropertyData;
 	char buffer[4];

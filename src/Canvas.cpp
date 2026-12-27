@@ -963,9 +963,14 @@ void Canvas::run() {
 						}
 					}
 					else {
-						app->game->loadState(this->loadType);
-						app->hud->addMessage((short)0, (short)39);
+						const bool loaded = app->game->loadState(this->loadType);
 						this->loadType = 0;
+						if (loaded) {
+							app->hud->addMessage((short)0, (short)39);
+						}
+						else { // (an unreadable save: it went on to load map 0)
+							this->backToMain(false);
+						}
 					}
 				}
 				else if (this->state == Canvas::ST_MENU) {
@@ -1731,6 +1736,10 @@ int Canvas::getKeyAction(int i) {
 bool Canvas::attemptMove(int n, int n2) {
 	Applet* app = CAppContainer::getInstance()->app;
 
+	if (n < 0 || n2 < 0 || (n >> 6) >= 32 || (n2 >> 6) >= 32) { // (off the map, walking through walls: the tables of its tiles end there)
+		return false;
+	}
+
 	if (this->renderOnly) {
 		this->destX = n;
 		this->destY = n2;
@@ -1792,6 +1801,12 @@ void Canvas::saveState(int saveType, short n, short n2) {
 
 void Canvas::loadMap(int loadMapID, bool b, bool tm_NewGame) {
 	Applet* app = CAppContainer::getInstance()->app;
+
+	if (loadMapID < 1 || loadMapID > 10) { // (of a damaged save, or of the statistics with no next level: the tables were read before their start)
+		printf("loadMap: no level %d\n", loadMapID);
+		this->backToMain(false);
+		return;
+	}
 
 	if (loadMapID > 0 && loadMapID < 11) {
 		bool b2 = false;
@@ -2490,7 +2505,7 @@ bool Canvas::handlePlayingEvents(int key, int action) {
 			return true;
 		}
 		int n12 = weapon2 * 9;
-		if (entity != nullptr && entity->def->eType == 10 && (bit32(entity->def->eSubType) & 0x1) == 0x0 && app->combat->WorldDistToTileDist(dist2) > app->combat->weapons[n12 + 3]) {
+		if (entity != nullptr && entity->def->eType == 10 && (bit32(entity->def->eSubType) & 0x1) == 0x0 && weapon2 >= 0 && app->combat->WorldDistToTileDist(dist2) > app->combat->weapons[n12 + 3]) {
 			entity = nullptr;
 		}
 		if (entity2 != nullptr && (entity == nullptr || (bit32(weapon2) & 0x0) != 0x0 || (entity->def->eType != 2 && entity->def->eType != 9))) {
@@ -2607,6 +2622,9 @@ bool Canvas::handlePlayingEvents(int key, int action) {
 					app->player->attemptToDeploySentryBot();
 					return true;
 				}
+				if (weapon2 < 0) { // (nothing in the hands, as at the start: weapon -1 of the tables was fired)
+					return true;
+				}
 				if (entity != nullptr && entity->def->eType == Enums::ET_ENV_DAMAGE) {
 					this->shouldFakeCombat(app->game->traceCollisionX >> 6, app->game->traceCollisionY >> 6, flagForFacingDir);
 					app->player->fireWeapon(entity, app->game->traceCollisionX, app->game->traceCollisionY);
@@ -2622,7 +2640,7 @@ bool Canvas::handlePlayingEvents(int key, int action) {
 						int* calcPosition2 = entity->calcPosition();
 						bool shouldFakeCombat = this->shouldFakeCombat(calcPosition2[0] >> 6, calcPosition2[1] >> 6, flagForFacingDir);
 						int n15 = weapon2 * 9;
-						if (shouldFakeCombat || (app->combat->weapons[n15 + 3] == 1 && app->combat->weapons[n15 + 2] == 1 && dist2 > app->combat->tileDistances[0])) {
+						if (shouldFakeCombat || (weapon2 >= 0 && app->combat->weapons[n15 + 3] == 1 && app->combat->weapons[n15 + 2] == 1 && dist2 > app->combat->tileDistances[0])) {
 							app->game->traceCollisionX = calcPosition2[0];
 							app->game->traceCollisionY = calcPosition2[1];
 							app->player->fireWeapon(&app->game->entities[0], calcPosition2[0], calcPosition2[1]);
@@ -2682,7 +2700,7 @@ bool Canvas::shouldFakeCombat(int n, int n2, int n3) {
 	Applet* app = CAppContainer::getInstance()->app;
 	bool b = false;
 	int n4 = app->player->ce->weapon * 9;
-	if (app->combat->weapons[n4 + 4] != 0) {
+	if (app->player->ce->weapon >= 0 && app->combat->weapons[n4 + 4] != 0) {
 		short n5 = app->player->ammo[app->combat->weapons[n4 + 4]];
 		if (app->combat->weapons[n4 + 5] > 0 && n5 - app->combat->weapons[n4 + 5] < 0) {
 			return false;
@@ -3100,6 +3118,7 @@ bool Canvas::loadMedia() {
 
 	this->updateLoadingBar(false);
 	app->game->spawnPlayer();
+	app->player->leavePickUpWeapon();
 	this->knockbackDist = 0;
 	if (!app->game->isLoaded && this->loadType != 3) {
 		app->game->saveLevelSnapshot();
@@ -3931,9 +3950,7 @@ void Canvas::drawScrollBar(Graphics* graphics, int i, int i2, int i3, int i4, in
 	int v16; // [sp+28h] [bp-1Ch]
 
 	v14 = this;
-	v9 = i7 < 0;
-	if (i7)
-		v9 = i7 < i6;
+	v9 = i7 > 0 && i7 < i6;
 	if (v9)
 	{
 		v12 = i6 - i7;
@@ -4545,10 +4562,12 @@ void Canvas::backToMain(bool b) {
 	app->player->reset();
 	app->game->unloadMapData();
 	app->render->unloadMap();
+	this->repaintFlags &= ~(Canvas::REPAINT_HUD | Canvas::REPAINT_PARTICLES | Canvas::REPAINT_VIEW3D); // (of the level that is gone)
 	app->render->endFade();
 
 	Image::dispose(app->menuSystem->imgMainBG);
 	app->menuSystem->imgMainBG = app->loadImage("logo.bmp", true);
+	app->menuSystem->background = app->menuSystem->imgMainBG; // (it was the one freed)
 
 	if (b) {
 		this->clearEvents(1);
@@ -4706,8 +4725,8 @@ void Canvas::drawCharacterSelection(Graphics* graphics) {
 	Applet* app = CAppContainer::getInstance()->app;
 	fmButton* button;
 	Text* textBuff;
-	Image* img;
-	int textID;
+	Image* img = this->imgMajorMugs; // (the first character's: stateVars[0] can be none of the three)
+	int textID = MenuStrings::CHARACTER_SELECT_MAJOR;
 
 
 	graphics->clipRect(0, 0, this->screenRect[2], this->screenRect[3]);
@@ -4836,7 +4855,8 @@ void Canvas::drawCharacterSelection(Graphics* graphics) {
 void Canvas::drawCharacterSelectionAvatar(int i, int x, int y, Graphics* graphics)
 {
 	Applet* app = CAppContainer::getInstance()->app;
-	Image* troso, * legs;
+	Image* troso = this->imgMajor_torso; // (as above: the first one's)
+	Image* legs = this->imgMajor_legs;
 
 	switch (i) {
 	case 1: {
@@ -5044,7 +5064,7 @@ bool Canvas::enqueueHelpDialog(short n, short n2, uint8_t b) {
 		return false;
 	}
 	if (this->numHelpMessages == 16) {
-		app->Error(41); // ERR_MAXHELP
+		printf("enqueueHelpDialog: 16 wait already\n"); // (ERR_MAXHELP quit the game over a hint)
 		return false;
 	}
 	this->helpMessageTypes[this->numHelpMessages] = 2;
@@ -5069,7 +5089,7 @@ bool Canvas::enqueueHelpDialog(Text* text, int n) {
 		return false;
 	}
 	if (this->numHelpMessages == 16) {
-		app->Error(41); // ERR_MAXHELP
+		printf("enqueueHelpDialog: 16 wait already\n"); // (ERR_MAXHELP quit the game over a hint)
 		return false;
 	}
 	this->helpMessageTypes[this->numHelpMessages] = n;
@@ -5089,7 +5109,7 @@ void Canvas::enqueueHelpDialog(EntityDef* entityDef) {
 		return;
 	}
 	if (this->numHelpMessages == 16) {
-		app->Error(41); // ERR_MAXHELP
+		printf("enqueueHelpDialog: 16 wait already\n"); // (ERR_MAXHELP quit the game over a hint)
 		return;
 	}
 	this->helpMessageTypes[this->numHelpMessages] = 1;
@@ -6811,6 +6831,9 @@ void Canvas::drawStarField(Graphics* graphics, int x, int y) {
 		this->runStarFieldFrame();
 	}
 
+	if (this->_field_0xf24 < 2 || this->_field_0xf20 < 2) {
+		return;
+	}
 	v23 = this->_field_0xf24 / 2;
 	field_0xf20 = this->_field_0xf20;
 	v26 = y;

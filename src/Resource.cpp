@@ -188,7 +188,7 @@ int* Resource::loadFileIndex(char* fileName) {
         for (int i = 0; i < n6; i += 5) {
             uint8_t _shiftByte = this->shiftByte();
             int _shiftInt = this->shiftInt();
-            if (_shiftInt != 0) {
+            if (_shiftInt != 0 && n4 > 0) {
                 array[(n4 * 3) - 1] = _shiftInt - array[(n4 * 3) - 2];
             }
             if (_shiftByte != 0xff) {

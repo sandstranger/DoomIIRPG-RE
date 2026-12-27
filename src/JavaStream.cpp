@@ -124,6 +124,9 @@ bool InputStream::loadResource(const char* fileName)
 bool InputStream::loadFile(const char* fileName, int loadType) {
 	char namePath[2048];
 	this->cursor = 0;
+	if (fileName == nullptr) {
+		return false;
+	}
 
 	if (loadType == LT_RESOURCE) {
 		// [LOC] The Russian translation: a file given by its path (the comic's pages, ComicBook.cpp), then
@@ -325,6 +328,10 @@ void OutputStream::dispose() {
 int OutputStream::openFile(const char* fileName, int openMode) {
 	char namePath[2060];
 
+	if (fileName == nullptr) {
+		return 0;
+	}
+
 	struct stat sb;
 	if (stat(dir, &sb)) {
 		char command[64];
@@ -352,6 +359,14 @@ int OutputStream::openFile(const char* fileName, int openMode) {
 	this->isOpen = false;
 	if (this->noWrite != false) {
 		return 1;
+	}
+
+	// Written beside the old file, which it replaces when it is whole (close): a game that was closed in the middle of saving
+	// left a save cut short, and the old one was gone
+	this->savedPath.clear();
+	if (openMode == 1 || openMode == 3) {
+		this->savedPath = namePath;
+		std::strcat(namePath, ".tmp");
 	}
 
 	switch (openMode)
@@ -395,12 +410,34 @@ bool OutputStream::canWrite(int typeSizeof)
     return true;
 }
 
+void OutputStream::discard()
+{
+	this->discarded = true;
+	this->close();
+}
+
 void OutputStream::close()
 {
-	this->flush();
+	const bool flushed = this->flush() != 0 && !this->discarded;
+	this->discarded = false;
+	this->written = 0; // (what could not be written is not for the next file)
 	if (this->file != nullptr) {
-		std::fclose(this->file);
+		const bool whole = std::ferror(this->file) == 0 && flushed;
+		const bool closed = std::fclose(this->file) == 0;
 		this->file = nullptr;
+		if (!this->savedPath.empty()) {
+			const std::string temporary = this->savedPath + ".tmp";
+			if (whole && closed) {
+#ifdef _WIN32
+				std::remove(this->savedPath.c_str()); // (there rename does not replace)
+#endif
+				std::rename(temporary.c_str(), this->savedPath.c_str());
+			}
+			else { // (no space: the old one stays)
+				std::remove(temporary.c_str());
+			}
+			this->savedPath.clear();
+		}
 	}
 
 	if (this->buffer != nullptr) {
@@ -417,7 +454,7 @@ int OutputStream::flush()
 
 	this->flushCount += this->written;
 
-	if (!this->noWrite) {
+	if (!this->noWrite && this->file != nullptr) {
 		if (std::fwrite(this->buffer, sizeof(uint8_t), this->written, this->file) <= 0) {
 			return 0;
 		}
@@ -464,10 +501,9 @@ void OutputStream::writeBoolean(bool b)
 
 void OutputStream::write(uint8_t* buff, int off, int size)
 {
-	const int& _written = this->written;
-	if ((uint32_t)(_written + size) >= 256) {
-		int count = 256 - _written;
-		std::memcpy(&this->buffer[_written], &buff[off], count);
+	if ((uint32_t)(this->written + size) >= 256) {
+		int count = 256 - this->written;
+		std::memcpy(&this->buffer[this->written], &buff[off], count);
 		this->written += count;
 		size -= count;
 		off += count;
@@ -476,6 +512,7 @@ void OutputStream::write(uint8_t* buff, int off, int size)
 		}
 	}
 
-	std::memcpy(&this->buffer[_written], &buff[off], size);
+	// (at the start of the emptied buffer: it was copied to where the first part had been)
+	std::memcpy(&this->buffer[this->written], &buff[off], size);
 	this->written += size;
 }

@@ -120,8 +120,8 @@ public:
 	void beginImageLoading();
 	void endImageLoading();
 
-	void Error(const char* fmt, ...);
-	void Error(int id);
+	[[noreturn]] void Error(const char* fmt, ...);
+	[[noreturn]] void Error(int id);
 	void loadTables();
 
 	void loadRuntimeImages();

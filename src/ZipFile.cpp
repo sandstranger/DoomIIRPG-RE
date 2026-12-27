@@ -9,7 +9,7 @@
 #define MIN(a,b) (((a)<(b))?(a):(b))
 #define MAX(a,b) (((a)>(b))?(a):(b))
 
-void Error(const char* fmt, ...)
+[[noreturn]] static void Error(const char* fmt, ...)
 {
 	char errMsg[256];
 	va_list ap;

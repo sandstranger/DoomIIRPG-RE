@@ -1627,7 +1627,7 @@ void Entity::loadState(InputStream* IS, int n) {
             }
         }
         else if ((n & 0x80000) != 0x0) {
-            app->Error(Enums::ERR_CLEANCORPSE);
+            printf("loadState: a corpse that is not changed\n"); // (ERR_CLEANCORPSE: a damaged save quit the game)
         }
         app->render->mapSpriteInfo[sprite] = ((app->render->mapSpriteInfo[sprite] & 0xFFFF00FF) | 0x7000);
         if (!this->isDroppedEntity()) {
@@ -1748,12 +1748,17 @@ void Entity::loadState(InputStream* IS, int n) {
         uint8_t b2 = (uint8_t)(byte1 >> 4 & 0xF);
         uint8_t byte2 = IS->readByte();
         this->def = app->entityDefManager->find(b, b2, byte2);
+        if (this->def == nullptr) { // (a damaged file: the world's, as of entity 0)
+            this->def = app->game->entities[0].def;
+        }
         if (this->name == -1) {
             this->name = (short)(this->def->name | 0x400);
         }
         short n12 = this->def->tileIndex;
         if ((n & 0x100000) != 0x0) {
-            n12 = app->entityDefManager->find(2, b2, byte2)->tileIndex;
+            if (const EntityDef* monsterDef = app->entityDefManager->find(2, b2, byte2)) {
+                n12 = monsterDef->tileIndex;
+            }
             int int1 = IS->readInt();
             int int2 = IS->readInt();
             int int3 = IS->readInt();
@@ -1851,7 +1856,7 @@ int Entity::getSaveHandle(bool b) {
         }
     }
     if (b) {
-        if (this->def->eType == Enums::ET_CORPSE && this->def->eSubType != Enums::CORPSE_SKELETON && !droppedEntity && 0x0 == (this->monster->flags & 0x80)) {
+        if (this->def->eType == Enums::ET_CORPSE && this->def->eSubType != Enums::CORPSE_SKELETON && !droppedEntity && this->monster != nullptr && 0x0 == (this->monster->flags & 0x80)) {
             n = ((n & 0xFFFBFFFF) | 0x80000);
         }
         else if (this->def->eType == Enums::ET_MONSTER) {

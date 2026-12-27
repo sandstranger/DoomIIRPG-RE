@@ -366,6 +366,7 @@ public:
 	void setupPalette(uint16_t* spanPalette, int renderMode, int renderFlags);
 	int(*getImageFrameBounds(int n, int n2, int n3, int n4))[4];
 	uint16_t* getPalette(int n, int n2, int n3);
+	bool isMediaLoaded(int tileNum, int frame);	// of the pictures of the level
 	void setupTexture(int n, int n2, int renderMode, int renderFlags);
 	void drawSkyMap(int n2);
 	void render(int viewX, int viewY, int viewZ, int viewAngle, int viewPitch, int viewRoll, int viewFov);

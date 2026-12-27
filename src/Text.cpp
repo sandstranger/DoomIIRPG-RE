@@ -354,7 +354,7 @@ void Localization::composeText(int16_t n, int16_t n2, Text *text) {
 		app->Error(84); // ERR_LOCALIZE_INVALID_STRING
 	}
 	
-	int16_t n3 = this->textMap[n][n2];
+	int n3 = this->textMap[n][n2]; // (unsigned 16 bits: past 32767 it turned negative)
 	for (int i = textBuff[n3] & 0xFF; i != 0; i = (textBuff[n3] & 0xFF)) {
 		if (i == '\\') {
 			++n3;
@@ -374,6 +374,10 @@ void Localization::composeText(int16_t n, int16_t n2, Text *text) {
 		else if (i == '%') {
 			int n6 = (((textBuff[n3 + 1] - '0') * 10) + (textBuff[n3 + 2] - '0')) - 1;
 			n3 += 2;
+			if (n6 < 0 || n6 >= Localization::MAX_STRING_ARGS) { // (a percent sign that is no argument)
+				++n3;
+				continue;
+			}
 
 			//text->appendTextArg(n6);
 			int _n2 = 0;
@@ -607,6 +611,9 @@ void Localization::getCharIndices(char32_t c, int* i, int* i2)
 Text::Text(int countChars) {
 	printf("Text::init\n");
 
+	countChars = std::max(countChars, 1);
+	this->capacity = countChars;
+	this->isTranslated = false;
 	this->chars = new char32_t [countChars];
     std::fill_n(this->chars, countChars, char32_t(0));
     this->_length = 0;
@@ -615,6 +622,20 @@ Text::Text(int countChars) {
 }
 
 Text::~Text() {
+}
+
+// (a message longer than its buffer - of 64 for the hud's, and a translation is longer than the English - went on over what lay
+// behind it in the heap)
+void Text::reserve(int length) {
+	if (length < this->capacity) {
+		return;
+	}
+	const int newCapacity = std::max(length + 1, this->capacity * 2);
+	char32_t* newChars = new char32_t[newCapacity]();
+	std::copy(this->chars, this->chars + this->capacity, newChars);
+	delete[] this->chars;
+	this->chars = newChars;
+	this->capacity = newCapacity;
 }
 
 static bool isValidChar(char32_t ch) {
@@ -660,6 +681,7 @@ void Text::char_to_char32(const char* utf8_str) {
         std::u32string wide_str = converter.from_bytes(utf8_str);
         auto array = wide_str.c_str();
         _length = wide_str.length(); // или wide_str.size()
+        reserve(_length);
         std::copy(array, array + _length, chars);
         chars[_length] = U'\0';
     }
@@ -714,12 +736,17 @@ void Text::setLength(int i) {
 	if (i < 0) {
 		i = 0;
 	}
+	this->reserve(i);
 	this->_length = i;
 	this->chars[i] = '\0';
     isTranslated = false;
 }
 
 Text* Text::deleteAt(int i, int i2) {
+    if (i < 0 || i >= this->_length || i2 <= 0) {
+        return this;
+    }
+    i2 = std::min(i2, this->_length - i);
     size_t move_start = i + i2;
     size_t move_count = this->_length - move_start;
 
@@ -737,20 +764,24 @@ Text* Text::deleteAt(int i, int i2) {
 }
 
 char32_t Text::charAt(int i) {
-	return this->chars[i];
+	return (i >= 0 && i < this->capacity) ? this->chars[i] : U'\0';
 }
 
 void Text::setCharAt(char c, int i) {
-	this->chars[i] = Localization::toChar32(c);
+	if (i >= 0 && i < this->capacity) {
+		this->chars[i] = Localization::toChar32(c);
+	}
 }
 
 Text* Text::append(char c) {
+	this->reserve(this->_length + 1);
 	this->chars[this->_length++] = Localization::toChar32(c);
 	this->chars[this->_length] = '\0';
     return this;
 }
 
 Text* Text::append(uint8_t c) {
+	this->reserve(this->_length + 1);
 	this->chars[this->_length++] = Localization::toChar32((char)c);
 	this->chars[this->_length] = '\0';
     return this;
@@ -759,6 +790,7 @@ Text* Text::append(uint8_t c) {
 Text* Text::append(const char* c) {
 	int i, len;
 	len = std::strlen(c);
+	this->reserve(this->_length + len);
 	for (i = 0; i < len; i++) {
 		this->chars[this->_length++] = Localization::toChar32(c[i]);
 	}
@@ -780,6 +812,7 @@ Text* Text::append(Text* t, int i) {
 
 Text* Text::append(Text* t, int i, int i2) {
 	if (i2 > 0) {
+		this->reserve(this->_length + i2);
         std::copy(
                 t->chars + i,         // Начало источника
                 t->chars + i + i2,    // Конец источника (последний элемент + 1)
@@ -792,6 +825,7 @@ Text* Text::append(Text* t, int i, int i2) {
 }
 
 Text* Text::insert(char c, int i) {
+	this->reserve(this->_length + 1);
     size_t shift_count = this->_length - i;
     std::copy_backward(
             this->chars + i,            // Начало источника
@@ -805,6 +839,7 @@ Text* Text::insert(char c, int i) {
 }
 
 Text* Text::insert(uint8_t c, int i) {
+	this->reserve(this->_length + 1);
     size_t shift_count = this->_length - i;
     std::copy_backward(
             this->chars + i,
@@ -835,6 +870,7 @@ Text* Text::insert(char* c, int i) {
 }
 
 Text* Text::insert(char* c, int i, int i2, int i3) {
+	this->reserve(this->_length + i2);
     std::copy_backward(this->chars + i3,                    // откуда начинаем
                        this->chars + this->_length,         // до куда копируем
                        this->chars + this->_length + i2);   // конец назначения
@@ -899,12 +935,14 @@ int Text::findLastOf(char c, int n) {
 }
 
 void Text::substring(Text* t, int i) {
+	t->reserve(t->_length + std::max(this->_length - i, 0));
 	for (int j = i; j < this->length(); j++) {
 		t->chars[t->_length++] = this->charAt(j);
 	}
 }
 
 void Text::substring(Text* t, int i, int i2) {
+	t->reserve(t->_length + std::max(i2, 0));
 	for (int j = i; j < (i + i2); j++) {
 		t->chars[t->_length++] = this->charAt(j);
 	}
@@ -955,14 +993,12 @@ int Text::wrapText(int i, int i2, char c) {
 int Text::wrapText(int i, int i2, int i3, char c) {
     char wordBreaks[5];
 	char32_t n8;
-    char32_t * chars;
 	bool n9;
 	int length, n4, n5, n6, n7, n10, n11, n12;
 
 	std::memcpy(wordBreaks, "|\n- ", 5);
 
 	length = this->length();
-	chars = this->chars;
 	n4 = 0;
 	n5 = 0;
 	n6 = 0;
@@ -974,7 +1010,7 @@ int Text::wrapText(int i, int i2, int i3, char c) {
 		if (n9 == false && n8 == '-') {
 			--n5;
 		}
-		if (n5 + ((chars[n12] == '-') ? 1 : 0) > i2 || n8 == '|' || n8 == '\n') {
+		if (n5 + ((this->charAt(n12) == '-') ? 1 : 0) > i2 || n8 == '|' || n8 == '\n') {
 			n4 += i - n7;
 			if (n9 != false) {
 				--i;
@@ -997,10 +1033,10 @@ int Text::wrapText(int i, int i2, int i3, char c) {
 		}
 		else {
 			n9 = false;
-			n8 = chars[n12];
+			n8 = this->charAt(n12);
 			i = n12 + 1;
 			++n5;
-			if (n8 == '-' && chars[i] == '-') {
+			if (n8 == '-' && this->charAt(i) == '-') {
 				n9 = true;
 				++i;
 			}
@@ -1032,14 +1068,14 @@ int Text::insertLineBreak(int i, int i2, char c) {
     if (this->charAt(i2) == '-') {
 		++i2;
 		if (this->charAt(i2) == '-') {
-            this->chars[i2] = c;
+            this->setCharAt(c, i2);
         }
 		else {
 			this->insert(c, i2);
 		}
 	}
 	else {
-        this->chars[i2] = c;
+        this->setCharAt(c, i2);
     }
 	int oldlen = this->length();
 	this->dehyphenate(i, i2 - i - 1);

@@ -41,6 +41,7 @@ public:
     uint8_t* getTop();
     const uint8_t* getData();
     const uint8_t* readBytes(int n);	// the n bytes at the cursor, or zeroes past the data's end
+    uint8_t peekByte() { return *this->readBytes(1); }
     uint32_t getCursor() const;
     static const std::vector<std::string>& overlayRoots();	// [LOC] where the translation's files may lie
     int getFileSize();
@@ -83,8 +84,11 @@ public:
 	OutputStream();
 	// Destructor
 	~OutputStream();
+	void discard();	// closes it unwritten: the old file stays
 	void dispose();	// as InputStream's
 
+	std::string savedPath;	// of the file that this one takes the place of when it is whole
+	bool discarded = false;
 	int openFile(const char* fileName, int openMode);
 	void close();
 	int flush();
