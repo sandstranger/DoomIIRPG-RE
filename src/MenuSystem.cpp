@@ -417,24 +417,27 @@ void MenuSystem::moveDir(int n) { // J2ME
 		this->selectedIndex = this->scrollIndex;
 	}
 	else {
+		// The next item that can be selected, around the ends of the list. In a list with none ("[None]") the search went on past
+		// the items, and what lay there got selected: a crash on the next press
+		auto unselectable = [this]() {
+			return this->items[this->selectedIndex].textField == this->EMPTY_TEXT || (this->items[this->selectedIndex].flags & 0x8001) != 0x0;
+		};
+		int left = this->numItems;
 		do {
 			this->selectedIndex += n;
-			if (this->selectedIndex >= this->numItems || this->selectedIndex < 0) {
-				if (this->selectedIndex < 0) {
-					this->selectedIndex = this->numItems - 1;
-				}
-				else {
-					this->selectedIndex = 0;
-					if (this->type == 9) {
-						this->scrollIndex = 0;
-					}
-				}
-				while (this->items[this->selectedIndex].textField == this->EMPTY_TEXT || (this->items[this->selectedIndex].flags & 0x8001) != 0x0) {
-					this->selectedIndex += n;
-				}
-				break;
+			if (this->selectedIndex < 0 && this->numItems > 0) {
+				this->selectedIndex = this->numItems - 1;
 			}
-		} while (this->items[this->selectedIndex].textField == this->EMPTY_TEXT || (this->items[this->selectedIndex].flags & 0x8001) != 0x0);
+			else if (this->selectedIndex < 0 || this->selectedIndex >= this->numItems) {
+				this->selectedIndex = 0;
+				if (this->type == 9) {
+					this->scrollIndex = 0;
+				}
+			}
+		} while (unselectable() && --left > 0);
+		if (unselectable()) {
+			this->selectedIndex = 0;
+		}
 		
 		if (this->maxItems != 0 && n < 0) {
 			if (this->selectedIndex - this->maxItems + 1 > this->scrollIndex) {
@@ -3010,8 +3013,10 @@ void MenuSystem::select(int i) {
 
 	this->cheatCombo = 0;
 	this->menuMode = 0;
-	if ((i < app->menuSystem->numItems) &&
-		((this->items[i].flags & (Menus::ITEM_DISABLED | Menus::ITEM_DISABLEDTWO)) != 0)) {
+	if (i < 0 || i >= this->numItems) {
+		return;
+	}
+	if ((this->items[i].flags & (Menus::ITEM_DISABLED | Menus::ITEM_DISABLEDTWO)) != 0) {
 		return;
 	}
 

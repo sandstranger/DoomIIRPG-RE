@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <vector>
 
 char buttonNames[][NUM_GAMEPAD_INPUTS] = {
@@ -50,22 +51,9 @@ char buttonNames[][NUM_GAMEPAD_INPUTS] = {
 static std::vector<uint16_t>        gKeyboardKeysPressed;
 static std::vector<uint16_t>        gKeyboardKeysJustPressed;
 static std::vector<uint16_t>        gKeyboardKeysJustReleased;
-static float                        gGamepadInputs[NUM_GAMEPAD_INPUTS];
 static std::vector<GamepadInput>    gGamepadInputsPressed;
 static std::vector<GamepadInput>    gGamepadInputsJustPressed;
 static std::vector<GamepadInput>    gGamepadInputsJustReleased;
-static std::vector<JoystickAxis>    gJoystickAxes;
-static std::vector<uint32_t>        gJoystickAxesPressed;
-static std::vector<uint32_t>        gJoystickAxesJustPressed;
-static std::vector<uint32_t>        gJoystickAxesJustReleased;
-static std::vector<uint32_t>        gJoystickButtonsPressed;
-static std::vector<uint32_t>        gJoystickButtonsJustPressed;
-static std::vector<uint32_t>        gJoystickButtonsJustReleased;
-
-static SDL_GameController* gpGameController;
-static SDL_Joystick* gpJoystick;         // Note: if there is a game controller then this joystick will be managed by that and not closed manually by this module!
-static SDL_JoystickID               gJoystickId;
-static SDL_Haptic* gJoyHaptic;
 
 int     gDeadZone;
 int     gVibrationIntensity;
@@ -83,14 +71,14 @@ static std::atomic<forceLandScapeActivityOrientationDelegate> activityOrientatio
 keyMapping_t keyMapping[KEY_MAPPIN_MAX];
 keyMapping_t keyMappingTemp[KEY_MAPPIN_MAX];
 keyMapping_t keyMappingDefault[KEY_MAPPIN_MAX] = {
-        {AVK_UP | AVK_MENU_UP,				{SDL_SCANCODE_UP,SDL_SCANCODE_W,SDL_CONTROLLER_BUTTON_DPAD_UP | IS_CONTROLLER_BUTTON,SDL_CONTROLLER_AXIS_LEFT_UP | IS_CONTROLLER_AXIS,-1,-1,-1,-1,-1,-1,-1,-1}},	// Move forward
-        {AVK_DOWN | AVK_MENU_DOWN,			{SDL_SCANCODE_DOWN,SDL_SCANCODE_S,SDL_CONTROLLER_BUTTON_DPAD_DOWN | IS_CONTROLLER_BUTTON,SDL_CONTROLLER_AXIS_LEFT_DOWN | IS_CONTROLLER_AXIS,-1,-1,-1,-1,-1,-1,-1,-1}},	// Move backward
-        {AVK_LEFT | AVK_MENU_PAGE_UP,		{SDL_SCANCODE_LEFT,SDL_CONTROLLER_BUTTON_DPAD_LEFT | IS_CONTROLLER_BUTTON,SDL_CONTROLLER_AXIS_LEFT_LEFT | IS_CONTROLLER_AXIS,-1,-1,-1,-1,-1,-1,-1,-1,-1}},	// Turn left/page up
-        {AVK_RIGHT | AVK_MENU_PAGE_DOWN,	{SDL_SCANCODE_RIGHT,SDL_CONTROLLER_BUTTON_DPAD_RIGHT | IS_CONTROLLER_BUTTON,SDL_CONTROLLER_AXIS_LEFT_RIGHT | IS_CONTROLLER_AXIS,-1,-1,-1,-1,-1,-1,-1,-1,-1}},	// Turn right/page down
+        {AVK_UP | AVK_MENU_UP,				{SDL_SCANCODE_UP,SDL_SCANCODE_W,SDL_CONTROLLER_BUTTON_DPAD_UP | IS_CONTROLLER_BUTTON,(int)GamepadInput::BTN_LAXIS_UP | IS_CONTROLLER_BUTTON,-1,-1,-1,-1,-1,-1,-1,-1}},	// Move forward
+        {AVK_DOWN | AVK_MENU_DOWN,			{SDL_SCANCODE_DOWN,SDL_SCANCODE_S,SDL_CONTROLLER_BUTTON_DPAD_DOWN | IS_CONTROLLER_BUTTON,(int)GamepadInput::BTN_LAXIS_DOWN | IS_CONTROLLER_BUTTON,-1,-1,-1,-1,-1,-1,-1,-1}},	// Move backward
+        {AVK_LEFT | AVK_MENU_PAGE_UP,		{SDL_SCANCODE_LEFT,SDL_CONTROLLER_BUTTON_DPAD_LEFT | IS_CONTROLLER_BUTTON,(int)GamepadInput::BTN_LAXIS_LEFT | IS_CONTROLLER_BUTTON,-1,-1,-1,-1,-1,-1,-1,-1,-1}},	// Turn left/page up
+        {AVK_RIGHT | AVK_MENU_PAGE_DOWN,	{SDL_SCANCODE_RIGHT,SDL_CONTROLLER_BUTTON_DPAD_RIGHT | IS_CONTROLLER_BUTTON,(int)GamepadInput::BTN_LAXIS_RIGHT | IS_CONTROLLER_BUTTON,-1,-1,-1,-1,-1,-1,-1,-1,-1}},	// Turn right/page down
         {AVK_MOVELEFT,						{SDL_SCANCODE_A,-1,                                                       -1, -1, -1, -1, -1, -1, -1, -1}},		// Move left
         {AVK_MOVERIGHT,						{SDL_SCANCODE_D,-1,                                                      -1, -1, -1, -1, -1, -1, -1, -1}},		// Move right
-        {AVK_NEXTWEAPON,					{SDL_SCANCODE_Z,SDL_CONTROLLER_AXIS_TRIGGER_RIGHT | IS_CONTROLLER_AXIS,             -1, -1, -1, -1, -1, -1, -1, -1, -1}},		// Next weapon
-        {AVK_PREVWEAPON,					{SDL_SCANCODE_X,SDL_CONTROLLER_AXIS_TRIGGER_LEFT | IS_CONTROLLER_AXIS,             -1, -1, -1, -1, -1, -1, -1, -1, -1}},		// Prev weapon
+        {AVK_NEXTWEAPON,					{SDL_SCANCODE_Z,(int)GamepadInput::AXIS_TRIG_RIGHT | IS_CONTROLLER_BUTTON,             -1, -1, -1, -1, -1, -1, -1, -1, -1}},		// Next weapon
+        {AVK_PREVWEAPON,					{SDL_SCANCODE_X,(int)GamepadInput::AXIS_TRIG_LEFT | IS_CONTROLLER_BUTTON,             -1, -1, -1, -1, -1, -1, -1, -1, -1}},		// Prev weapon
         {AVK_SELECT | AVK_MENU_SELECT,		{SDL_SCANCODE_RETURN,SDL_CONTROLLER_BUTTON_A | IS_CONTROLLER_BUTTON,      -1, -1, -1, -1, -1, -1, -1, -1, -1}},  // Attack/Talk/Use
         {AVK_PASSTURN,						{SDL_SCANCODE_C,SDL_CONTROLLER_BUTTON_X | IS_CONTROLLER_BUTTON,           -1, -1, -1, -1, -1, -1, -1, -1, -1}},		// Pass Turn
         {AVK_AUTOMAP,						{SDL_SCANCODE_TAB,SDL_CONTROLLER_BUTTON_BACK | IS_CONTROLLER_BUTTON,       -1, -1, -1, -1, -1, -1, -1, -1, -1}},	    // Automap
@@ -164,23 +152,6 @@ GamepadInput gamepadAxisToInput(const uint8_t axis) noexcept {
     }
 }
 
-//------------------------------------------------------------------------------------------------------------------------------------------
-// Convert an SDL axis to a controller input enum
-//------------------------------------------------------------------------------------------------------------------------------------------
-GamepadInput sdlAxisToInput(const uint8_t axis) noexcept {
-    switch (axis) {
-    case SDL_CONTROLLER_AXIS_LEFTX:             return GamepadInput::AXIS_LEFT_X;
-    case SDL_CONTROLLER_AXIS_LEFTY:             return GamepadInput::AXIS_LEFT_Y;
-    case SDL_CONTROLLER_AXIS_RIGHTX:            return GamepadInput::AXIS_RIGHT_X;
-    case SDL_CONTROLLER_AXIS_RIGHTY:            return GamepadInput::AXIS_RIGHT_Y;
-    case SDL_CONTROLLER_AXIS_TRIGGERLEFT:       return GamepadInput::AXIS_TRIG_LEFT;
-    case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:      return GamepadInput::AXIS_TRIG_RIGHT;
-
-    default:
-        return GamepadInput::INVALID;
-    }
-}
-
 #if ANDROID
 extern "C" {
 __attribute__((used)) __attribute__((visibility("default")))
@@ -189,133 +160,6 @@ void registerForceLandscapeActivityOrientationCallback(forceLandScapeActivityOri
 }
 }
 #endif
-
-//------------------------------------------------------------------------------------------------------------------------------------------
-// Convert an SDL axis to a controller input enum
-//------------------------------------------------------------------------------------------------------------------------------------------
-GamepadInput sdlAxisToInput2(const GamepadInput axis, const float value) noexcept {
-    //float deadZL = (float)deadZoneLeft / 100.f;
-    //float deadZR = (float)deadZoneRight / 100.f;
-
-    switch (axis) {
-    case GamepadInput::AXIS_LEFT_X: {
-        // X axis motion
-        float xVal = value;
-        // Below of dead zone
-        if (xVal < -0) {
-            return GamepadInput::BTN_LAXIS_LEFT;
-        }
-        // Above of dead zone
-        else if (xVal > 0) {
-            return GamepadInput::BTN_LAXIS_RIGHT;
-        }
-    }
-    case GamepadInput::AXIS_LEFT_Y: {
-        // Y axis motion
-        float yVal = value;
-        // Below of dead zone
-        if (yVal < -0) {
-            return GamepadInput::BTN_LAXIS_UP;
-        }
-        // Above of dead zone
-        else if (yVal > 0) {
-            return GamepadInput::BTN_LAXIS_DOWN;
-        }
-    }
-    case GamepadInput::AXIS_RIGHT_X: {
-        // X axis motion
-        float xVal = value;
-        // Left of dead zone
-        if (xVal < -0) {
-            return GamepadInput::BTN_RAXIS_LEFT;
-        }
-        // Right of dead zone
-        else if (xVal > 0) {
-            return GamepadInput::BTN_RAXIS_RIGHT;
-        }
-    }
-    case GamepadInput::AXIS_RIGHT_Y: {
-        // Y axis motion
-        float yVal = value;
-        // Below of dead zone
-        if (yVal < -0) {
-            return GamepadInput::BTN_RAXIS_UP;
-        }
-        // Above of dead zone
-        else if (yVal > 0) {
-            return GamepadInput::BTN_RAXIS_DOWN;
-        }
-    }
-    case GamepadInput::AXIS_TRIG_LEFT:       return GamepadInput::AXIS_TRIG_LEFT;
-    case GamepadInput::AXIS_TRIG_RIGHT:      return GamepadInput::AXIS_TRIG_RIGHT;
-    default:
-        return GamepadInput::INVALID;
-    }
-}
-
-//------------------------------------------------------------------------------------------------------------------------------------------
-// Convert an SDL axis to a joy controller input enum
-//------------------------------------------------------------------------------------------------------------------------------------------
-GamepadInput sdlJoyAxisToInput(const uint8_t axis, const float value) noexcept {
-    //float deadZL = (float)deadZoneLeft / 100.f;
-    //float deadZR = (float)deadZoneRight / 100.f;
-    int numAxes = SDL_JoystickNumAxes(gpJoystick);
-
-    switch (axis) {
-    case 0: {
-        // X axis motion
-        float xVal = value;
-        // Below of dead zone
-        if (xVal < -0) {
-            return GamepadInput::BTN_DPAD_LEFT;
-        }
-        // Above of dead zone
-        else if (xVal > 0) {
-            return GamepadInput::BTN_DPAD_RIGHT;
-        }
-    }
-    case 1: {
-        // Y axis motion
-        float yVal = value;
-        // Below of dead zone
-        if (yVal < -0) {
-            return GamepadInput::BTN_DPAD_UP;
-        }
-        // Above of dead zone
-        else if (yVal > 0) {
-            return GamepadInput::BTN_DPAD_DOWN;
-        }
-    }
-    case 3: {
-        // X axis motion
-        float xVal = value;
-        // Left of dead zone
-        if (xVal < -0) {
-            return GamepadInput::BTN_RAXIS_LEFT;
-        }
-        // Right of dead zone
-        else if (xVal > 0) {
-            return GamepadInput::BTN_RAXIS_RIGHT;
-        }
-    }
-    case 2: {
-        // Y axis motion
-        float yVal = value;
-        // Below of dead zone
-        if (yVal < -0) {
-            return GamepadInput::BTN_RAXIS_UP;
-        }
-        // Above of dead zone
-        else if (yVal > 0) {
-            return GamepadInput::BTN_RAXIS_DOWN;
-        }
-    }
-    case 4: return GamepadInput::AXIS_TRIG_LEFT;
-    case 5: return GamepadInput::AXIS_TRIG_RIGHT;
-    default:
-        return GamepadInput::INVALID;
-    }
-}
 
 //------------------------------------------------------------------------------------------------------------------------------------------
 // Vector utility functions
@@ -346,165 +190,6 @@ static inline void emptyAndShrinkVector(std::vector<T>& vec) noexcept {
 }
 
 //------------------------------------------------------------------------------------------------------------------------------------------
-// Close the currently open game controller or generic joystick (if any).
-// Also clears up any related inputs.
-//------------------------------------------------------------------------------------------------------------------------------------------
-static void closeCurrentGameController() noexcept {
-    std::memset(gGamepadInputs, 0, sizeof(gGamepadInputs));
-    gGamepadInputsPressed.clear();
-    gGamepadInputsJustPressed.clear();
-    gGamepadInputsJustReleased.clear();
-
-    gJoystickAxes.clear();
-    gJoystickAxesPressed.clear();
-    gJoystickAxesJustPressed.clear();
-    gJoystickAxesJustReleased.clear();
-
-    gJoystickButtonsPressed.clear();
-    gJoystickButtonsJustPressed.clear();
-    gJoystickButtonsJustReleased.clear();
-
-    // Close the current game controller, if there is any.
-    // Note that closing a game controller closes the associated joystick automatically also.
-    if (gpGameController) {
-        SDL_GameControllerClose(gpGameController);
-        gpGameController = nullptr;
-        gpJoystick = nullptr;       // Managed by the game controller object, already closed!
-    }
-
-    // Close the current generic joystick, if that's all we have and not the 'game controller' interface
-    if (gpJoystick) {
-        SDL_JoystickClose(gpJoystick);
-        gpJoystick = nullptr;
-
-        if (gJoyHaptic) {
-            SDL_HapticClose(gJoyHaptic);
-            gpJoystick = nullptr;
-        }
-    }
-
-    gJoystickId = {};
-}
-
-static void rescanGameControllers(int joyIdx) noexcept {
-
-    gpGameController = SDL_GameControllerOpen(joyIdx);
-
-    if (gpGameController) {
-        gpJoystick = SDL_GameControllerGetJoystick(gpGameController);
-        gJoystickId = SDL_JoystickInstanceID(gpJoystick);
-
-#ifdef _WIN32
-        // Check if joystick supports Rumble
-                if (!SDL_GameControllerHasRumble(gpGameController)) {
-                    printf("Warning: Game controller does not have rumble! SDL Error: %s\n", SDL_GetError());
-                }
-#endif
-        return;
-    }
-
-
-    // If we already have a gamepad or generic joystick then just re-check that it is still connected.
-    // Note that we can check if a gamepad is connected by checking if the associated joystick is connected.
-    // Fallback to opening the controller as a generic joystick if it's not supported through the game controller interface
-    gpJoystick = SDL_JoystickOpen(joyIdx);
-
-    if (gpJoystick) {
-        gJoystickId = SDL_JoystickInstanceID(gpJoystick);
-
-        // Check if joystick supports haptic
-        if (!SDL_JoystickIsHaptic(gpJoystick)) {
-            printf("Warning: Controller does not support haptics! SDL Error: %s\n", SDL_GetError());
-        }
-        else
-        {
-            // Get joystick haptic device
-            gJoyHaptic = SDL_HapticOpenFromJoystick(gpJoystick);
-            if (gJoyHaptic == NULL) {
-                printf("Warning: Unable to get joystick haptics! SDL Error: %s\n", SDL_GetError());
-            }
-            else
-            {
-                // Initialize rumble
-                if (SDL_HapticRumbleInit(gJoyHaptic) < 0) {
-                    printf("Warning: Unable to initialize haptic rumble! SDL Error: %s\n", SDL_GetError());
-                }
-            }
-        }
-    }
-}
-
-//------------------------------------------------------------------------------------------------------------------------------------------
-// Rescans for SDL game controllers and generic joysticks to use: just uses the first available controller or joystick.
-// This may choose wrong in a multi-gamepad/joystick situation but the user can always disconnect one to clarify which one is wanted.
-// Most computer users would probably only want one gamepad or joystick connected at a time anyway?
-//------------------------------------------------------------------------------------------------------------------------------------------
-static void rescanGameControllers() noexcept {
-    SDL_GameControllerUpdate();
-    // If we already have a gamepad or generic joystick then just re-check that it is still connected.
-    // Note that we can check if a gamepad is connected by checking if the associated joystick is connected.
-    if (gpJoystick) {
-        if (!SDL_JoystickGetAttached(gpJoystick)) {
-            closeCurrentGameController();
-        }
-    }
-
-    // See if there are any joysticks connected.
-    // Note: a return of < 0 means an error, which we will ignore:
-    const int numJoysticks = SDL_NumJoysticks();
-
-    for (int joyIdx = numJoysticks -1 ; joyIdx >=0; joyIdx--) {
-        // If we find a valid game controller or generic joystick then try to open it.
-        // If we succeed then our work is done!
-        if (SDL_IsGameController(joyIdx)) {
-
-            const char* name = SDL_GameControllerNameForIndex(joyIdx);
-            if (name && (
-                    strstr(name, "remote") ||
-                    strstr(name, "AOSP") ||
-                    strstr(name, "TV") ||
-                    strstr(name, "input"))
-                    ) {
-                continue; // Пропускаем пульт
-            }
-
-            rescanGameControllers(joyIdx);
-
-            if (gpJoystick){
-                return;
-            }
-        }
-    }
-
-    for (int joyIdx = numJoysticks -1 ; joyIdx >=0; joyIdx--) {
-        const char* name = SDL_JoystickNameForIndex(joyIdx);
-        if (name && (
-                strstr(name, "remote") ||
-                strstr(name, "AOSP") ||
-                strstr(name, "TV") ||
-                strstr(name, "input"))
-                ) {
-            continue; // Пропускаем пульт
-        }
-        // If we find a valid game controller or generic joystick then try to open it.
-        // If we succeed then our work is done!
-        rescanGameControllers(joyIdx);
-
-        if (gpJoystick){
-            return;
-        }
-    }
-}
-
-#if ANDROID
-extern "C"{
-void rescanGameControllersForced(){
-    rescanGameControllers();
-}
-}
-#endif
-
-//------------------------------------------------------------------------------------------------------------------------------------------
 // Convert an SDL axis value to a -1 to + 1 range float.
 //------------------------------------------------------------------------------------------------------------------------------------------
 static float sdlAxisValueToFloat(const int16_t axis) noexcept {
@@ -516,33 +201,210 @@ static float sdlAxisValueToFloat(const int16_t axis) noexcept {
     }
 }
 
-float getJoystickAxisValue(const uint32_t axis) noexcept {
-    for (const JoystickAxis& axisAndValue : gJoystickAxes) {
-        if (axisAndValue.axis == axis)
-            return axisAndValue.value;
-    }
+//------------------------------------------------------------------------------------------------------------------------------------------
+// The gamepads. Every connected one is open and they play as one: the launcher's on-screen stick is a virtual gamepad next to a real one.
+// A raw joystick (one SDL has no mapping for) is read only while there is no gamepad at all.
+//------------------------------------------------------------------------------------------------------------------------------------------
+struct Pad {
+    SDL_GameController* controller;     // null: a raw joystick
+    SDL_Joystick* joystick;             // the controller's own (closed with it), or the raw one
+    SDL_Haptic* haptic;
+    SDL_JoystickID id;
+};
+static std::vector<Pad> gPads;
+static bool gGamepadInputDown[NUM_GAMEPAD_INPUTS];
 
-    return 0.0f;
+static void closePad(Pad& pad) noexcept {
+    if (pad.haptic) {
+        SDL_HapticClose(pad.haptic);
+    }
+    if (pad.controller) {
+        SDL_GameControllerClose(pad.controller);
+    }
+    else if (pad.joystick) {
+        SDL_JoystickClose(pad.joystick);
+    }
+    pad = {};
+}
+
+static bool isRemote(const char* name) noexcept {
+    return name && (strstr(name, "remote") || strstr(name, "AOSP") || strstr(name, "TV") || strstr(name, "input"));
+}
+
+static void openPad(const int index, const bool asController) noexcept {
+    const SDL_JoystickID id = SDL_JoystickGetDeviceInstanceID(index);
+    for (const Pad& pad : gPads) {
+        if (pad.id == id) {
+            return;
+        }
+    }
+    Pad pad{};
+    if (asController) {
+        pad.controller = SDL_GameControllerOpen(index);
+        pad.joystick = pad.controller ? SDL_GameControllerGetJoystick(pad.controller) : nullptr;
+    }
+    else {
+        pad.joystick = SDL_JoystickOpen(index);
+        if (pad.joystick && SDL_JoystickIsHaptic(pad.joystick)) {
+            pad.haptic = SDL_HapticOpenFromJoystick(pad.joystick);
+            if (pad.haptic && SDL_HapticRumbleInit(pad.haptic) < 0) {
+                SDL_HapticClose(pad.haptic);
+                pad.haptic = nullptr;
+            }
+        }
+    }
+    if (!pad.joystick) {
+        printf("Warning: Unable to open a gamepad! SDL Error: %s\n", SDL_GetError());
+        return;
+    }
+    pad.id = SDL_JoystickInstanceID(pad.joystick);
+    gPads.push_back(pad);
+}
+
+// Closes the pads that are gone and opens the new ones. The others stay as they are, and nothing is left held of a lost one:
+// the state is made of the open pads anew each frame (updateGamepadInputs)
+static void rescanGameControllers() noexcept {
+    const int numJoysticks = SDL_NumJoysticks();
+    bool haveController = false;
+
+    for (int i = 0; i < numJoysticks; i++) {
+        haveController |= (SDL_IsGameController(i) && !isRemote(SDL_GameControllerNameForIndex(i)));
+    }
+    for (Pad& pad : gPads) {
+        if (!SDL_JoystickGetAttached(pad.joystick) || (haveController && !pad.controller)) {
+            closePad(pad);
+        }
+    }
+    gPads.erase(std::remove_if(gPads.begin(), gPads.end(), [](const Pad& pad) noexcept { return !pad.joystick; }), gPads.end());
+
+    for (int i = 0; i < numJoysticks; i++) {
+        const bool isController = SDL_IsGameController(i);
+        if (isController == haveController && !isRemote(isController ? SDL_GameControllerNameForIndex(i) : SDL_JoystickNameForIndex(i))) {
+            openPad(i, isController);
+        }
+    }
+}
+
+// A key bind as it is kept in the config: the sticks' directions and the triggers of the default binds had a code of their own
+// (IS_CONTROLLER_AXIS), which the bindings menu neither showed nor could take off
+int canonicalKeyBind(const int code) noexcept {
+    if (code == -1 || !(code & (IS_CONTROLLER_BUTTON | IS_CONTROLLER_AXIS))) {
+        return code;
+    }
+    const int number = code & ~(IS_CONTROLLER_BUTTON | IS_CONTROLLER_AXIS);
+    const GamepadInput input = (number < 0 || number >= NUM_GAMEPAD_INPUTS) ? GamepadInput::INVALID :
+        (code & IS_CONTROLLER_AXIS) ? gamepadAxisToInput((uint8_t)number) : (GamepadInput)number;
+    return (input == GamepadInput::INVALID) ? -1 : ((int)input | IS_CONTROLLER_BUTTON);
+}
+
+// The stick as a d-pad: one direction at a time, the one it is pushed to the most, from the menu's dead zone on. A direction holds on
+// until the stick is well out of it: on the edge of the dead zone and on a diagonal it would come again and again, a turn each time
+static void readStick(const float x, const float y, const GamepadInput up, const bool* wasDown, bool* down) noexcept {
+    const float push[4] = { -y, y, -x, x };     // in GamepadInput's order: up, down, left, right
+    const float length = std::hypot(x, y);
+    const float press = std::clamp((float)gDeadZone / 100.f, 0.1f, 0.95f);
+    int held = -1;
+    int most = 0;
+
+    for (int i = 0; i < 4; i++) {
+        if (wasDown[(int)up + i]) {
+            held = i;
+        }
+        if (push[i] > push[most]) {
+            most = i;
+        }
+    }
+    if (held >= 0 && length >= press * 0.75f && push[held] >= push[most] * 0.7f) {
+        most = held;
+    }
+    else if (length < press) {
+        return;
+    }
+    down[(int)up + most] = true;
+}
+
+static bool readTrigger(const float value, const bool wasDown) noexcept {
+    return value >= (wasDown ? 0.35f : 0.5f);
 }
 
 //------------------------------------------------------------------------------------------------------------------------------------------
-// Update the value of a joystick axis in the vector of values: removes the value if it has reached '0'
+// The state of all the pads as one, and what of it has changed since the last frame
 //------------------------------------------------------------------------------------------------------------------------------------------
-static void updateJoystickAxisValue(const uint32_t axis, const float value) noexcept {
-    // Search for the existing value of this axis: will need to remove or update it if found
-    auto iter = std::find_if(gJoystickAxes.begin(), gJoystickAxes.end(), [=](const JoystickAxis& axisValue) noexcept { return (axisValue.axis == axis); });
+void Input::updateGamepadInputs() noexcept {
+    Applet* app = CAppContainer::getInstance()->app;
+    bool down[NUM_GAMEPAD_INPUTS] = {};
+    float leftX = 0.f, leftY = 0.f, rightX = 0.f, rightY = 0.f, leftTrigger = 0.f, rightTrigger = 0.f;
 
-    if (value == 0.0f) {
-        if (iter != gJoystickAxes.end()) {
-            gJoystickAxes.erase(iter);
+    // of the sticks the one pushed the furthest counts, whole
+    const auto furthest = [](float& x, float& y, const float padX, const float padY) noexcept {
+        if (std::hypot(padX, padY) > std::hypot(x, y)) {
+            x = padX;
+            y = padY;
         }
-    }
-    else {
-        if (iter != gJoystickAxes.end()) {
-            iter->value = value;
+    };
+
+    for (const Pad& pad : gPads) {
+        if (pad.controller) {
+            const auto axis = [&pad](const SDL_GameControllerAxis which) noexcept {
+                return sdlAxisValueToFloat(SDL_GameControllerGetAxis(pad.controller, which));
+            };
+            for (int button = 0; button < SDL_CONTROLLER_BUTTON_MAX; button++) {
+                const GamepadInput input = sdlButtonToInput((uint8_t)button);
+                if (input != GamepadInput::INVALID && SDL_GameControllerGetButton(pad.controller, (SDL_GameControllerButton)button)) {
+                    down[(int)input] = true;
+                }
+            }
+            furthest(leftX, leftY, axis(SDL_CONTROLLER_AXIS_LEFTX), axis(SDL_CONTROLLER_AXIS_LEFTY));
+            furthest(rightX, rightY, axis(SDL_CONTROLLER_AXIS_RIGHTX), axis(SDL_CONTROLLER_AXIS_RIGHTY));
+            leftTrigger = std::max(leftTrigger, axis(SDL_CONTROLLER_AXIS_TRIGGERLEFT));
+            rightTrigger = std::max(rightTrigger, axis(SDL_CONTROLLER_AXIS_TRIGGERRIGHT));
         }
         else {
-            gJoystickAxes.emplace_back(JoystickAxis{ axis, value });
+            // nobody knows what is where on it: the usual order
+            const auto axis = [&pad](const int which) noexcept {
+                return (which < SDL_JoystickNumAxes(pad.joystick)) ? sdlAxisValueToFloat(SDL_JoystickGetAxis(pad.joystick, which)) : 0.f;
+            };
+            for (int button = 0; button < SDL_JoystickNumButtons(pad.joystick); button++) {
+                const uint32_t input = sdlJoyButtonToInput((uint32_t)button);
+                if (input != (uint32_t)GamepadInput::INVALID && SDL_JoystickGetButton(pad.joystick, button)) {
+                    down[input] = true;
+                }
+            }
+            const Uint8 hat = (SDL_JoystickNumHats(pad.joystick) > 0) ? SDL_JoystickGetHat(pad.joystick, 0) : SDL_HAT_CENTERED;
+            down[(int)GamepadInput::BTN_DPAD_UP] |= (hat & SDL_HAT_UP) != 0;
+            down[(int)GamepadInput::BTN_DPAD_DOWN] |= (hat & SDL_HAT_DOWN) != 0;
+            down[(int)GamepadInput::BTN_DPAD_LEFT] |= (hat & SDL_HAT_LEFT) != 0;
+            down[(int)GamepadInput::BTN_DPAD_RIGHT] |= (hat & SDL_HAT_RIGHT) != 0;
+            furthest(leftX, leftY, axis(0), axis(1));
+            furthest(rightX, rightY, axis(3), axis(2));
+        }
+    }
+
+    readStick(leftX, leftY, GamepadInput::BTN_LAXIS_UP, gGamepadInputDown, down);
+    readStick(rightX, rightY, GamepadInput::BTN_RAXIS_UP, gGamepadInputDown, down);
+    down[(int)GamepadInput::AXIS_TRIG_LEFT] = readTrigger(leftTrigger, gGamepadInputDown[(int)GamepadInput::AXIS_TRIG_LEFT]);
+    down[(int)GamepadInput::AXIS_TRIG_RIGHT] = readTrigger(rightTrigger, gGamepadInputDown[(int)GamepadInput::AXIS_TRIG_RIGHT]);
+
+    for (int i = 0; i < NUM_GAMEPAD_INPUTS; i++) {
+        const GamepadInput input = (GamepadInput)i;
+        if (down[i] == gGamepadInputDown[i]) {
+            continue;
+        }
+        gGamepadInputDown[i] = down[i];
+        if (!down[i]) {
+            removeValueFromVector(input, gGamepadInputsPressed);
+            removeValueFromVector(input, gGamepadInputsJustPressed);
+            gGamepadInputsJustReleased.push_back(input);
+        }
+        else if (app->menuSystem->setBinding) {
+            this->setInputBind(i | IS_CONTROLLER_BUTTON);
+            app->menuSystem->setBinding = !app->menuSystem->setBinding;
+            app->menuSystem->changeValues = !app->menuSystem->changeValues;
+        }
+        else {
+            removeValueFromVector(input, gGamepadInputsJustReleased);
+            gGamepadInputsPressed.push_back(input);
+            gGamepadInputsJustPressed.push_back(input);
         }
     }
 }
@@ -575,115 +437,22 @@ bool isGamepadInputJustReleased(const GamepadInput input) noexcept {
     return vectorContainsValue(gGamepadInputsJustReleased, input);
 }
 
-bool isJoystickAxisPressed(const uint32_t axis) noexcept {
-    return vectorContainsValue(gJoystickAxesPressed, axis);
-}
-
-bool isJoystickAxisJustPressed(const uint32_t axis) noexcept {
-    return vectorContainsValue(gJoystickAxesJustPressed, axis);
-}
-
-bool isJoystickAxisJustReleased(const uint32_t axis) noexcept {
-    return vectorContainsValue(gJoystickAxesJustReleased, axis);
-}
-
-bool isJoystickButtonPressed(const uint32_t button) noexcept {
-    return vectorContainsValue(gJoystickButtonsPressed, button);
-}
-
-bool isJoystickButtonJustPressed(const uint32_t button) noexcept {
-    return vectorContainsValue(gJoystickButtonsJustPressed, button);
-}
-
-bool isJoystickButtonJustReleased(const uint32_t button) noexcept {
-    return vectorContainsValue(gJoystickButtonsJustReleased, button);
-}
-
-bool isJoystickAxisButtonPressed(uint32_t button) noexcept { // [GEC]
-    for (uint32_t i = 0; i <= 5; i++) {
-        if (isJoystickAxisPressed(i)) {
-            if (sdlJoyAxisToInput(i, getJoystickAxisValue(i)) == (GamepadInput)button) {
-                removeValueFromVector(i, gJoystickAxesPressed);
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-bool isJoystickAxisButtonJustPressed(uint32_t button) noexcept { // [GEC]
-    for (uint32_t i = 0; i <= 5; i++) {
-        if (isJoystickAxisJustPressed(i)) {
-            if (sdlJoyAxisToInput(i, getJoystickAxisValue(i)) == (GamepadInput)button) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-bool isJoystickAxisButtonJustReleased() noexcept { // [GEC]
-    for (uint32_t i = 0; i <= 5; i++) {
-        if (isJoystickAxisJustReleased(i)) {
-            removeValueFromVector(i, gJoystickAxesJustReleased);
-            return true;
-        }
-    }
-    return false;
-}
-
-
-bool isGamepadAxisInputPressed(GamepadInput inputIn) noexcept { // [GEC]
-    for (int i = (int)GamepadInput::AXIS_LEFT_X; i <= (int)GamepadInput::AXIS_TRIG_RIGHT; i++) {
-        const GamepadInput input = (GamepadInput)i;
-        const uint8_t inputIdx = (uint8_t)input;
-        if (isGamepadInputPressed(input)) {
-            if (sdlAxisToInput2(input, gGamepadInputs[inputIdx]) == inputIn) {
-                removeValueFromVector(input, gGamepadInputsPressed);
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-bool isGamepadAxisInputJustPressed(GamepadInput inputIn) noexcept { // [GEC]
-    for (int i = (int)GamepadInput::AXIS_LEFT_X; i <= (int)GamepadInput::AXIS_TRIG_RIGHT; i++) {
-        const GamepadInput input = (GamepadInput)i;
-        const uint8_t inputIdx = (uint8_t)input;
-        if (isGamepadInputJustPressed(input)) {
-            if (sdlAxisToInput2(input, gGamepadInputs[inputIdx]) == inputIn) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-bool isGamepadAxisInputJustReleased() noexcept { // [GEC]
-    for (int i = (int)GamepadInput::AXIS_LEFT_X; i <= (int)GamepadInput::AXIS_TRIG_RIGHT; i++) {
-        const GamepadInput input = (GamepadInput)i;
-        if (isGamepadInputJustReleased(input)) {
-            removeValueFromVector(input, gGamepadInputsJustReleased);
-            return true;
-        }
-    }
-    return false;
-}
 //----------------------
 
 void controllerVibrate(int duration_ms) noexcept {
-    float intensity = (float)gVibrationIntensity / 100.f;
-    // Use game controller
-    if (gpGameController) {
-        float frequency = (float)0xFFFF * intensity;
-        SDL_GameControllerRumble(gpGameController, 0, 0, 1); // Stop
-        SDL_GameControllerRumble(gpGameController, (int)frequency, (int)frequency, duration_ms);
-    }
-    //Use haptics
-    else if (gJoyHaptic) {
-        SDL_HapticRumbleStop(gJoyHaptic);
-        SDL_HapticRumblePlay(gJoyHaptic, 1.0 * intensity, duration_ms);
+    const float intensity = (float)gVibrationIntensity / 100.f;
+    for (const Pad& pad : gPads) {
+        // Use game controller
+        if (pad.controller) {
+            const Uint16 frequency = (Uint16)((float)0xFFFF * intensity);
+            SDL_GameControllerRumble(pad.controller, 0, 0, 1); // Stop
+            SDL_GameControllerRumble(pad.controller, frequency, frequency, duration_ms);
+        }
+        //Use haptics
+        else if (pad.haptic) {
+            SDL_HapticRumbleStop(pad.haptic);
+            SDL_HapticRumblePlay(pad.haptic, intensity, duration_ms);
+        }
     }
 }
 
@@ -691,14 +460,10 @@ Input::Input() {
 }
 
 Input::~Input() {
-    emptyAndShrinkVector(gJoystickButtonsJustReleased);
-    emptyAndShrinkVector(gJoystickButtonsJustPressed);
-    emptyAndShrinkVector(gJoystickButtonsPressed);
-
-    emptyAndShrinkVector(gJoystickAxesJustReleased);
-    emptyAndShrinkVector(gJoystickAxesJustPressed);
-    emptyAndShrinkVector(gJoystickAxesPressed);
-    emptyAndShrinkVector(gJoystickAxes);
+    for (Pad& pad : gPads) {
+        closePad(pad);
+    }
+    emptyAndShrinkVector(gPads);
 
     emptyAndShrinkVector(gGamepadInputsJustReleased);
     emptyAndShrinkVector(gGamepadInputsJustPressed);
@@ -739,15 +504,6 @@ void Input::init() {
     gGamepadInputsPressed.reserve(NUM_GAMEPAD_INPUTS);
     gGamepadInputsJustPressed.reserve(NUM_GAMEPAD_INPUTS);
     gGamepadInputsJustReleased.reserve(NUM_GAMEPAD_INPUTS);
-
-    gJoystickAxes.reserve(16);
-    gJoystickAxesPressed.reserve(16);
-    gJoystickAxesJustPressed.reserve(16);
-    gJoystickAxesJustReleased.reserve(16);
-
-    gJoystickButtonsPressed.reserve(32);
-    gJoystickButtonsJustPressed.reserve(32);
-    gJoystickButtonsJustReleased.reserve(32);
 
     rescanGameControllers();
 }
@@ -916,218 +672,39 @@ void Input::handleEvents() noexcept {
                 CAppContainer::getInstance()->UpdateAccelerometer(gCurMouseX, gCurMouseY, 0.0f, true);
             }   break;
 
-            case SDL_CONTROLLERAXISMOTION: {
-                if (gpGameController) {
-                    if (sdlEvent.cbutton.which == gJoystickId) {
-                        GamepadInput input = sdlAxisToInput(sdlEvent.caxis.axis);
-
-                        if (input != GamepadInput::INVALID) {
-
-                            const float pressedThreshold = (float)gDeadZone / 100.f;//Config::gAnalogToDigitalThreshold;
-                            const uint8_t inputIdx = (uint8_t)input;
-
-                            // See if there is a change in the 'pressed' status
-                            const bool bPrevPressed = (std::abs(gGamepadInputs[inputIdx]) >= pressedThreshold);
-                            const float inputF = sdlAxisValueToFloat(sdlEvent.caxis.value);
-                            const float inputFAbs = std::abs(inputF);
-                            const bool bNowPressed = (inputFAbs >= pressedThreshold);
-
-                            // Update input value
-                            gGamepadInputs[inputIdx] = inputF;
-
-                            // Generate events for the analog input
-                            if (bPrevPressed != bNowPressed) {
-                                if (bNowPressed) {
-                                    if (app->menuSystem->setBinding) {
-                                        GamepadInput inputBind = sdlAxisToInput2(input, inputF); // [GEC]
-                                        this->setInputBind((int)inputBind | IS_CONTROLLER_BUTTON);
-                                        app->menuSystem->setBinding = !app->menuSystem->setBinding;
-                                        app->menuSystem->changeValues = !app->menuSystem->changeValues;
-                                        break;
-                                    }
-                                    removeValueFromVector(input, gGamepadInputsJustReleased);
-                                    gGamepadInputsPressed.push_back(input);
-                                    gGamepadInputsJustPressed.push_back(input);
-                                }
-                                else {
-                                    removeValueFromVector(input, gGamepadInputsPressed);
-                                    removeValueFromVector(input, gGamepadInputsJustPressed);
-                                    gGamepadInputsJustReleased.push_back(input);
-                                }
-                            }
-                        }
-                    }
-                }
-            }   break;
-
-            case SDL_JOYAXISMOTION: {
-                if (!gpGameController) {
-                    if (sdlEvent.jaxis.which == gJoystickId) {
-                        // See if there is a change in the 'pressed' status
-                        const float pressedThreshold = (float)gDeadZone / 100.f;//Config::gAnalogToDigitalThreshold;
-                        const uint32_t axis = sdlEvent.jaxis.axis;
-
-                        const bool bPrevPressed = (std::abs(getJoystickAxisValue(axis)) >= pressedThreshold);
-                        const float inputF = sdlAxisValueToFloat(sdlEvent.jaxis.value);
-                        const float inputFAbs = std::abs(inputF);
-                        const bool bNowPressed = (inputFAbs >= pressedThreshold);
-
-                        // Update input value
-                        updateJoystickAxisValue(axis, inputF);
-
-                        // Generate events for the analog input
-                        if (bPrevPressed != bNowPressed) {
-                            if (bNowPressed) {
-                                if (app->menuSystem->setBinding) {
-                                    const GamepadInput inputBind = sdlJoyAxisToInput(axis, inputF); // [GEC]
-                                    this->setInputBind((int)inputBind | IS_CONTROLLER_BUTTON);
-                                    app->menuSystem->setBinding = !app->menuSystem->setBinding;
-                                    app->menuSystem->changeValues = !app->menuSystem->changeValues;
-                                    break;
-                                }
-                                removeValueFromVector(axis, gJoystickAxesJustReleased);
-                                gJoystickAxesPressed.push_back(axis);
-                                gJoystickAxesJustPressed.push_back(axis);
-                            }
-                            else {
-                                removeValueFromVector(axis, gJoystickAxesPressed);
-                                removeValueFromVector(axis, gJoystickAxesJustPressed);
-                                gJoystickAxesJustReleased.push_back(axis);
-                            }
-                        }
-                    }
-                }
-            }   break;
-
-            case SDL_CONTROLLERBUTTONDOWN: {
-                if (gpGameController) {
-                    if (sdlEvent.cbutton.which == gJoystickId) {
-                        const GamepadInput input = sdlButtonToInput(sdlEvent.cbutton.button);
-                        if (input != GamepadInput::INVALID) {
-                            if (app->menuSystem->setBinding) {
-                                this->setInputBind((int)input | IS_CONTROLLER_BUTTON);
-                                app->menuSystem->setBinding = !app->menuSystem->setBinding;
-                                app->menuSystem->changeValues = !app->menuSystem->changeValues;
-                                break;
-                            }
-                            removeValueFromVector(input, gGamepadInputsJustReleased);
-                            gGamepadInputsPressed.push_back(input);
-                            gGamepadInputsJustPressed.push_back(input);
-                            gGamepadInputs[(uint8_t)input] = 1.0f;
-                        }
-                    }
-                }
-            }   break;
-
-            case SDL_JOYBUTTONDOWN: {
-                if (!gpGameController) {
-                    if (sdlEvent.jbutton.which == gJoystickId) {
-                        const uint32_t button = (uint32_t)sdlJoyButtonToInput(sdlEvent.jbutton.button);
-                        if (button != (int)GamepadInput::INVALID) {
-                            if (app->menuSystem->setBinding) {
-                                this->setInputBind((int)button | IS_CONTROLLER_BUTTON);
-                                app->menuSystem->setBinding = !app->menuSystem->setBinding;
-                                app->menuSystem->changeValues = !app->menuSystem->changeValues;
-                                break;
-                            }
-                            removeValueFromVector(button, gJoystickButtonsJustReleased);
-                            gJoystickButtonsPressed.push_back(button);
-                            gJoystickButtonsJustPressed.push_back(button);
-                        }
-                    }
-                }
-            }   break;
-
-            case SDL_CONTROLLERBUTTONUP: {
-                if (gpGameController) {
-                    if (sdlEvent.cbutton.which == gJoystickId) {
-                        const GamepadInput input = sdlButtonToInput(sdlEvent.cbutton.button);
-                        if (input != GamepadInput::INVALID) {
-                            gGamepadInputsJustReleased.push_back(input);
-                            removeValueFromVector(input, gGamepadInputsPressed);
-                            removeValueFromVector(input, gGamepadInputsJustPressed);
-                            gGamepadInputs[(uint8_t)input] = 0.0f;
-                        }
-                    }
-                }
-            }   break;
-
-            case SDL_JOYBUTTONUP: {
-                if (!gpGameController) {
-                    if (sdlEvent.jbutton.which == gJoystickId) {
-                        const uint32_t button = sdlEvent.jbutton.button;
-                        gJoystickButtonsJustReleased.push_back(button);
-                        removeValueFromVector(button, gJoystickButtonsPressed);
-                        removeValueFromVector(button, gJoystickButtonsJustPressed);
-                    }
-                }
-            }   break;
-
-
             case SDL_JOYDEVICEADDED:
             case SDL_JOYDEVICEREMOVED:
             case SDL_CONTROLLERDEVICEADDED:
             case SDL_CONTROLLERDEVICEREMOVED:
-//            case SDL_CONTROLLERDEVICEREMAPPED:
                 rescanGameControllers();
                 break;
             
         }
     }
 
+    this->updateGamepadInputs();
+
     canvas->keyDownCausedMove = false;
     if (canvas->state == Canvas::ST_PLAYING && !app->player->inTargetPractice) {
         for (i = 0; i < 2; ++i) {
             for (j = 0; j < KEYBINDS_MAX; j++) {
                 // Controller
-                if ((keyMapping[i].keyBinds[j] & (IS_CONTROLLER_BUTTON | IS_CONTROLLER_AXIS)) != 0) {
-                    GamepadInput input;
-                    if (keyMapping[i].keyBinds[j] & IS_CONTROLLER_AXIS){
-                        int raw = keyMapping[i].keyBinds[j] & ~(IS_CONTROLLER_AXIS);
-                        auto axis =static_cast<GameControllerAxis>(raw);
-                        input = gamepadAxisToInput(axis);
-                    } else{
-                        input = (GamepadInput)(keyMapping[i].keyBinds[j] & ~(IS_CONTROLLER_BUTTON | IS_MOUSE_BUTTON));
-                    }
+                if (keyMapping[i].keyBinds[j] == -1) {
+                    break; // (the list ends)
+                }
+                else if ((keyMapping[i].keyBinds[j] & IS_CONTROLLER_BUTTON) != 0) {
+                    const GamepadInput input = (GamepadInput)(keyMapping[i].keyBinds[j] & ~IS_CONTROLLER_BUTTON);
 
-                    // Joystick
-                    if (isJoystickButtonJustReleased((uint32_t)input)) {
-                        removeValueFromVector((uint32_t)input, gJoystickButtonsJustReleased);
-                        canvas->clearEvents(0);
-                        break;
-                    }
-                    else if (isJoystickButtonJustPressed((uint32_t)input)) {
-                        canvas->keyDownCausedMove = true;
-                        canvas->addEvents(keyMapping[i].avk_action);
-                        break;
-                    }
-                    // Joystick Axis
-                    else if (isJoystickAxisButtonJustReleased()) {
-                        canvas->clearEvents(0);
-                    }
-                    else if(isJoystickAxisButtonJustPressed((uint32_t)input)) {
-                        canvas->keyDownCausedMove = true;
-                        canvas->addEvents(keyMapping[i].avk_action);
-                        break;
-                    }
-                    // Gamepad
-                    else if (isGamepadInputJustReleased(input)) {
+                    if (isGamepadInputJustReleased(input)) {
                         removeValueFromVector(input, gGamepadInputsJustReleased);
                         canvas->clearEvents(0);
                         break;
                     }
                     else if (isGamepadInputJustPressed(input)) {
                         canvas->keyDownCausedMove = true;
-                        canvas->addEvents(keyMapping[i].avk_action);
-                        break;
-                    }
-                    // Gamepad Axis
-                    else if (isGamepadAxisInputJustReleased()) {
-                        canvas->clearEvents(0);
-                    }
-                    else if (isGamepadAxisInputJustPressed(input)) {
-                        canvas->keyDownCausedMove = true;
-                        canvas->addEvents(keyMapping[i].avk_action);
+                        if (canvas->numEvents == 0 || canvas->events[0] == keyMapping[i].avk_action) {   // (another action waits for the step's end)
+                            canvas->addEvents(keyMapping[i].avk_action);
+                        }
                         break;
                     }
                 }
@@ -1142,7 +719,9 @@ void Input::handleEvents() noexcept {
                     }
                     else if (isKeyboardKeyJustPressed(input)) {
                         canvas->keyDownCausedMove = true;
-                        canvas->addEvents(keyMapping[i].avk_action);
+                        if (canvas->numEvents == 0 || canvas->events[0] == keyMapping[i].avk_action) {   // (another action waits for the step's end)
+                            canvas->addEvents(keyMapping[i].avk_action);
+                        }
                         break;
                     }
                 }
@@ -1150,37 +729,23 @@ void Input::handleEvents() noexcept {
         }
     }
 
-    if (!canvas->keyDownCausedMove) {
-        for (i = 0; i < (sizeof(keyMapping) / sizeof(keyMapping_t)); ++i) {
+    {
+        // The other actions, walking or not: while forward or back was held they did nothing until it was let go
+        const bool walking = canvas->keyDownCausedMove;
+        for (i = walking ? 2 : 0; i < (sizeof(keyMapping) / sizeof(keyMapping_t)); ++i) {
             for (j = 0; j < KEYBINDS_MAX; j++) {
                 // Controller
-                if ((keyMapping[i].keyBinds[j] & (IS_CONTROLLER_BUTTON | IS_CONTROLLER_AXIS)) != 0) {
-                    GamepadInput input;
-                    if (keyMapping[i].keyBinds[j] & IS_CONTROLLER_AXIS){
-                        int raw = keyMapping[i].keyBinds[j] & ~(IS_CONTROLLER_AXIS);
-                        auto axis =static_cast<GameControllerAxis>(raw);
-                        input = gamepadAxisToInput(axis);
-                    } else{
-                        input = (GamepadInput)(keyMapping[i].keyBinds[j] & ~(IS_CONTROLLER_BUTTON | IS_MOUSE_BUTTON));
-                    }
+                if (keyMapping[i].keyBinds[j] == -1) {
+                    break; // (the list ends)
+                }
+                else if ((keyMapping[i].keyBinds[j] & IS_CONTROLLER_BUTTON) != 0) {
+                    const GamepadInput input = (GamepadInput)(keyMapping[i].keyBinds[j] & ~IS_CONTROLLER_BUTTON);
 
-                    // Joystick
-                    if (isJoystickButtonPressed((uint32_t)input)) {
-                        removeValueFromVector((uint32_t)input, gJoystickButtonsPressed);
-                        canvas->addEvents(keyMapping[i].avk_action);
-                        break;
-                    }
-                    else if (isJoystickAxisButtonPressed((uint32_t)input)) {
-                        canvas->addEvents(keyMapping[i].avk_action);
-                        break;
-                    }
-                    // Gamepad
-                    else if (isGamepadInputPressed(input)) {
+                    if (isGamepadInputPressed(input)) {
                         removeValueFromVector(input, gGamepadInputsPressed);
-                        canvas->addEvents(keyMapping[i].avk_action);
-                        break;
-                    }
-                    else if (isGamepadAxisInputPressed(input)) {
+                        if (walking) {
+                            canvas->numEvents = 0;  // in place of the next step
+                        }
                         canvas->addEvents(keyMapping[i].avk_action);
                         break;
                     }
@@ -1190,6 +755,9 @@ void Input::handleEvents() noexcept {
                     const uint16_t input = (uint16_t)(keyMapping[i].keyBinds[j] & ~(IS_CONTROLLER_BUTTON | IS_MOUSE_BUTTON));
                     if (isKeyboardKeyPressed(input)) {
                         removeValueFromVector(input, gKeyboardKeysPressed);
+                        if (walking) {
+                            canvas->numEvents = 0;  // in place of the next step
+                        }
                         canvas->addEvents(keyMapping[i].avk_action);
                         break;
                     }
@@ -1212,11 +780,6 @@ void Input::consumeEvents() noexcept {
 
         gGamepadInputsJustPressed.clear();
         gGamepadInputsJustReleased.clear();
-
-        gJoystickAxesJustPressed.clear();
-        gJoystickAxesJustReleased.clear();
-        gJoystickButtonsJustPressed.clear();
-        gJoystickButtonsJustReleased.clear();
     }
 
     // Clear other events

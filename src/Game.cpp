@@ -2080,7 +2080,7 @@ void Game::loadConfig() {
 
 			for (int i = 0; i < KEY_MAPPIN_MAX; i++) {
 				for (int j = 0; j < KEYBINDS_MAX; j++) {
-					keyMapping[i].keyBinds[j] = IS.readInt();
+					keyMapping[i].keyBinds[j] = canonicalKeyBind(IS.readInt());
 				}
 			}
 

@@ -51,44 +51,6 @@ typedef enum GameControllerAxis
 
 static constexpr uint8_t NUM_GAMEPAD_INPUTS = (uint32_t)GamepadInput::INVALID;
 
-// Direction for a joystick hat (d-pad)
-enum JoyHatDir : uint8_t {
-	Up = 0,
-	Down = 1,
-	Left = 2,
-	Right = 3
-};
-
-// Holds a joystick hat (d-pad) direction and hat number
-union JoyHat {
-	struct {
-		JoyHatDir   hatDir;
-		uint8_t     hatNum;
-	} fields;
-
-	uint16_t bits;
-
-	inline JoyHat() noexcept : bits() {}
-	inline JoyHat(const uint16_t bits) noexcept : bits(bits) {}
-
-	inline JoyHat(const JoyHatDir dir, const uint8_t hatNum) noexcept : bits() {
-		fields.hatDir = dir;
-		fields.hatNum = hatNum;
-	}
-
-	inline operator uint16_t() const noexcept { return bits; }
-
-	inline bool operator == (const JoyHat& other) const noexcept { return (bits == other.bits); }
-	inline bool operator != (const JoyHat& other) const noexcept { return (bits != other.bits); }
-};
-
-//static_assert(sizeof(JoyHat) == 2);
-
-// Holds the current state of a generic joystick axis
-struct JoystickAxis {
-	uint32_t    axis;
-	float       value;
-};
 //---------------
 
 extern char buttonNames[][NUM_GAMEPAD_INPUTS];
@@ -174,10 +136,12 @@ enum _AVKType {
 };
 
 extern void controllerVibrate(int duration_ms) noexcept;
+extern int canonicalKeyBind(int code) noexcept;
 
 class Input
 {
 private:
+	void updateGamepadInputs() noexcept;
 
 public:
 
