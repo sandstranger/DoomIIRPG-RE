@@ -400,6 +400,7 @@ int Player::calcScore() {
         n += (5000 - this->totalMoves) / 2;
     }
     bool b2 = true;
+    i = 0; // (it stood at 9: no secret counted, and their bonus was always given)
     while (i <= 8) {
         if ((this->foundSecretsLevels & bit32(i)) != 0x0) {
             n += 1000;
@@ -1714,7 +1715,7 @@ void Player::giveAll() {
     for (int k = 0; k < 26; ++k) {
         if (k != 24) {
             this->give(0, (uint8_t)k, 999, true);
-            app->canvas->numHelpMessages = 0;
+            app->canvas->clearHelpMessages();
         }
     }
     this->give(0, 24, 9999, true);
@@ -2405,6 +2406,15 @@ void Player::handleBotRemains(int n, int n2, int n3) {
             int weaponTileNum = app->combat->getWeaponTileNum(k);
             app->game->spawnDropItem(n, n2, weaponTileNum, app->entityDefManager->lookup(weaponTileNum), 1, true);
         }
+    }
+    // a corpse's loot holds 63 of a kind (more of them turned into an item that is none, and looting it crashed)
+    if (n4 > 63) {
+        this->give(0, 16, n4 - 63, true, true);
+        n4 = 63;
+    }
+    if (n5 > 63) {
+        this->give(0, 13, n5 - 63, true, true);
+        n5 = 63;
     }
     app->game->spawnSentryBotCorpse(n, n2, n3, n4, n5);
 }

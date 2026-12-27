@@ -552,6 +552,9 @@ void Input::setBind(int* keyBinds, int keycode) {
 void Input::setInputBind(int scancode) {
     Applet* app = CAppContainer::getInstance()->app;
     int keyMapId = app->menuSystem->items[app->menuSystem->selectedIndex].param;
+    if (keyMapId < 0 || keyMapId >= KEY_MAPPIN_MAX) { // (not an item of the bindings' menu)
+        return;
+    }
     this->setBind(keyMappingTemp[keyMapId].keyBinds, scancode);
 }
 

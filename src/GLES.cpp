@@ -1,4 +1,5 @@
 #include <stdexcept>
+#include <cmath>
 #include "Bits.h"
 #include <assert.h>
 
@@ -150,8 +151,13 @@ void gles::BeginFrame(int x, int y, int w, int h, int* mtxView, int* mtxProjecti
 	this->vPortRect[2] = gles::scale * w;
 	this->vPortRect[3] = gles::scale * h;
 
-	CAppContainer::getInstance()->sdlGL->transformCoord2f((float*)&this->vPortRect[0], (float*)&this->vPortRect[1]);
-	CAppContainer::getInstance()->sdlGL->transformCoord2f((float*)&this->vPortRect[2], (float*)&this->vPortRect[3]);
+	// (it scaled the ints themselves as floats: right only while denormals are kept)
+	float vPort[4] = { (float)this->vPortRect[0], (float)this->vPortRect[1], (float)this->vPortRect[2], (float)this->vPortRect[3] };
+	CAppContainer::getInstance()->sdlGL->transformCoord2f(&vPort[0], &vPort[1]);
+	CAppContainer::getInstance()->sdlGL->transformCoord2f(&vPort[2], &vPort[3]);
+	for (int i = 0; i < 4; i++) {
+		this->vPortRect[i] = (int)std::lround(vPort[i]);
+	}
 #endif
 	
 	//printf("this->vPortRect[0] %d\n", this->vPortRect[0]);

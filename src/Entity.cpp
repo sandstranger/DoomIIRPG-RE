@@ -735,6 +735,9 @@ int Entity::aiWeaponForTarget(Entity* entity) {
  
                     int n6 = n2 + (n4 << 6);
                     int n7 = n3 + (n5 << 6);
+                    if (n6 < 0 || n6 > 2047 || n7 < 0 || n7 > 2047) { // (it jumped off the map)
+                        continue;
+                    }
                     app->game->trace(n2, n3, n6, n7, this, 15535, 2);
                     if (app->game->numTraceEntities == 0) {
                         app->particleSystem->spawnParticles(7, -1, sprite);
@@ -1247,6 +1250,15 @@ void Entity::knockback(int n, int n2, int n3) {
     }
 
     int farthestKnockbackDist = this->getFarthestKnockbackDist(destX, destY, destX + 64 * knockbackDelta[0] * n3, destY + 64 * knockbackDelta[1] * n3, this, n4, 16, n3);
+    // (not off the map: past its edge the entity was linked outside of the tiles' table)
+    while (farthestKnockbackDist > 0) {
+        const int tileX = destX + knockbackDelta[0] * farthestKnockbackDist * 64 >> 6;
+        const int tileY = destY + knockbackDelta[1] * farthestKnockbackDist * 64 >> 6;
+        if (tileX >= 0 && tileX < 32 && tileY >= 0 && tileY < 32) {
+            break;
+        }
+        --farthestKnockbackDist;
+    }
     if (farthestKnockbackDist == 0 || (knockbackDelta[0] == 0 && knockbackDelta[1] == 0)) {
         return;
     }
@@ -1930,6 +1942,7 @@ void Entity::restoreBinaryState(int n) {
         case Enums::ET_CORPSE: {
             if (b) {
                 ++this->param;
+                delete[] this->lootSet;
                 this->lootSet = nullptr;
                 break;
             }
@@ -2309,7 +2322,7 @@ void Entity::addToLootSet(int n, int n2, int n3) {
     if (this->lootSet != nullptr && n3 > 0) {
         for (int i = 0; i < 3; ++i) {
             if (this->lootSet[i] == 0) {
-                this->lootSet[i] = (n << 12 | n2 << 6 | n3);
+                this->lootSet[i] = (n << 12 | n2 << 6 | std::min(n3, 63)); // (six bits: more went into the item)
                 return;
             }
         }

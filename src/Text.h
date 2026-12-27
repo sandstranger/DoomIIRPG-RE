@@ -16,7 +16,7 @@ class Localization
 private:
 
 public:
-	static constexpr int MAXBUFFERS = 7;
+	static constexpr int MAXBUFFERS = 16;	// (7: up to 16 help messages wait with a text of their own, and without a free one the game crashed)
 	static constexpr int MAXTEXT = 15;
 	static constexpr int MAX_STRING_ARGS = 50;
 	static constexpr uint8_t HYPHEN = '-';

@@ -101,6 +101,10 @@ void Game::unlinkEntity(Entity* entity)
 
 void Game::linkEntity(Entity* entity, int i, int i2) {
 	Applet* app = CAppContainer::getInstance()->app;
+
+	// (whatever is pushed or thrown over the edge of the map stays on its last tile: its slot was outside of entityDb)
+	i = std::min(std::max(i, 0), 31);
+	i2 = std::min(std::max(i2, 0), 31);
 	short linkIndex = (short)(i2 * 32 + i);
 
 	if (entity == &this->entities[0]) {
@@ -661,12 +665,21 @@ void Game::unloadMapData() {
 	app->player->facingEntity = nullptr;
 	app->combat->curTarget = nullptr;
 	app->combat->curAttacker = nullptr;
+	app->combat->punchingMonster = 0; // (a punch the level ended in)
 	app->hud->lastTarget = nullptr;
 	for (int i = 0; i < 48; ++i) {
 		if ((this->gsprites[i].flags & 0x1)) {
 			this->gsprite_destroy(&gsprites[i]);
 		}
 	}
+	// (a thrown thing is not gone by that, it bounces once more: it came along to the next level, with its entity of this one)
+	for (int i = 0; i < 48; ++i) {
+		this->gsprites[i].flags = 0;
+		this->gsprites[i].data = nullptr;
+	}
+	this->activeSprites = 0;
+	this->activePropogators = 0;
+	app->combat->numActiveMissiles = 0;
 	this->inactiveMonsters = nullptr;
 	this->activeMonsters = nullptr;
 	this->combatMonsters = nullptr;
@@ -1253,7 +1266,13 @@ void Game::advanceTurn() {
 	Applet* app = CAppContainer::getInstance()->app;
 	this->queueAdvanceTurn = false;
 	if (this->interpolatingMonsters) {
-		app->Error(95); // ERR_NONSNAPPEDMONSTERS
+		// (ERR_NONSNAPPEDMONSTERS quit the game: an item used while monsters were still on their way) They arrive at once.
+		for (int i = 0; i < this->numEntities; ++i) {
+			if (this->entities[i].monster != nullptr) {
+				this->snapLerpSprites(this->entities[i].getSprite());
+			}
+		}
+		this->interpolatingMonsters = false;
 	}
 	bool b = false;
 	if (app->player->statusEffects[2] > 0) {
@@ -1470,9 +1489,15 @@ void Game::gsprite_destroy(GameSprite* gameSprite) {
 }
 
 void Game::snapGameSprites() {
+	bool left;
 	do {
 		this->gsprite_update(0x40000000);
-	} while (this->activeSprites != 0);
+		// (a missile in the air never expires by itself: waiting for it, a skipped cinematic hung the game)
+		left = false;
+		for (int i = 0; i < 48 && !left; ++i) {
+			left = (this->gsprites[i].flags & 0x1) && !(this->gsprites[i].flags & 0x200);
+		}
+	} while (left);
 }
 
 void Game::gsprite_update(int n) {
@@ -2015,7 +2040,7 @@ void Game::loadConfig() {
 
 	if (IS.loadFile(name, LT_FILE)) {
 		if (IS.readInt() == 11) {
-            bool difficulty = this->difficulty;
+            uint8_t difficulty = this->difficulty;
             bool allowSounds = app->sound->allowSounds;
             bool areSoundsAllowed = allowSounds;
             int soundFxVolume = app->sound->soundFxVolume;
@@ -3638,6 +3663,13 @@ void Game::addEntityDeathFunc(Entity* entity, int n) {
 	Applet* app = CAppContainer::getInstance()->app;
 
 	int i;
+	// (once: a level's first script sets them again at each load of its save, and after a few loads the full table quit the game)
+	for (i = 0; i < 64; ++i) {
+		if (this->entityDeathFunctions[i * 2 + 0] == (short)entity->getSprite() && this->entityDeathFunctions[i * 2 + 1] == (short)n) {
+			entity->info |= 0x2000000;
+			return;
+		}
+	}
 	for (i = 0; i < 64; ++i) {
 		if (this->entityDeathFunctions[i * 2] == -1) {
 			this->entityDeathFunctions[i * 2 + 0] = (short)entity->getSprite();

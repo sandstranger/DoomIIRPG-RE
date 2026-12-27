@@ -583,6 +583,8 @@ void Graphics::lru_evict(GlyphCache* cache) {
 
     // Освобождаем OpenGL текстуру
     glDeleteTextures(1, &item->image->texture);
+    std::free(item->image->piDIB); // (renderGlyph's)
+    std::free(item->image);
     free(item);
     cache->count--;
 }

@@ -1198,7 +1198,7 @@ void Canvas::setState(int state) {
 		this->clearSoftKeys();
 		this->deathTime = app->time;
 		this->destPitch = 64;
-		this->numHelpMessages = 0;
+		this->clearHelpMessages();
 	}
 	else if (state == Canvas::ST_BOT_DYING) {
 		app->hud->repaintFlags = 47;
@@ -1874,6 +1874,10 @@ void Canvas::loadPrologueText() {
 	}
 
 	app->localization->addTextArg(3, n);
+	if (this->dialogBuffer != nullptr) {
+		this->dialogBuffer->dispose();
+		this->dialogBuffer = nullptr;
+	}
 	text = app->localization->getLargeBuffer();
 	app->localization->loadText(2);
 	app->localization->composeText(2, 12, text);
@@ -4882,11 +4886,11 @@ void Canvas::drawCharacterSelectionAvatar(int i, int x, int y, Graphics* graphic
 
 void Canvas::drawCharacterSelectionStats(int i, Text* text, int x, int y, Graphics* graphics) {
 	Applet* app = CAppContainer::getInstance()->app;
-	int defense;
-	int strength;
-	int accuracy;
-	int agility;
-	int iq;
+	int defense = 0;
+	int strength = 0;
+	int accuracy = 0;
+	int agility = 0;
+	int iq = 0;
 
 	switch (i) {
 	case 1: {
@@ -5076,6 +5080,16 @@ bool Canvas::enqueueHelpDialog(short n, short n2, uint8_t b) {
 		this->dequeueHelpDialog();
 	}
 	return true;
+}
+
+// The texts that wait go back to the buffers (after a death with some waiting they were lost for good)
+void Canvas::clearHelpMessages() {
+	for (int i = 0; i < this->numHelpMessages; ++i) {
+		if (this->helpMessageTypes[i] != Canvas::HELPMSG_TYPE_ITEM && this->helpMessageTypes[i] != Canvas::HELPMSG_TYPE_CODESTRING && this->helpMessageObjs[i] != nullptr) {
+			((Text*)this->helpMessageObjs[i])->dispose();
+		}
+	}
+	this->numHelpMessages = 0;
 }
 
 bool Canvas::enqueueHelpDialog(Text* text) {
@@ -5910,7 +5924,7 @@ void Canvas::poolLoot(int* array) {
 				if (n == 6) {
 					int n2 = entity->lootSet[i] & 0xFFF;
 					for (int j = 0; j < this->numPoolItems; ++j) {
-						if ((entity->lootSet[j] >> 12 & 0xF) == 0x6 && n2 == (this->lootPool[j] & 0xFFF)) {
+						if ((this->lootPool[j] >> 12 & 0xF) == 0x6 && n2 == (this->lootPool[j] & 0xFFF)) { // (it read lootSet[j]: three ints)
 							b = false;
 							break;
 						}
@@ -5930,16 +5944,19 @@ void Canvas::poolLoot(int* array) {
 							continue;
 						}
 					}
+					if (app->entityDefManager->find(6, n, n4) == nullptr) {
+						continue; // (no such item: a count over 63 written into the item's bits, also in older saves)
+					}
 					int n5 = entity->lootSet[i] >> 6;
 					for (int k = 0; k < this->numPoolItems; ++k) {
 						if (n5 == this->lootPool[k] >> 6) {
 							b = false;
-							this->lootPool[k] = ((this->lootPool[k] & 0xFFFFFFC0) | (n3 + (this->lootPool[k] & 0x3F) & 0x3F));
+							this->lootPool[k] = ((this->lootPool[k] & 0xFFFFFFC0) | std::min(n3 + (this->lootPool[k] & 0x3F), 63)); // (64 of them were 0)
 							break;
 						}
 					}
 				}
-				if (b) {
+				if (b && this->numPoolItems < Canvas::MAX_LOOT_ITEMS) {
 					this->lootPool[this->numPoolItems++] = entity->lootSet[i];
 				}
 			}
@@ -5987,13 +6004,13 @@ void Canvas::poolLoot(int* array) {
 }
 
 void Canvas::updateLootLines() {
-    for (int n13 = 0; n13 < 18; ++n13) {
+    for (int n13 = 0; n13 < Canvas::MAX_LOOT_LINES * 2; ++n13) {
         this->lootPoolIndices[n13] = (short)0;
     }
     int length = this->lootText->length();
     int n11 = 0;
     int n12 = 0;
-    for (int n13 = 0; n13 < length; ++n13) {
+    for (int n13 = 0; n13 < length && n12 < Canvas::MAX_LOOT_LINES - 1; ++n13) {
         if (this->lootText->charAt(n13) == '|') {
             this->lootPoolIndices[n12 * 2] = (short)n11;
             this->lootPoolIndices[n12 * 2 + 1] = (short)(n13 - n11);

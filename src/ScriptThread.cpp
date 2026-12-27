@@ -1797,7 +1797,7 @@ uint32_t ScriptThread::run() {
                     short uByteArg26 = this->getUByteArg();
                     for (short n70 = 0; n70 < uByteArg26; ++n70) {
                         int uShortArg16 = this->getUShortArg();
-                        if (b8) {
+                        if (b8 && n70 < 3) {
                             entity22->lootSet[n70] = uShortArg16;
                         }
                     }
@@ -2033,7 +2033,7 @@ uint32_t ScriptThread::run() {
                 break;
             }
 
-            case Enums::EV_END: { // EV_END
+            case (uint8_t)Enums::EV_END: { // (-1: it never matched the byte 255) // EV_END
                 if (this->stackPtr != 0) {
                     app->Error("The frame pointer should be zero if the script has completed.", 102);
                 }

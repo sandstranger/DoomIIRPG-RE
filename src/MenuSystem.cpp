@@ -650,6 +650,10 @@ void MenuSystem::setMenu(int menu) {
 		this->old_0x48 = 0; // [GEC]
 	}*/
 
+	if (this->setBinding && this->menu != menu) { // (left while it waited for a key: the next one went into another menu's item)
+		this->setBinding = false;
+		this->changeValues = false;
+	}
 	this->oldMenu = this->menu;
 	this->menu = menu;
 

@@ -2530,6 +2530,9 @@ int (*Render::getImageFrameBounds(int n, int n2, int n3, int n4))[4]{
 	this->temp[1] = n3 + n5 << 2;
 	this->temp[2] = n4 + n5 << 2;
 	for (int i = 0; i < 3; ++i) {
+		if (this->temp[i] < 0 || this->temp[i] + 3 >= Render::MEDIA_MAX_IMAGES * 4) { // (a thing without these frames)
+			this->temp[i] = 0;
+		}
 		this->imageFrameBounds[i][0] = (this->mediaBounds[this->temp[i] + 0] & 0xFF) * 64 / 176 - 32;
 		this->imageFrameBounds[i][1] = (this->mediaBounds[this->temp[i] + 1] & 0xFF) * 64 / 176 - 32;
 		this->imageFrameBounds[i][2] = (176 - (this->mediaBounds[this->temp[i] + 3] & 0xFF)) * 64 / 176 - 32;

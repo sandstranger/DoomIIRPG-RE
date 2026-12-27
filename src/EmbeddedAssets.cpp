@@ -5182,7 +5182,7 @@ const EmbeddedAsset* FindEmbeddedAsset(const char* fileName) {
     if (fileName == nullptr) return nullptr;
     const char* base = fileName;
     for (const char* p = fileName; *p != '\0'; ++p) {
-        if (*p == '/' || *p == '\\\\') base = p + 1;
+        if (*p == '/' || *p == '\\') base = p + 1;
     }
     const size_t count = sizeof(kEmbeddedAssets) / sizeof(kEmbeddedAssets[0]);
     for (size_t i = 0; i < count; ++i) {

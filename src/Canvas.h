@@ -408,8 +408,10 @@ public:
 	int fadeTime;
 	int fadeDuration;
 	int fadeColor;
-	short lootPoolIndices[18];
-	int lootPool[9];
+	static constexpr int MAX_LOOT_ITEMS = 32;	// (9: four corpses on a tile went on into the fields behind)
+	static constexpr int MAX_LOOT_LINES = MAX_LOOT_ITEMS + 3;	// (the credits, and what follows the last '|')
+	short lootPoolIndices[MAX_LOOT_LINES * 2];
+	int lootPool[MAX_LOOT_ITEMS];
 	int lootPoolCredits;
 	int numPoolItems;
 	int numLootItems;
@@ -513,6 +515,7 @@ public:
 	void enqueueHelpDialog(short n);
 	bool enqueueHelpDialog(short n, short n2, uint8_t b);
 	bool enqueueHelpDialog(Text* text);
+	void clearHelpMessages();
 	bool enqueueHelpDialog(Text* text, int n);
 	void enqueueHelpDialog(EntityDef* entityDef);
 	void updateView();

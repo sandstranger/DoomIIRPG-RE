@@ -394,7 +394,7 @@ int Combat::playerSeq() {
                 this->nextStageTime = 0;
                 return 1;
             }
-            if (this->punchingMonster > 0 && !this->targetKilled && !this->punchMissed) {
+            if (this->punchingMonster > 0 && !this->targetKilled && !this->punchMissed && this->curTarget != nullptr) { // (a punch at nothing)
                 int sprite = this->curTarget->getSprite();
                 if (sprite != -1 && this->curTarget->monster != nullptr) {
                     app->render->mapSpriteInfo[sprite] = ((app->render->mapSpriteInfo[sprite] & 0xFFFF00FF) | 0x0);

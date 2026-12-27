@@ -59,13 +59,9 @@ bool Localization::startup() {
 	this->text = new char* [Localization::MAXTEXT]();	// (nullptr: not loaded)
 	this->textMap =  new uint16_t* [Localization::MAXTEXT]();
 	this->dynamicArgs = new Text(1024);
-	this->scratchBuffers[0] = new Text(2048);
-	this->scratchBuffers[1] = new Text(2048);
-	this->scratchBuffers[2] = new Text(2048);
-	this->scratchBuffers[3] = new Text(2048);
-	this->scratchBuffers[4] = new Text(2048);
-	this->scratchBuffers[5] = new Text(2048);
-	this->scratchBuffers[6] = new Text(2048);
+	for (int i = 0; i < Localization::MAXBUFFERS; ++i) {
+		this->scratchBuffers[i] = new Text(2048);
+	}
 	this->textCount[0] = 253;
 	this->textCount[1] = 183;
 	this->textCount[2] = 14;
@@ -1172,7 +1168,7 @@ void Text::dispose() {
 	Applet* app = CAppContainer::getInstance()->app;
 	Localization* loc = app->localization;
 
-	for (int i = 0; i < 7; ++i) {
+	for (int i = 0; i < Localization::MAXBUFFERS; ++i) {
 		if (loc->scratchBuffers[i] == this) {
 			loc->bufferFlags &= ~(bit32(i));
 			this->setLength(0);

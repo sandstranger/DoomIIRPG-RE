@@ -557,7 +557,7 @@ void VendingMachine::drawMainScreen(Graphics* graphics) {
     smallBuffer->dehyphenate();
     graphics->drawString(smallBuffer, posX + (width / 2), posY, 3);
     
-    int cursorX = cursorX = ((posX + (width / 2)) - (smallBuffer->getStringWidth() / 2)) - 5;
+    int cursorX = ((posX + (width / 2)) - (smallBuffer->getStringWidth() / 2)) - 5;
     int cursorY = posY;
 
     posX = width + 135;
