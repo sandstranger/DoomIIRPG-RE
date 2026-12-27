@@ -563,8 +563,6 @@ void Input::handleEvents() noexcept {
 
     int winVidWidth = sdlGL->winVidWidth;
     int winVidHeight = sdlGL->winVidHeight;
-    Uint8 state;
-    int mX, mY;           /* mouse location*/
     int i, j;
 
     while (SDL_PollEvent(&sdlEvent) != 0) {
@@ -647,26 +645,27 @@ void Input::handleEvents() noexcept {
 
             
 
+            // The places and the buttons of the events themselves: SDL's state is already that of the last one, a quick tap was over in it
             case SDL_MOUSEBUTTONDOWN: {
-                state = SDL_GetMouseState(&mX, &mY);
-                if (state & SDL_BUTTON_LMASK) {
-                    gBegMouseX = (float)((mX) * (1.0f / winVidWidth));
-                    gBegMouseY = (float)((mY) * (1.0f / winVidHeight));
+                if (sdlEvent.button.button == SDL_BUTTON_LEFT) {
+                    gBegMouseX = gCurMouseX = (float)sdlEvent.button.x / winVidWidth;
+                    gBegMouseY = gCurMouseY = (float)sdlEvent.button.y / winVidHeight;
                     CAppContainer::getInstance()->userPressed(gBegMouseX, gBegMouseY);
                 }
             }   break;
 
             case SDL_MOUSEBUTTONUP: {
-                CAppContainer::getInstance()->userReleased(gCurMouseX, gCurMouseY);
-                CAppContainer::getInstance()->unHighlightButtons();
-                CAppContainer::getInstance()->TestCheatEntry(gCurMouseX, gCurMouseY);
+                if (sdlEvent.button.button == SDL_BUTTON_LEFT) {
+                    CAppContainer::getInstance()->userReleased(gCurMouseX, gCurMouseY);
+                    CAppContainer::getInstance()->unHighlightButtons();
+                    CAppContainer::getInstance()->TestCheatEntry(gCurMouseX, gCurMouseY);
+                }
             }   break;
 
             case SDL_MOUSEMOTION: {
-                state = SDL_GetMouseState(&mX, &mY);
-                gCurMouseX = (float)((mX) * (1.0f / winVidWidth));
-                gCurMouseY = (float)((mY) * (1.0f / winVidHeight));
-                if (state & SDL_BUTTON_LMASK) {
+                gCurMouseX = (float)sdlEvent.motion.x / winVidWidth;
+                gCurMouseY = (float)sdlEvent.motion.y / winVidHeight;
+                if (sdlEvent.motion.state & SDL_BUTTON_LMASK) {
                     CAppContainer::getInstance()->userMoved(gCurMouseX, gCurMouseY);
                 }
                 CAppContainer::getInstance()->UpdateAccelerometer(gCurMouseX, gCurMouseY, 0.0f, true);
