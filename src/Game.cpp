@@ -1684,7 +1684,7 @@ void Game::saveWorldState(OutputStream* OS, bool b) {
 			if (b && mapSprites[app->render->S_ENT + n3] != -1) {
 				Entity* entity = &this->entities[mapSprites[app->render->S_ENT + n3]];
 				EntityDef* def = entity->def;
-				if (def->eType == 9 && def->eSubType != 17 && entity->monster != nullptr && (entity->monster->flags & 0x80) == 0x0) {
+				if (def != nullptr && def->eType == 9 && def->eSubType != 17 && entity->monster != nullptr && (entity->monster->flags & 0x80) == 0x0) {
 					n5 = 1;
 				}
 			}
@@ -2240,7 +2240,8 @@ void Game::saveState(int lastMapID, int loadMapID, int viewX, int viewY, int vie
 	if ((saveType & 0x2) != 0x0) {
 		app->canvas->updateLoadingBar(false);
 		if (briefSave) {
-			name = this->GetSaveFile(Game::FILE_NAME_BRIEFWORLD, (lastMapID - 1));
+			// (by the map that is loaded: asked for another one twice, lastMapID is not the world that is saved here)
+			name = this->GetSaveFile(Game::FILE_NAME_BRIEFWORLD, (app->render->mapNameID - 1));
 		}
 		else {
 			name = this->GetSaveFile(Game::FILE_NAME_FULLWORLD, 0);
@@ -2331,7 +2332,8 @@ bool Game::loadPlayerState(InputStream* IS) {
 	app->canvas->saveAngle = IS->readShort();
 	app->canvas->savePitch = IS->readShort();
 	this->spawnParam = 0;
-	return app->player->loadState(IS);
+	// (a file cut short reads as zeroes from its end on: a player without health, the next frame divided by it)
+	return app->player->loadState(IS) && IS->getCursor() <= IS->getFileSize() && app->player->ce->getStat(Enums::STAT_MAX_HEALTH) > 0;
 }
 
 bool Game::loadState(int activeLoadType) {

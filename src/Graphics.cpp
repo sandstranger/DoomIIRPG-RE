@@ -236,7 +236,8 @@ void Graphics::FMGL_fillRect(int x, int y, int w, int h, float r, float g, float
             glColor4f(r, g, b, a);
             glVertexPointer(3, GL_FLOAT, 0, vp);
             glEnableClientState(GL_VERTEX_ARRAY);
-            glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+            // (no texture: the array was on, its pointer still at the last image's coordinates, on a stack long gone)
+            glDisableClientState(GL_TEXTURE_COORD_ARRAY);
             glDisableClientState(GL_COLOR_ARRAY);
             glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
         }
@@ -730,8 +731,8 @@ void Graphics::renderGlyph(char32_t c,int x, int y, int rotateMode) {
         int w, h;
         TTF_SizeUTF8(font, chars, &w, &h); // Примерный размер
 
-        Image *image = (Image*)malloc(sizeof(Image));
-        image->piDIB = (IDIB*)malloc(sizeof(IDIB));
+        Image *image = (Image*)calloc(1, sizeof(Image));
+        image->piDIB = (IDIB*)calloc(1, sizeof(IDIB));
         image->piDIB->pBmp = nullptr;
         image->piDIB->pRGB888 = nullptr;
         image->piDIB->pRGB565 = nullptr;

@@ -19,17 +19,23 @@
 
 CombatEntity::CombatEntity() {
     //printf("CombatEntity::init\n");
+    this->touchMe = 0;
+    this->stats[0] = 0;	// (this one and the 7 went into the saves as the memory had them)
     this->stats[1] = 0;
     this->stats[2] = 0;
     this->stats[3] = 0;
     this->stats[4] = 0;
     this->stats[5] = 0;
     this->stats[6] = 0;
+    this->stats[7] = 0;
     this->weapon = -1;
 }
 
 CombatEntity::CombatEntity(int health, int armor, int defense, int strength, int accuracy, int agility) {
 	//printf("CombatEntity::init2\n");
+	this->touchMe = 0;
+	this->stats[7] = 0;
+	this->weapon = 0;	// (clone hands it on to the monsters)
 	this->setStat(1, health);
 	this->setStat(0, health);
 	this->setStat(2, armor);

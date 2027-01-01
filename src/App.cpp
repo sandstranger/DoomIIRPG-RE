@@ -302,27 +302,19 @@ Image* Applet::createImage(InputStream* inputStream, bool isTransparentMask)
 			}
 		}
 		else {
-			for (int i = 0; i < Height; i++) {
-				std::memcpy(img->piDIB->pBmp + (i * img->piDIB->pitch >> 1), data + iVar8 * Width, (int)ColorsUsed >> 3);
-				Width = Width - 1;
+			// 4 bits a pixel, the left one in the high half. (The rows were put one behind the other first and split then: with an
+			// odd width every second row came out a pixel to the left, and the last pixel was whatever the memory had)
+			const int width = img->piDIB->width;
+			for (int y = 0; y < Height; y++) {
+				const uint8_t* row = data + iVar8 * (Height - 1 - y);
+				uint8_t* out = img->piDIB->pBmp + (size_t)y * width;
+				for (int x = 0; x < width; x++) {
+					out[x] = (x & 1) ? (row[x >> 1] & 0xf) : (row[x >> 1] >> 4);
+				}
 			}
 		}
 		inputStream->offsetCursor(iVar8 * Height);
 
-		if ((short)BitsPerPixel == 4) {
-			uint8_t* pbVar4 = (uint8_t*)std::malloc(sVar6);
-			uint8_t* _data = pbVar4;
-			for (ColorsUsed = 0; ColorsUsed < sVar6 >> 1; ColorsUsed = ColorsUsed + 1) {
-				uint8_t bVar1 = img->piDIB->pBmp[ColorsUsed];
-				_data[0] = bVar1 >> 4;
-				_data[1] = bVar1 & 0xf;
-				_data += 2;
-			}
-			for (ColorsUsed = 0; ColorsUsed < sVar6; ColorsUsed = ColorsUsed + 1) {
-				img->piDIB->pBmp[ColorsUsed] = pbVar4[ColorsUsed];
-			}
-			std::free(pbVar4);
-		}
 		img->width = img->piDIB->width;
 		img->height = img->piDIB->height;
 	}

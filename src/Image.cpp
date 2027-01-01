@@ -1,3 +1,5 @@
+#include <cstring>
+#include <algorithm>
 #include <stdexcept>
 
 #include "CAppContainer.h"
@@ -41,9 +43,19 @@ void Image::CreateTexture(uint16_t* data, uint32_t width, uint32_t height) {
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
 
     // [ASTC] ASTC on the OpenGL ES 3.2 path (GLAstc.h; 4x4), else as before. The image's own texels: the rest of the
-    // power of two texture is padding its callers leave uninitialised
+    // power of two texture is padding
     const int validWidth = this->piDIB != nullptr ? this->piDIB->width : (int)width;
     const int validHeight = this->piDIB != nullptr ? this->piDIB->height : (int)height;
+    // The padding, which the callers leave as the memory was: the image's last column and row again (as GLAstc does)
+    if (validWidth > 0 && validHeight > 0 && validWidth <= (int)width && validHeight <= (int)height) {
+        for (int y = 0; y < validHeight; y++) {
+            uint16_t* row = data + (size_t)y * width;
+            std::fill(row + validWidth, row + width, row[validWidth - 1]);
+        }
+        for (int y = validHeight; y < (int)height; y++) {
+            std::memcpy(data + (size_t)y * width, data + (size_t)(validHeight - 1) * width, (size_t)width * sizeof(uint16_t));
+        }
+    }
 
     if (this->isTransparentMask == false) {
         if (!GLAstc::Upload(data, (int)width, (int)height, validWidth, validHeight, GLAstc::PixelFormat::RGB565,

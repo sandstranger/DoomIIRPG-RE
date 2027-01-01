@@ -1165,17 +1165,34 @@ int Entity::distFrom(int n, int n2) {
     return std::max((n - calcPosition[0]) * (n - calcPosition[0]), (n2 - calcPosition[1]) * (n2 - calcPosition[1]));
 }
 
+// The link of the attackers' list that holds the monster, null when it is not there. (Its mark does not tell: aiThink takes the mark of a
+// monster that evades after its attack and leaves it on the list, and a list dropped with the turn leaves the marks)
+static Entity** attackerLink(Entity* entity) {
+    Entity** link = &CAppContainer::getInstance()->app->game->combatMonsters;
+    while (*link != nullptr && *link != entity) {
+        link = &(*link)->monster->nextAttacker;
+    }
+    return *link != nullptr ? link : nullptr;
+}
+
 void Entity::attack() {
     Applet* app = CAppContainer::getInstance()->app;
     if ((this->monster->flags & 0x400) == 0x0) {
         this->monster->flags |= 0x400;
-        this->monster->nextAttacker = app->game->combatMonsters;
-        app->game->combatMonsters = this;
+        if (attackerLink(this) == nullptr) { // (put on it twice it made a ring of the list)
+            this->monster->nextAttacker = app->game->combatMonsters;
+            app->game->combatMonsters = this;
+        }
     }
 }
 
 void Entity::undoAttack() {
     Applet* app = CAppContainer::getInstance()->app;
+    // Off the list first, marked or not: the loops that empty it went on for ever with one at its head that had lost its mark
+    // (the bot dying in a fight, scripts). Its own link stays for a caller that is going through the list.
+    if (Entity** link = attackerLink(this)) {
+        *link = this->monster->nextAttacker;
+    }
     if ((this->monster->flags & 0x400) == 0x0) {
         return;
     }
@@ -1185,18 +1202,6 @@ void Entity::undoAttack() {
         app->render->mapSpriteInfo[sprite] &= 0xFFFF00FF;
     }
     this->monster->resetGoal();
-    Entity* entity = app->game->combatMonsters;
-    Entity* entity2 = nullptr;
-    while (entity != nullptr && entity != this) {
-        entity2 = entity;
-        entity = entity->monster->nextAttacker;
-    }
-    if (entity2 != nullptr) {
-        entity2->monster->nextAttacker = this->monster->nextAttacker;
-    }
-    else if (app->game->combatMonsters != nullptr) {
-        app->game->combatMonsters = this->monster->nextAttacker;
-    }
 }
 
 void Entity::trimCorpsePile(int n, int n2) {
@@ -1643,7 +1648,10 @@ void Entity::loadState(InputStream* IS, int n) {
         }
         app->render->mapSpriteInfo[sprite] = ((app->render->mapSpriteInfo[sprite] & 0xFFFF00FF) | 0x7000);
         if (!this->isDroppedEntity()) {
-            this->def = app->entityDefManager->find(9, this->def->eSubType, this->def->parm);
+            // (none for a damaged save's corpse of something that leaves none: saving the level crashed on it)
+            if (EntityDef* corpseDef = app->entityDefManager->find(9, this->def->eSubType, this->def->parm)) {
+                this->def = corpseDef;
+            }
         }
     }
     if (this->def != nullptr && this->def->eType == Enums::ET_NPC) {
@@ -1751,7 +1759,10 @@ void Entity::loadState(InputStream* IS, int n) {
             app->game->activate(this, false, false, false, true);
         }
         if ((this->info & 0x1000000) != 0x0) {
-            this->def = app->entityDefManager->find(9, this->def->eSubType, this->def->parm);
+            // (none for a damaged save's corpse of something that leaves none: saving the level crashed on it)
+            if (EntityDef* corpseDef = app->entityDefManager->find(9, this->def->eSubType, this->def->parm)) {
+                this->def = corpseDef;
+            }
         }
     }
     else if (this->isDroppedEntity()) {

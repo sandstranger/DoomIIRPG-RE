@@ -72,6 +72,7 @@ void Sound::openAL_Init() {
 			}
 			else {
 				alcCloseDevice(this->alDevice);
+				this->alDevice = nullptr;	// (openAL_Close and the pause used the closed one)
 			}
 		}
 		OpenAL_ERROR(540);
