@@ -297,6 +297,11 @@ void SDLGL::updateVideo() {
 	int winVidWidth, winVidHeight;
 	SDL_GL_GetDrawableSize(this->window, &winVidWidth, &winVidHeight);
 	this->updateWinVid(winVidWidth, winVidHeight);
+#else
+	// (nothing to change here, but restore() goes back to these: left at -1 the video menu read before its table, and the
+	// config kept it)
+	this->oldWindowMode = this->windowMode;
+	this->oldResolutionIndex = this->resolutionIndex;
 #endif
 }
 

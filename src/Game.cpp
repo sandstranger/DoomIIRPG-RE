@@ -2124,9 +2124,9 @@ void Game::loadConfig() {
 			this->lastSaveTime = app->upTimeMs;
 
 			// [GEC] Port Configurations
-			sdlGL->windowMode = IS.readInt();
+			sdlGL->windowMode = std::clamp(IS.readInt(), 0, 2);
 			sdlGL->vSync = IS.readBoolean();
-			sdlGL->resolutionIndex = IS.readInt();
+			sdlGL->resolutionIndex = std::clamp(IS.readInt(), 0, (int)(sizeof(sdlResVideoModes) / sizeof(sdlResVideoModes[0])) - 1);	// (-1 in old configs)
 			gVibrationIntensity = IS.readInt();
 			gDeadZone = IS.readInt();
 			_glesObj->isInit = IS.readBoolean();
@@ -2994,7 +2994,7 @@ void Game::throwDropItem(int dstX, int dstY, int n, Entity* entity) {
 			dstX = allocLerpSprite->srcX + this->dropDirs[n3 << 1];
 			dstY = allocLerpSprite->srcY + this->dropDirs[(n3 << 1) + 1];
 			this->trace(allocLerpSprite->srcX, allocLerpSprite->srcY, dstX, dstY, entity, 15855, 25);
-			if (this->traceEntity == nullptr && (this->baseVisitedTiles[dstY >> 6] & 1 << (dstX >> 6)) == 0x0) {
+			if (this->traceEntity == nullptr && dstX >= 0 && dstX < 2048 && dstY >= 0 && dstY < 2048 && (this->baseVisitedTiles[dstY >> 6] & bit32(dstX >> 6)) == 0x0) {	// (on the map)
 				allocLerpSprite->dstX = dstX;
 				allocLerpSprite->dstY = dstY;
 				allocLerpSprite->dstZ = (short)(app->render->getHeight(allocLerpSprite->dstX, allocLerpSprite->dstY) + 32);
