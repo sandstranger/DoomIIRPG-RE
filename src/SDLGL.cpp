@@ -111,11 +111,10 @@ bool SDLGL::Initialize() {
 #ifdef ANDROID
         flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
 
-        SDL_Log(g_useGLES2_0 ? "Legacy OpenGL ES 2.0 is using for rendering" :
-                "OpenGL ES 3.1 is using for rendering");
+        SDL_Log("OpenGL ES 3.2 is using for rendering");
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
-        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, g_useGLES2_0 ? 2 : 3);
-        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, g_useGLES2_0 ? 0 : 2);				
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 2);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_NO_ERROR, 1);
         // [TBDR] A window without depth and stencil buffers: nothing draws with them (the depth test is off
         // everywhere), and a tile GPU writes them out to memory every frame its work is flushed before the swap (Swappy's
